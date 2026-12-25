@@ -4,79 +4,6 @@
   ...
 }:
 
-let
-  # Interactive Bitwarden (`rbw`) + Gruvbox `fzf` picker for Wayland (`bwp`, avoids colliding with bitwarden-cli `bw`)
-  bwPicker = pkgs.writeShellApplication {
-    name = "bwp";
-    runtimeInputs = with pkgs; [
-      cliphist
-      coreutils
-      fzf
-      gnused
-      rbw
-      wl-clipboard
-    ];
-    text = ''
-      copy_secret() {
-        local secret="$1"
-        printf '%s' "$secret" | wl-copy
-        (
-          sleep 0.3
-          latest="$(cliphist list 2>/dev/null | head -n 1 || true)"
-          if [ -n "$latest" ] && [ "$(printf '%s\n' "$latest" | cliphist decode 2>/dev/null || true)" = "$secret" ]; then
-            printf '%s\n' "$latest" | cliphist delete 2>/dev/null || true
-          fi
-          sleep 30
-          if [ "$(wl-paste --no-newline 2>/dev/null || true)" = "$secret" ]; then
-            wl-copy --clear 2>/dev/null || true
-          fi
-        ) >/dev/null 2>&1 &
-      }
-
-      entries="$(rbw list --fields id,name,user,folder)"
-      if [ -z "$entries" ]; then
-        echo "No Bitwarden entries found (try: rbw login && rbw sync)" >&2
-        exit 1
-      fi
-
-      selection="$(
-        printf '%s\n' "$entries" | fzf \
-          --delimiter=$'\t' \
-          --with-nth=2.. \
-          --expect=ctrl-u,ctrl-t \
-          --prompt="Bitwarden > " \
-          --header="Enter: password | Ctrl+U: username | Ctrl+T: 2FA code"
-      )" || exit 0
-
-      key="$(printf '%s\n' "$selection" | sed -n '1p')"
-      line="$(printf '%s\n' "$selection" | sed -n '2p')"
-      [ -n "$line" ] || exit 0
-
-      IFS=$'\t' read -r id name user _folder <<< "$line"
-
-      case "$key" in
-        ctrl-u)
-          if [ -z "$user" ]; then
-            echo "No username stored for $name" >&2
-            exit 1
-          fi
-          printf '%s' "$user" | wl-copy
-          echo "Copied username for $name"
-          ;;
-        ctrl-t)
-          code="$(rbw code "$id")"
-          copy_secret "$code"
-          echo "Copied 2FA code for $name (clears in 30s)"
-          ;;
-        *)
-          password="$(rbw get "$id")"
-          copy_secret "$password"
-          echo "Copied password for $name (clears in 30s)"
-          ;;
-      esac
-    '';
-  };
-in
 {
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -413,16 +340,6 @@ in
     };
   };
 
-  # Bitwarden CLI (`rbw`) with terminal pinentry + `bw` Gruvbox fzf picker
-  programs.rbw = {
-    enable = true;
-    settings = {
-      email = "jkbch@coga.io";
-      lock_timeout = 3600;
-      pinentry = pkgs.pinentry-curses;
-    };
-  };
-
   # Tmux terminal multiplexer (Gruvbox Dark, Vi keys, Foot truecolor + Yazi Sixel passthrough)
   programs.tmux = {
     enable = true;
@@ -491,8 +408,6 @@ in
   };
 
   home.packages = with pkgs; [
-    bwPicker
-
     # Yazi preview dependencies, drag-and-drop & search tools
     _7zz-rar
     dragon-drop

@@ -92,7 +92,6 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `y` | **Yazi** | Terminal file manager (cd-on-quit, Sixel image previews) |
 | `z <dir>` | **Zoxide** | Smart frecent directory jump |
 | `lg` | **Lazygit** | Gruvbox Git TUI (cd-on-quit) |
-| `bwp` | **Bitwarden (`rbw` + `fzf`)** | Fuzzy-search vault & copy password/username/2FA *(also `/bw` in Noctalia `Mod+Space`)* |
 | `sp` | **Spotatui** | Terminal Spotify client (Soloist lossless audio engine) |
 | `opencode` / `oc-box` | **OpenCode** | Terminal AI coding agent (`oc-box` runs it sandboxed in Bubblewrap) |
 | `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--rw .`, `--ro <dir>`, `--opencode`) |
@@ -138,13 +137,9 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `q` / `Q` | Quit and `cd` into current folder / Quit without `cd` |
 | `~` | Show all Yazi keybindings |
 
-### Bitwarden Picker (`bwp` / `rbw` & Noctalia `/bw`)
-- **Terminal (`bwp`):** run `rbw register && rbw login` once *(API key from Bitwarden Web Vault → Account Settings → Security → Keys)*, then run **`bwp`**:
-  - `Enter` → copy **password** *(excluded from `cliphist`, auto-clears clipboard after 30s)*
-  - `Ctrl+U` → copy **username**
-  - `Ctrl+T` → copy **2FA / TOTP code** *(excluded from `cliphist`, auto-clears after 30s)*
-- **Noctalia launcher (`/bw`):** press `Mod+Space` → type `/bw` → **Log in** once (uses official `bitwarden-cli`, supports `wtype` Autotype).
-- **Other commands:** `rbw sync` (refresh vault), `rbw lock` (lock immediately), `rbw get <name>`, `rbw code <name>`
+### Bitwarden (Noctalia `/bw`)
+- Press `Mod+Space` → type **`/bw`** → **Log in** once (uses official `bitwarden-cli` + `wtype` Autotype).
+- Also available directly in Foot via the official `bw` CLI.
 
 ### Image Viewer (`imv`)
 | Key | Action |
@@ -235,14 +230,13 @@ nixos-config/
     ├── librewolf.nix                 # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML
     ├── neovim/                       # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/LuaSnip)
     ├── niri.nix                      # Build-validated Niri config.kdl + Noctalia
-    ├── shell.nix                     # Foot, Zsh, Starship (pure-preset), Yazi, btop, fzf, zoxide, rbw + `bw`
+    ├── shell.nix                     # Foot, Zsh, Starship (pure-preset), Tmux, Yazi, btop, fzf, zoxide
     └── webapps.nix                   # Shared Chromium + Widevine isolated web apps (Discord, Spotify)
 ```
 
 ### Local Stateful Files *(kept out of Git)*
 - `~/.config/spotatui/config.yml` & `soloist_credentials.yml` — Spotatui settings & Soloist API key
 - `~/.local/share/opencode/auth.json` — OpenCode OpenRouter API key
-- `~/.local/share/rbw/` — Encrypted local Bitwarden cache
 - `~/.local/state/chromium-webapps/` — Isolated Discord/Spotify sessions & fetched icons
 - `~/.thunderbird/` — Thunderbird accounts, mail cache, and calendars
 - `~/.config/syncthing/` — Syncthing device ID, peers, and synced folder settings (Web UI: `http://127.0.0.1:8384`)
