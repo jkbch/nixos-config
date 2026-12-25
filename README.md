@@ -98,7 +98,7 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--rw .`, `--ro <dir>`, `--opencode`) |
 | `nvim` | **Neovim (LazyVim)** | Editor with LSPs, Treesitter, LaTeX/VimTeX, LuaSnip |
 | `btop` | **btop** | Gruvbox system monitor (CPU/RAM/GPU/disk/net) |
-| `discord` / `spotify` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+Space`) |
+| `discord` / `spotify` / `syncthing-ui` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+Space`) |
 | `bat <file>` / `man <cmd>` | **bat / batman** | Syntax-highlighted file viewer & man pages |
 | `help <cmd>` | **bat help** | Syntax-highlighted `<cmd> --help` output |
 | `fif <text>` | **ripgrep + fzf** | Live fuzzy search inside file contents with preview |
@@ -176,7 +176,7 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - **General sandbox (`box`):** `box` opens an offline shell (prompt shows orange `[box]`) with `$PWD` read-only. Add `--rw .` to allow writes, `--net` for internet, `--ro <path>` for extra read-only folders.
 
 ### Isolated Chromium Web Apps (`webapps.nix`)
-- Launch **Discord** or **Spotify** from `Mod+Space` or via `discord` / `spotify` in Foot.
+- Launch **Discord**, **Spotify**, or **Syncthing** from `Mod+Space` or via `discord` / `spotify` / `syncthing-ui` in Foot.
 - Add more web apps by adding one entry to `webapps` in `modules/home-manager/webapps.nix`, then run `nh os switch && fetch-webapp-icons`.
 
 ### Steam Gaming (`gaming.nix`)

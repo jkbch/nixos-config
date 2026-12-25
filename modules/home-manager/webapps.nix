@@ -33,6 +33,16 @@ let
         "Player"
       ];
     };
+    syncthing-ui = {
+      name = "Syncthing";
+      url = "http://127.0.0.1:8384";
+      iconDomain = "syncthing.net";
+      categories = [
+        "Network"
+        "FileTransfer"
+        "Utility"
+      ];
+    };
   };
 
   fetcherScript = pkgs.writeShellApplication {
@@ -49,7 +59,9 @@ let
         lib.mapAttrsToList (
           slug: app:
           let
-            domain = lib.elemAt (lib.splitString "/" (lib.last (lib.splitString "://" app.url))) 0;
+            domain =
+              app.iconDomain
+                or (lib.elemAt (lib.splitString "/" (lib.last (lib.splitString "://" app.url))) 0);
           in
           ''
             if [ ! -f "${iconStorage}/${slug}.png" ]; then
