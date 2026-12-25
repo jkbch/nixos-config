@@ -105,6 +105,7 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `eza` | **eza** | Modern `ls` with icons and Git status |
 | `dust` / `duf` | **dust / duf** | Visual disk usage (`du`) & mounted filesystems (`df`) |
 | `tldr <cmd>` | **tealdeer** | Auto-updating CLI cheat sheets |
+| `upkob [dir]` | **Kobo sync + kepubify** | Auto-converts `.epub` → `.kepub.epub` & syncs `~/Books` safely to Kobo `Books/` |
 | `trash-put <file>` | **trash-cli** | Safe delete to trash (auto-purged after 30 days) |
 
 ### Foot Terminal Shortcuts
@@ -195,6 +196,11 @@ Prefix is **`Ctrl+B`** (doesn't clash with Zsh Emacs `Ctrl+A`):
 | `Ctrl+B z` | Zoom / unzoom current pane |
 | `Ctrl+B [` | Enter Vi scroll/copy mode (`v` select, `y` copy to Wayland clipboard) |
 | `Ctrl+B d` | Detach session (`tmux attach` to resume) |
+
+### Kobo eReader (`upkob` & `kepubify`)
+- Drop `.epub`, `.kepub.epub`, or `.pdf` files into `~/Books/` (subfolders supported).
+- Plug in your Kobo, tap **Connect** on the screen, and run **`upkob`** *(or `upkob /path/to/books`)*.
+- Incrementally converts `.epub` → `.kepub.epub` (cached in `~/.cache/upkob-staging`), mirrors safely into `KOBOeReader/Books/` (never touches `.kobo/` or `Digital Editions/`), prints storage used, and unmounts cleanly.
 
 ### Wallpapers
 - **Active wallpaper (Gruvbox lush rainforest):** `~/Pictures/Wallpapers/gruvbox-rainforest.png`
