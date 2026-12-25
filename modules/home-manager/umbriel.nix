@@ -36,17 +36,18 @@ EOF
     # Installed system-wide by the NixOS module
     package = null;
     settings = ''
-      # Bundled GLSL effect presets (toggled on demand via Mod+G / Mod+Shift+G, plus screencast indicator)
+      # Bundled GLSL effect presets (toggled on demand via Mod+G / Mod+Shift+G, plus screencast & workspace wipe)
       [include]
       files = [
+        "/run/current-system/sw/share/umbriel/effects/animation/workspace_wipe/effect.toml",
         "/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml",
         "/run/current-system/sw/share/umbriel/effects/border/audio/effect.toml",
         "/run/current-system/sw/share/umbriel/effects/screen/vignette/effect.toml",
       ]
 
-      # Writable outputs.toml (prponkshe/umbriel-displays) & Noctalia live theme palette
+      # Writable outputs.toml (umbriel-displays), noctalia-shaders.toml (umbriel-shaders), & Noctalia live theme palette
       [include.optional]
-      files = ["outputs.toml", "noctalia.toml"]
+      files = ["outputs.toml", "noctalia-shaders.toml", "noctalia.toml"]
 
       [general]
       autostart = ["noctalia"]
@@ -75,6 +76,10 @@ EOF
       tap = true
       natural_scroll = true
       disable_while_typing = true
+
+      [input.focus]
+      follows_mouse = "sloppy"
+      hover_raises = false
 
       [layout]
       mode = "scrolling"
@@ -119,6 +124,24 @@ EOF
 
       [effects]
       screen_cast = "vignette"
+
+      # Subtle focus/dialog dimming, workspace wipe transition, and top-left overview hot corner
+      [animation.workspaces]
+      style = "reveal"
+      effect = "workspace_wipe"
+      duration_ms = 300
+      curve = "easeout"
+
+      [animation.dialogs]
+      dim = 0.3
+
+      [animation.dim_unfocused]
+      dim = 0.12
+
+      [hot_corners.top_left]
+      enabled = true
+      delay_ms = 400
+      action = "overview-open"
 
       # Named scratchpads (follow you across workspaces and monitors)
       [[scratchpad]]
@@ -213,8 +236,9 @@ EOF
       blur_optimized = false
 
       [keybinds]
-      # Cheat sheet overlay (Mod+F1 = Mod+Extend+1 on zi)
+      # Cheat sheet overlay (Mod+F1 = Mod+Extend+1 on zi) & searchable keybinds panel
       "Mod+F1" = { action = "cheatsheet-toggle", repeat = false }
+      "Mod+Shift+F1" = { action = "spawn noctalia msg panel-toggle soul/umbriel-keybinds:panel", repeat = false }
 
       # Apps & Noctalia shell controls
       "Mod+T" = { action = "spawn foot", repeat = false }
@@ -241,8 +265,16 @@ EOF
       "Mod+M" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
       "Mod+G" = { action = "effect-border-toggle", repeat = false }
       "Mod+Shift+G" = { action = "effect-border-cycle borders", repeat = false }
+      "Mod+Alt+G" = { action = "spawn noctalia msg panel-toggle barrulus/umbriel-shaders:shaders", repeat = false }
       "Alt+Tab" = "window-switcher-hold"
       "Alt+Shift+Tab" = "window-switcher-hold reverse"
+
+      # Scroll-wheel column focus & smooth cursor-centered zoom
+      "Mod+WheelUp" = "window-focus-left"
+      "Mod+WheelDown" = "window-focus-right"
+      "Mod+Ctrl+WheelUp" = "zoom-in"
+      "Mod+Ctrl+WheelDown" = "zoom-out"
+      "Mod+Ctrl+0" = "zoom-reset"
 
       # Scratchpads (terminal, Spotatui music player, and general quick stash)
       "Mod+Shift+Return" = "scratchpad-toggle term"

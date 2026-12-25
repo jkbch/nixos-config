@@ -66,7 +66,9 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `Mod+Shift+Return` | Toggle floating **Foot** scratchpad terminal |
 | `Mod+P` | Toggle floating **Spotatui** music scratchpad |
 | `Mod+Shift+Space` / `Mod+Tab` | Stash/unstash focused window in `quick` scratchpad / toggle `quick` scratchpad |
-| `Mod+G` / `Mod+Shift+G` | Toggle / cycle GLSL border effects (`pulse`, `audio`) |
+| `Mod+G` / `Mod+Shift+G` / `Mod+Alt+G` | Toggle / cycle GLSL border effects (`pulse`, `audio`) / open Shader Browser |
+| `Mod+F1` / `Mod+Shift+F1` | Umbriel keybind cheatsheet / searchable Keybinds panel |
+| `Mod+Wheel` / `Mod+Ctrl+Wheel` (`Mod+Ctrl+0`) | Focus left/right column / smooth cursor zoom (reset zoom) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Window switcher |
 | `Mod+%` / `Mod+@` *(physical `-` / `=` on `zi`)* | Shrink / grow column width (`-10%` / `+10%`) |
 | `Mod+Shift+H` / `Mod+Shift+L` | Stack / unstack window into left / right column |
