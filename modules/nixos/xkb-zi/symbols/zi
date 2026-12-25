@@ -3,6 +3,7 @@
 
 default
 xkb_symbols "basic" {
+    name[Group1] = "zi";
     key.type[Group1] = "NONE_SHIFT_ALTGR_EXTEND_ALPHABETIC";
     key <AD01> { [            q,            Q,  bracketleft,            0 ] };
     key <AD02> { [            w,            W, bracketright,            1 ] };

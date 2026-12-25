@@ -5,7 +5,7 @@
 
 let
   niriConfigRaw = pkgs.writeText "niri-config.kdl" ''
-    // Launch Noctalia desktop shell only inside Niri sessions
+    // Launch Noctalia desktop shell inside Niri
     spawn-at-startup "noctalia"
 
     prefer-no-csd
@@ -17,7 +17,7 @@ let
             xkb {
                 layout "zi,dk"
                 variant ",nodeadkeys"
-                options "grp:ctrls_toggle"
+                options "grp:ctrls_toggle,altwin:swap_alt_win"
             }
             repeat-delay 600
             repeat-rate 25
@@ -45,8 +45,8 @@ let
 
         focus-ring {
             width 2
-            active-color "#7aa2f7"
-            inactive-color "#414868"
+            active-color "#d79921"
+            inactive-color "#504945"
         }
 
         border {
@@ -54,14 +54,43 @@ let
         }
     }
 
+    // Lock screen on lid close (Noctalia also handles lock_before_suspend & idle natively)
+    switch-events {
+        lid-close { spawn "noctalia" "msg" "session" "lock"; }
+    }
+
+    // Global rounded corners
     window-rule {
         geometry-corner-radius 10
         clip-to-geometry true
     }
 
+    // Open LibreWolf at full column width by default
+    window-rule {
+        match app-id=r#"^librewolf$"#
+        default-column-width { proportion 1.0; }
+    }
+
+    // Auto-float Picture-in-Picture & Tuxedo Tailor GUI
+    window-rule {
+        match app-id=r#"^librewolf$"# title="^Picture-in-Picture$"
+        open-floating true
+    }
+
+    window-rule {
+        match app-id=r#"tailor-gui"#
+        open-floating true
+    }
+
+    // Float Steam notification popups in the bottom-right corner
+    window-rule {
+        match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+        default-floating-position x=10 y=10 relative-to="bottom-right"
+    }
+
     binds {
-        // Cheat sheet overlay
-        Mod+Shift+Slash { show-hotkey-overlay; }
+        // Cheat sheet overlay (Mod+F1 = Mod+Extend+1 on zi)
+        Mod+F1 { show-hotkey-overlay; }
 
         // Apps & Noctalia shell controls
         Mod+T hotkey-overlay-title="Open Terminal (Foot)" { spawn "foot"; }
@@ -102,13 +131,17 @@ let
         Mod+Ctrl+Down { move-window-down-or-to-workspace-down; }
         Mod+Ctrl+Up { move-window-up-or-to-workspace-up; }
 
-        // Stack / unstack windows within a column
-        Mod+BracketLeft { consume-or-expel-window-left; }
-        Mod+BracketRight { consume-or-expel-window-right; }
+        // Stack / unstack windows within a column (zi base-layer friendly)
+        Mod+Shift+H { consume-or-expel-window-left; }
+        Mod+Shift+L { consume-or-expel-window-right; }
 
-        // Column sizing tweaks
-        Mod+Minus { set-column-width "-10%"; }
-        Mod+Equal { set-column-width "+10%"; }
+        // Window height tweaks when stacked vertically
+        Mod+Shift+J { set-window-height "-10%"; }
+        Mod+Shift+K { set-window-height "+10%"; }
+
+        // Column width tweaks on zi's physical '-' (AE11 = %) and '=' (AE12 = @) keys
+        Mod+Percent { set-column-width "-10%"; }
+        Mod+At { set-column-width "+10%"; }
 
         // Workspaces
         Mod+U { focus-workspace-down; }
@@ -135,23 +168,24 @@ let
         Mod+Ctrl+8 { move-column-to-workspace 8; }
         Mod+Ctrl+9 { move-column-to-workspace 9; }
 
-        // Screenshots
+        // Screenshots (Print = Extend+z on zi)
         Print { screenshot; }
         Ctrl+Print { screenshot-screen; }
         Alt+Print { screenshot-window; }
 
-        // Audio & Media (works with Fn keys and zi Extend layer)
-        XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+"; }
-        XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
-        XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
-        XF86AudioMicMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+        // Audio, Media & Brightness via Noctalia OSD (works with Fn keys & zi Extend layer)
+        XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up"; }
+        XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down"; }
+        XF86AudioMute allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
+        XF86AudioMicMute allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
         XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
         XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
         XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
 
-        // Brightness
-        XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "set" "+5%"; }
-        XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+        XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+        XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
+        XF86KbdBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "keyboard-backlight-up"; }
+        XF86KbdBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "keyboard-backlight-down"; }
     }
   '';
 
@@ -168,7 +202,9 @@ let
 in
 {
   home.packages = with pkgs; [
+    mpvpaper
     noctalia
+    socat
   ];
 
   xdg.configFile."niri/config.kdl".source = niriConfigValidated;

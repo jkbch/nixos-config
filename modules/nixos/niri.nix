@@ -4,18 +4,48 @@
 }:
 
 {
-  # Optional Niri scrollable-tiling Wayland session alongside COSMIC.
-  # Selectable in cosmic-greeter at login without affecting COSMIC.
+  # Niri scrollable-tiling Wayland compositor
   programs.niri.enable = true;
 
-  # Keep COSMIC as the default session (programs.niri defaults to "niri")
-  services.displayManager.defaultSession = "cosmic";
+  # Noctalia Greeter (greetd) — matches Noctalia shell and supports
+  # `noctalia msg greeter-sync` for syncing wallpaper, colors, and monitors.
+  services.displayManager.noctalia-greeter = {
+    enable = true;
+    passwordlessSyncUsers = [ "jakob" ];
+  };
 
   # PAM service for Noctalia's built-in lockscreen
   security.pam.services.noctalia = { };
 
+  # Desktop services previously pulled in by COSMIC
+  services.upower.enable = true;
+  services.gvfs.enable = true;
+  services.power-profiles-daemon.enable = false;
+
+  # Fonts & system-wide Fira defaults (paired with nerd-fonts.fira-code)
+  fonts = {
+    packages = with pkgs; [
+      fira
+      noto-fonts
+      noto-fonts-color-emoji
+    ];
+    fontconfig.defaultFonts = {
+      sansSerif = [
+        "Fira Sans"
+        "Noto Sans"
+      ];
+      serif = [ "Noto Serif" ];
+      monospace = [ "FiraCode Nerd Font" ];
+      emoji = [ "Noto Color Emoji" ];
+    };
+  };
+
   environment.systemPackages = with pkgs; [
-    xwayland-satellite
+    adwaita-icon-theme
     brightnessctl
+    hicolor-icon-theme
+    playerctl
+    xdg-user-dirs
+    xwayland-satellite
   ];
 }

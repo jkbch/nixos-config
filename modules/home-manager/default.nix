@@ -1,6 +1,5 @@
 {
   imports = [
-    ./cosmic.nix
     ./desktop.nix
     ./dev.nix
     ./librewolf.nix

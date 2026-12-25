@@ -1,7 +1,7 @@
 {
   imports = [
     ./btrfs.nix
-    ./cosmic.nix
+    ./gaming.nix
     ./locale.nix
     ./networking.nix
     ./niri.nix

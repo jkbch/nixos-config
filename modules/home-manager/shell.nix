@@ -26,6 +26,34 @@
       scrollback = {
         lines = 10000;
       };
+      # Gruvbox Dark palette
+      colors-dark = {
+        background = "282828";
+        foreground = "ebdbb2";
+        selection-foreground = "ebdbb2";
+        selection-background = "504945";
+        regular0 = "282828"; # black
+        regular1 = "cc241d"; # red
+        regular2 = "98971a"; # green
+        regular3 = "d79921"; # yellow
+        regular4 = "458588"; # blue
+        regular5 = "b16286"; # magenta
+        regular6 = "689d6a"; # cyan
+        regular7 = "a89984"; # white
+        bright0 = "928374"; # bright black
+        bright1 = "fb4934"; # bright red
+        bright2 = "b8bb26"; # bright green
+        bright3 = "fabd2f"; # bright yellow
+        bright4 = "83a598"; # bright blue
+        bright5 = "d3869b"; # bright magenta
+        bright6 = "8ec07c"; # bright cyan
+        bright7 = "ebdbb2"; # bright white
+      };
+      key-bindings = {
+        # Also allow zoom on zi's physical '-' (%) and '=' (@) keys
+        font-increase = "Control+plus Control+equal Control+at Control+KP_Add";
+        font-decrease = "Control+minus Control+percent Control+KP_Subtract";
+      };
     };
   };
 
@@ -43,6 +71,10 @@
       save = 100000;
     };
 
+    shellAliases = {
+      sp = "spotatui";
+    };
+
     initContent = ''
       setopt extendedglob nomatch notify
       unsetopt autocd beep
@@ -52,7 +84,7 @@
     '';
   };
 
-  # Starship prompt (official pure-preset + subtle Nix devShell indicator)
+  # Starship prompt (official pure-preset tuned to Gruvbox Dark + Nix indicator)
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
@@ -72,23 +104,23 @@
       ];
 
       directory = {
-        style = "blue";
+        style = "#83a598";
       };
 
       character = {
-        success_symbol = "[❯](purple)";
-        error_symbol = "[❯](red)";
-        vimcmd_symbol = "[❮](green)";
+        success_symbol = "[❯](#d3869b)";
+        error_symbol = "[❯](#fb4934)";
+        vimcmd_symbol = "[❮](#b8bb26)";
       };
 
       git_branch = {
         format = "[$branch]($style)";
-        style = "bright-black";
+        style = "#928374";
       };
 
       git_status = {
-        format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style)";
-        style = "cyan";
+        format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](#d3869b) ($ahead_behind$stashed)]($style)";
+        style = "#8ec07c";
         conflicted = "​";
         untracked = "​";
         modified = "​";
@@ -100,39 +132,86 @@
 
       git_state = {
         format = "\\([$state( $progress_current/$progress_total)]($style)\\) ";
-        style = "bright-black";
+        style = "#928374";
       };
 
       nix_shell = {
         format = "[$symbol]($style) ";
         symbol = "";
-        style = "cyan";
+        style = "#8ec07c";
       };
 
       cmd_duration = {
         format = "[$duration]($style) ";
-        style = "yellow";
+        style = "#fabd2f";
       };
 
       python = {
         format = "[$virtualenv]($style) ";
-        style = "bright-black";
+        style = "#928374";
         detect_extensions = [ ];
         detect_files = [ ];
       };
     };
   };
 
-  # Yazi terminal file manager (cd-on-quit via `y`)
+  # Yazi terminal file manager (cd-on-quit via `y`, Gruvbox Dark theme)
   programs.yazi = {
     enable = true;
     enableZshIntegration = true;
     shellWrapperName = "y";
+    theme = {
+      mgr = {
+        cwd = { fg = "#8ec07c"; };
+        hovered = { reversed = true; };
+        preview_hovered = { underline = true; };
+        find_keyword = { fg = "#fabd2f"; bold = true; italic = true; underline = true; };
+        find_position = { fg = "#fe8019"; bg = "reset"; bold = true; italic = true; };
+        marker_copied = { fg = "#b8bb26"; bg = "#b8bb26"; };
+        marker_cut = { fg = "#fb4934"; bg = "#fb4934"; };
+        marker_marked = { fg = "#83a598"; bg = "#83a598"; };
+        marker_selected = { fg = "#fabd2f"; bg = "#fabd2f"; };
+        count_copied = { fg = "#282828"; bg = "#b8bb26"; };
+        count_cut = { fg = "#282828"; bg = "#fb4934"; };
+        count_selected = { fg = "#282828"; bg = "#fabd2f"; };
+        border_symbol = "│";
+        border_style = { fg = "#665c54"; };
+      };
+      tabs = {
+        active = { fg = "#282828"; bg = "#d79921"; bold = true; };
+        inactive = { fg = "#a89984"; bg = "#3c3836"; };
+      };
+      mode = {
+        normal_main = { fg = "#282828"; bg = "#a89984"; bold = true; };
+        normal_alt = { fg = "#ebdbb2"; bg = "#504945"; };
+        select_main = { fg = "#282828"; bg = "#fe8019"; bold = true; };
+        select_alt = { fg = "#ebdbb2"; bg = "#504945"; };
+        unset_main = { fg = "#282828"; bg = "#b8bb26"; bold = true; };
+        unset_alt = { fg = "#ebdbb2"; bg = "#504945"; };
+      };
+      status = {
+        overall = { fg = "#ebdbb2"; bg = "#3c3836"; };
+        perm_type = { fg = "#83a598"; };
+        perm_read = { fg = "#fabd2f"; };
+        perm_write = { fg = "#fb4934"; };
+        perm_exec = { fg = "#b8bb26"; };
+        perm_sep = { fg = "#665c54"; };
+      };
+      input = {
+        border = { fg = "#d79921"; };
+        title = { fg = "#ebdbb2"; };
+        value = { fg = "#ebdbb2"; };
+        selected = { reversed = true; };
+      };
+    };
   };
 
-  # Core CLI tools (rasmus-kirk terminalTools inspired)
+  # Core CLI tools (Gruvbox Dark themed)
   programs.bat = {
     enable = true;
+    config = {
+      theme = "gruvbox-dark";
+    };
     extraPackages = with pkgs.bat-extras; [
       batman
     ];
@@ -148,9 +227,36 @@
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
+    colors = {
+      bg = "#282828";
+      "bg+" = "#3c3836";
+      fg = "#ebdbb2";
+      "fg+" = "#fbf1c7";
+      hl = "#fabd2f";
+      "hl+" = "#fe8019";
+      info = "#83a598";
+      prompt = "#b8bb26";
+      pointer = "#fb4934";
+      marker = "#d3869b";
+      spinner = "#fabd2f";
+      header = "#665c54";
+      border = "#504945";
+    };
   };
 
-  programs.btop.enable = true;
+  # Smart cd (`z`) + powers Yazi's `z` frecent-directory jump
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  programs.btop = {
+    enable = true;
+    settings = {
+      color_theme = "gruvbox_dark_v2";
+      theme_background = false;
+    };
+  };
 
   home.packages = with pkgs; [
     # Yazi preview dependencies & search tools

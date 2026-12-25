@@ -92,31 +92,19 @@ let
                     f.writelines(out_lines)
         EOF
 
-        # Verify libxkbcommon compiles zi + dk(nodeadkeys) + grp:ctrls_toggle cleanly
-        XKB_CONFIG_ROOT="$out/share/X11/xkb" xkbvalidate pc105 "zi,dk" ",nodeadkeys" "grp:ctrls_toggle"
+        # Verify libxkbcommon compiles zi + dk(nodeadkeys) + options cleanly
+        XKB_CONFIG_ROOT="$out/share/X11/xkb" xkbvalidate pc105 "zi,dk" ",nodeadkeys" "grp:ctrls_toggle,altwin:swap_alt_win"
       '';
 
   xkbDir = "${xkbZi}/share/X11/xkb";
-
-  greeterXkbConfig = pkgs.writeText "cosmic-greeter-xkb-config" ''
-    (
-        rules: "",
-        model: "",
-        layout: "zi,dk",
-        variant: ",nodeadkeys",
-        options: Some("grp:ctrls_toggle"),
-        repeat_delay: 600,
-        repeat_rate: 25,
-    )
-  '';
 in
 {
-  # Point NixOS & COSMIC (X11_BASE_RULES_XML) to our custom XKB root
+  # Point NixOS & libxkbcommon to our custom XKB root
   services.xserver.xkb = {
     dir = xkbDir;
     layout = "zi,dk";
     variant = ",nodeadkeys";
-    options = "grp:ctrls_toggle";
+    options = "grp:ctrls_toggle,altwin:swap_alt_win";
   };
 
   # Ensure libxkbcommon finds zi in both desktop sessions and system services
@@ -124,19 +112,12 @@ in
   environment.sessionVariables.XKB_CONFIG_ROOT = xkbDir;
   environment.etc."X11/xkb".source = xkbDir;
 
-  # Ensure cosmic-greeter (greetd) has zi available at login
+  # Ensure greetd / noctalia-greeter defaults to zi + dk(nodeadkeys) at login
+  # while keeping /var/lib/noctalia-greeter/greeter.toml writable for greeter-sync
   systemd.services.greetd.environment = {
     XKB_CONFIG_ROOT = xkbDir;
-    X11_BASE_RULES_XML = "${xkbDir}/rules/base.xml";
-    X11_EXTRA_RULES_XML = "${xkbDir}/rules/base.extras.xml";
+    XKB_DEFAULT_LAYOUT = "zi,dk";
+    XKB_DEFAULT_VARIANT = ",nodeadkeys";
+    XKB_DEFAULT_OPTIONS = "grp:ctrls_toggle,altwin:swap_alt_win";
   };
-
-  # Configure cosmic-greeter to default to zi + dk(nodeadkeys) with grp:ctrls_toggle
-  systemd.tmpfiles.rules = [
-    "d /var/lib/cosmic-greeter/.config 0755 cosmic-greeter cosmic-greeter -"
-    "d /var/lib/cosmic-greeter/.config/cosmic 0755 cosmic-greeter cosmic-greeter -"
-    "d /var/lib/cosmic-greeter/.config/cosmic/com.system76.CosmicComp 0755 cosmic-greeter cosmic-greeter -"
-    "d /var/lib/cosmic-greeter/.config/cosmic/com.system76.CosmicComp/v1 0755 cosmic-greeter cosmic-greeter -"
-    "L+ /var/lib/cosmic-greeter/.config/cosmic/com.system76.CosmicComp/v1/xkb_config - - - - ${greeterXkbConfig}"
-  ];
 }

@@ -65,6 +65,7 @@
     "nvim/lua/config/options.lua".source = ./config/lua/config/options.lua;
     "nvim/lua/config/autocmds.lua".source = ./config/lua/config/autocmds.lua;
     "nvim/lua/config/keymaps.lua".source = ./config/lua/config/keymaps.lua;
+    "nvim/lua/plugins/colorscheme.lua".source = ./config/lua/plugins/colorscheme.lua;
     "nvim/lua/plugins/nix.lua".source = ./config/lua/plugins/nix.lua;
     "nvim/lua/plugins/markdown.lua".source = ./config/lua/plugins/markdown.lua;
     "nvim/lua/plugins/luasnip.lua".source = ./config/lua/plugins/luasnip.lua;
