@@ -47,7 +47,8 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `Mod+S` | Noctalia Control Center |
 | `Mod+Alt+L` | Lock screen |
 | `Mod+Shift+E` | Noctalia Session menu (reboot / poweroff / logout) |
-| Close laptop lid | Lock screen automatically |
+| Close laptop lid (battery) | Lock + `s2idle` suspend → auto-hibernate to swap after **1 hour** (~0 W) |
+| Close laptop lid (AC / docked) | Lock + `s2idle` suspend on AC; stay awake when docked to an external monitor |
 
 ### Windows, Columns & Overview
 | Shortcut | Action |
@@ -207,6 +208,7 @@ nixos-config/
 │   ├── networking.nix                # NetworkManager, Bluetooth, Mullvad VPN
 │   ├── niri.nix                      # Niri, noctalia-greeter, fonts, PAM, system desktop deps
 │   ├── nix.nix                       # Flakes, allowUnfree, nh, auto-optimise-store
+│   ├── power.nix                     # Swap hibernation + 1h suspend-then-hibernate on lid close
 │   ├── tuxedo.nix                    # tuxedo-drivers (90% battery cap), tailord/tailor-gui, fwupd
 │   └── xkb-zi/                       # Custom `zi` XKB layout derivation + build-time validation
 └── modules/home-manager/

@@ -6,6 +6,7 @@
     ./networking.nix
     ./niri.nix
     ./nix.nix
+    ./power.nix
     ./tuxedo.nix
     ./xkb-zi
   ];
