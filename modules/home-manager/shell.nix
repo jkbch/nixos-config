@@ -260,6 +260,7 @@
 
   home.packages = with pkgs; [
     # Yazi preview dependencies & search tools
+    _7zz-rar
     ffmpegthumbnailer
     poppler-utils
     imagemagick
@@ -273,6 +274,8 @@
     duf
     tealdeer
     trash-cli
+    unzip
+    zip
     wl-clipboard
     rsync
   ];

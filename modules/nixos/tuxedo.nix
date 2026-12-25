@@ -11,4 +11,7 @@
     enable = true;
     tailor-gui.enable = true;
   };
+
+  # Firmware updates (BIOS/NVMe/peripherals via `fwupdmgr`)
+  services.fwupd.enable = true;
 }

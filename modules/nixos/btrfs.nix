@@ -10,4 +10,7 @@
     enable = true;
     interval = "monthly";
   };
+
+  # Weekly SSD TRIM for NVMe longevity.
+  services.fstrim.enable = true;
 }

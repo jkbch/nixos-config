@@ -112,9 +112,14 @@ EOF
     };
   };
 
+  # Wayland clipboard history daemon (text + images, works with Noctalia clipboard panel)
+  services.cliphist.enable = true;
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
+      "application/pdf" = "org.pwmt.zathura.desktop";
+
       "image/bmp" = "imv.desktop";
       "image/gif" = "imv.desktop";
       "image/heif" = "imv.desktop";
@@ -124,6 +129,13 @@ EOF
       "image/svg+xml" = "imv.desktop";
       "image/tiff" = "imv.desktop";
       "image/webp" = "imv.desktop";
+
+      "video/mp4" = "mpv.desktop";
+      "video/ogg" = "mpv.desktop";
+      "video/quicktime" = "mpv.desktop";
+      "video/webm" = "mpv.desktop";
+      "video/x-matroska" = "mpv.desktop";
+      "video/x-msvideo" = "mpv.desktop";
     };
   };
 
