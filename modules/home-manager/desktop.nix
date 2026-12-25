@@ -112,6 +112,12 @@ EOF
     };
   };
 
+  # Email & calendar client (follows GTK Gruvbox Dark theme)
+  programs.thunderbird = {
+    enable = true;
+    profiles = { };
+  };
+
   # Wayland clipboard history daemon (text + images, works with Noctalia clipboard panel)
   services.cliphist.enable = true;
 
@@ -119,6 +125,7 @@ EOF
     enable = true;
     defaultApplications = {
       "application/pdf" = "org.pwmt.zathura.desktop";
+      "x-scheme-handler/mailto" = "thunderbird.desktop";
 
       "image/bmp" = "imv.desktop";
       "image/gif" = "imv.desktop";
