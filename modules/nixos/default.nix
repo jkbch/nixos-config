@@ -2,6 +2,7 @@
   imports = [
     ./btrfs.nix
     ./gaming.nix
+    ./hardening.nix
     ./locale.nix
     ./networking.nix
     ./niri.nix

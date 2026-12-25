@@ -154,6 +154,21 @@ in
 
       # Use bat (via batman) for syntax-highlighted man pages
       eval "$(batman --export-env)"
+
+      # Syntax-highlighted `--help` output
+      help() {
+        "$@" --help 2>&1 | bat --plain --language=help
+      }
+
+      # Fuzzy find-in-files with ripgrep + fzf preview
+      fif() {
+        if [ "$#" -eq 0 ]; then
+          echo "Usage: fif <pattern>" >&2
+          return 1
+        fi
+        rg --files-with-matches --no-messages "$1" \
+          | fzf --preview "rg --colors 'match:bg:yellow' --ignore-case --pretty --context 10 '$1' {}"
+      }
     '';
   };
 
@@ -228,11 +243,72 @@ in
     };
   };
 
-  # Yazi terminal file manager (cd-on-quit via `y`, Gruvbox Dark theme)
+  # Yazi terminal file manager (cd-on-quit via `y`, Gruvbox Dark + plugins)
   programs.yazi = {
     enable = true;
     enableZshIntegration = true;
     shellWrapperName = "y";
+    initLua = ''
+      require("git"):setup()
+      require("full-border"):setup()
+    '';
+    plugins = {
+      chmod = pkgs.yaziPlugins.chmod;
+      full-border = pkgs.yaziPlugins.full-border;
+      git = pkgs.yaziPlugins.git;
+      smart-filter = pkgs.yaziPlugins.smart-filter;
+      toggle-pane = pkgs.yaziPlugins.toggle-pane;
+    };
+    settings = {
+      preview = {
+        max_width = 2880;
+        max_height = 1800;
+      };
+      plugin.prepend_fetchers = [
+        {
+          id = "git";
+          url = "*";
+          run = "git";
+        }
+        {
+          id = "git";
+          url = "*/";
+          run = "git";
+        }
+      ];
+    };
+    keymap.mgr.prepend_keymap = [
+      {
+        on = "e";
+        run = "shell --block -- $EDITOR %s";
+        desc = "Open selected files in Neovim";
+      }
+      {
+        on = [ "a" "d" ];
+        run = "shell -- dragon-drop -x -i -T %h";
+        desc = "Drag and drop file(s)";
+      }
+      {
+        on = "'";
+        run = "plugin smart-filter";
+        desc = "Smart filter";
+      }
+      {
+        on = [ "c" "m" ];
+        run = "plugin chmod";
+        desc = "Chmod selected files";
+      }
+      {
+        on = "t";
+        run = "plugin toggle-pane min-preview";
+        desc = "Toggle preview pane";
+      }
+      {
+        on = "T";
+        run = "plugin toggle-pane max-preview";
+        desc = "Maximize/restore preview pane";
+      }
+    ];
     theme = {
       mgr = {
         cwd = { fg = "#8ec07c"; };
@@ -383,11 +459,37 @@ in
     '';
   };
 
+  # Auto-updating tldr command cheat sheets
+  programs.tealdeer = {
+    enable = true;
+    enableAutoUpdates = true;
+  };
+
+  # Automatically empty trash-cli items older than 30 days
+  systemd.user.services.trash-cleaner = {
+    Unit.Description = "Empty trash-cli items older than 30 days";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.trash-cli}/bin/trash-empty -f 30";
+    };
+  };
+
+  systemd.user.timers.trash-cleaner = {
+    Unit.Description = "Daily trash-cli cleanup timer";
+    Timer = {
+      OnCalendar = "daily";
+      Persistent = true;
+      RandomizedDelaySec = "1h";
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
   home.packages = with pkgs; [
     bwPicker
 
-    # Yazi preview dependencies & search tools
+    # Yazi preview dependencies, drag-and-drop & search tools
     _7zz-rar
+    dragon-drop
     ffmpegthumbnailer
     poppler-utils
     imagemagick
@@ -399,7 +501,6 @@ in
     # Additional CLI tools
     dust
     duf
-    tealdeer
     trash-cli
     unzip
     zip

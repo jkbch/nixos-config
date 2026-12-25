@@ -8,6 +8,36 @@
         email = "jkbch@coga.io";
       };
       init.defaultBranch = "main";
+      push.autoSetupRemote = true;
+      branch.autoSetupMerge = "simple";
+      alias = {
+        tree = "log --graph --decorate --pretty=oneline --abbrev-commit";
+        unstage = "restore --staged";
+      };
+    };
+  };
+
+  # Side-by-side Gruvbox syntax-highlighted Git diffs
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      dark = true;
+      side-by-side = true;
+      line-numbers = true;
+      navigate = true;
+      syntax-theme = "gruvbox-dark";
+      plus-style = "syntax #32361a";
+      plus-emph-style = "syntax #4c5322";
+      minus-style = "syntax #3c1f1e";
+      minus-emph-style = "syntax #662724";
+      line-numbers-left-style = "#665c54";
+      line-numbers-right-style = "#665c54";
+      line-numbers-plus-style = "#b8bb26";
+      line-numbers-minus-style = "#fb4934";
+      file-style = "bold #fabd2f";
+      file-decoration-style = "#d79921 ul";
+      hunk-header-decoration-style = "#504945 box";
     };
   };
 
@@ -16,6 +46,12 @@
     enable = true;
     enableZshIntegration = true;
     settings = {
+      git.pagers = [
+        {
+          colorArg = "always";
+          pager = "delta --dark --paging=never";
+        }
+      ];
       gui = {
         nerdFontsVersion = "3";
         theme = {

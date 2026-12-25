@@ -99,10 +99,12 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `btop` | **btop** | Gruvbox system monitor (CPU/RAM/GPU/disk/net) |
 | `discord` / `spotify` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+Space`) |
 | `bat <file>` / `man <cmd>` | **bat / batman** | Syntax-highlighted file viewer & man pages |
+| `help <cmd>` | **bat help** | Syntax-highlighted `<cmd> --help` output |
+| `fif <text>` | **ripgrep + fzf** | Live fuzzy search inside file contents with preview |
 | `eza` | **eza** | Modern `ls` with icons and Git status |
 | `dust` / `duf` | **dust / duf** | Visual disk usage (`du`) & mounted filesystems (`df`) |
-| `tldr <cmd>` | **tealdeer** | Quick command cheat sheets |
-| `trash-put <file>` | **trash-cli** | Safe delete to trash |
+| `tldr <cmd>` | **tealdeer** | Auto-updating CLI cheat sheets |
+| `trash-put <file>` | **trash-cli** | Safe delete to trash (auto-purged after 30 days) |
 
 ### Foot Terminal Shortcuts
 | Shortcut | Action |
@@ -120,6 +122,11 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | :--- | :--- |
 | `h/j/k/l` | Navigate parent / down / up / enter directory |
 | `Enter` | Open file in default app (`nvim` for text, `imv` for images, `zathura` for PDFs, `mpv` for video) |
+| `e` | Open selected file(s) directly in Neovim |
+| `t` / `T` | Toggle preview pane / maximize preview pane |
+| `'` | Smart live filter |
+| `a d` | Pop up drag-and-drop handle (`dragon-drop`) for LibreWolf / Discord / Thunderbird |
+| `c m` | Change permissions (`chmod`) on selected files |
 | `Space` | Toggle select file |
 | `y` / `x` / `p` | Copy / Cut / Paste |
 | `a` / `r` / `d` | Create file or folder (`dir/`) / Rename / Trash (`D` = permanent delete) |
@@ -204,6 +211,7 @@ nixos-config/
 ├── modules/nixos/
 │   ├── btrfs.nix                     # zstd compression, monthly scrub, weekly fstrim
 │   ├── gaming.nix                    # Steam, Proton-GE, GameMode, Gamescope
+│   ├── hardening.nix                 # Clean /tmp on boot, disable TIOCSTI, wheel-only sudo
 │   ├── locale.nix                    # Europe/Copenhagen, en_US text + da_DK regional formats
 │   ├── networking.nix                # NetworkManager, Bluetooth, Mullvad VPN
 │   ├── niri.nix                      # Niri, noctalia-greeter, fonts, PAM, system desktop deps
