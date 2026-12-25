@@ -2,6 +2,17 @@
   programs.librewolf = {
     enable = true;
 
+    # Clear cookies, site data, and cache whenever LibreWolf closes
+    # (still allows per-site exceptions in Settings -> Manage Exceptions)
+    settings = {
+      "privacy.sanitize.sanitizeOnShutdown" = true;
+      "privacy.clearOnShutdown.cookies" = true;
+      "privacy.clearOnShutdown.offlineApps" = true;
+      "privacy.clearOnShutdown.cache" = true;
+      "privacy.clearOnShutdown_v2.cookiesAndStorage" = true;
+      "privacy.clearOnShutdown_v2.cache" = true;
+    };
+
     policies = {
       ExtensionSettings = {
         # uBlock Origin
