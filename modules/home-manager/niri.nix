@@ -203,6 +203,18 @@ in
 {
   home.packages = with pkgs; [
     noctalia
+
+    # Runtime deps for Noctalia plugins (fel/ocr + noctalia/bitwarden)
+    bitwarden-cli
+    grim
+    slurp
+    (tesseract.override {
+      enableLanguages = [
+        "eng"
+        "dan"
+      ];
+    })
+    wtype
   ];
 
   xdg.configFile."niri/config.kdl".source = niriConfigValidated;

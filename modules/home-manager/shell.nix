@@ -5,9 +5,9 @@
 }:
 
 let
-  # Interactive Bitwarden (`rbw`) + Gruvbox `fzf` picker for Wayland
+  # Interactive Bitwarden (`rbw`) + Gruvbox `fzf` picker for Wayland (`bwp`, avoids colliding with bitwarden-cli `bw`)
   bwPicker = pkgs.writeShellApplication {
-    name = "bw";
+    name = "bwp";
     runtimeInputs = with pkgs; [
       cliphist
       coreutils

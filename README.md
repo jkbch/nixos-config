@@ -92,7 +92,7 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `y` | **Yazi** | Terminal file manager (cd-on-quit, Sixel image previews) |
 | `z <dir>` | **Zoxide** | Smart frecent directory jump |
 | `lg` | **Lazygit** | Gruvbox Git TUI (cd-on-quit) |
-| `bw` | **Bitwarden (`rbw` + `fzf`)** | Fuzzy-search vault & copy password/username/2FA |
+| `bwp` | **Bitwarden (`rbw` + `fzf`)** | Fuzzy-search vault & copy password/username/2FA *(also `/bw` in Noctalia `Mod+Space`)* |
 | `sp` | **Spotatui** | Terminal Spotify client (Soloist lossless audio engine) |
 | `opencode` / `oc-box` | **OpenCode** | Terminal AI coding agent (`oc-box` runs it sandboxed in Bubblewrap) |
 | `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--rw .`, `--ro <dir>`, `--opencode`) |
@@ -138,12 +138,12 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `q` / `Q` | Quit and `cd` into current folder / Quit without `cd` |
 | `~` | Show all Yazi keybindings |
 
-### Bitwarden Picker (`bw` / `rbw`)
-- **First-time setup:** `rbw register && rbw login` *(API key from Bitwarden Web Vault → Account Settings → Security → Keys)*
-- **Inside `bw`:**
+### Bitwarden Picker (`bwp` / `rbw` & Noctalia `/bw`)
+- **Terminal (`bwp`):** run `rbw register && rbw login` once *(API key from Bitwarden Web Vault → Account Settings → Security → Keys)*, then run **`bwp`**:
   - `Enter` → copy **password** *(excluded from `cliphist`, auto-clears clipboard after 30s)*
   - `Ctrl+U` → copy **username**
   - `Ctrl+T` → copy **2FA / TOTP code** *(excluded from `cliphist`, auto-clears after 30s)*
+- **Noctalia launcher (`/bw`):** press `Mod+Space` → type `/bw` → **Log in** once (uses official `bitwarden-cli`, supports `wtype` Autotype).
 - **Other commands:** `rbw sync` (refresh vault), `rbw lock` (lock immediately), `rbw get <name>`, `rbw code <name>`
 
 ### Image Viewer (`imv`)
