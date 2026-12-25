@@ -54,21 +54,14 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ### Windows, Columns & Overview
 | Shortcut | Action |
 | :--- | :--- |
-| `Mod+O` / `Mod+Shift+O` | Toggle Workspace Overview / Window Spread Overview |
+| `Mod+O` | Toggle Workspace Overview |
 | `Mod+Q` | Close focused window |
 | `Mod+R` | Cycle preset column widths (`33%` → `50%` → `67%` → `100%`) |
 | `Mod+F` | Maximize column width (`100%` ↔ previous) |
 | `Mod+Shift+F` | Fullscreen window |
 | `Mod+C` | Center focused column |
 | `Mod+V` | Toggle floating window |
-| `Mod+W` | Toggle tabbed group for stacked windows in column |
 | `Mod+M` | Cycle current workspace layout (`scrolling` → `dwindle` → `master` → `stacking`) |
-| `Mod+Shift+Return` | Toggle floating **Foot** scratchpad terminal |
-| `Mod+P` | Toggle floating **Spotatui** music scratchpad |
-| `Mod+Shift+Space` / `Mod+Tab` | Stash/unstash focused window in `quick` scratchpad / toggle `quick` scratchpad |
-| `Mod+G` / `Mod+Shift+G` / `Mod+Alt+G` | Toggle / cycle GLSL border effects (`pulse`, `audio`) / open Shader Browser |
-| `Mod+F1` / `Mod+Shift+F1` | Umbriel keybind cheatsheet / searchable Keybinds panel |
-| `Mod+Wheel` / `Mod+Ctrl+Wheel` (`Mod+Ctrl+0`) | Focus left/right column / smooth cursor zoom (reset zoom) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Window switcher |
 | `Mod+%` / `Mod+@` *(physical `-` / `=` on `zi`)* | Shrink / grow column width (`-10%` / `+10%`) |
 | `Mod+Shift+H` / `Mod+Shift+L` | Stack / unstack window into left / right column |

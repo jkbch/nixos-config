@@ -36,23 +36,13 @@ EOF
     # Installed system-wide by the NixOS module
     package = null;
     settings = ''
-      # Bundled GLSL effect presets (toggled on demand via Mod+G / Mod+Shift+G, plus screencast & workspace wipe)
-      [include]
-      files = [
-        "/run/current-system/sw/share/umbriel/effects/animation/workspace_wipe/effect.toml",
-        "/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml",
-        "/run/current-system/sw/share/umbriel/effects/border/audio/effect.toml",
-        "/run/current-system/sw/share/umbriel/effects/screen/vignette/effect.toml",
-      ]
-
-      # Writable outputs.toml (umbriel-displays), noctalia-shaders.toml (umbriel-shaders), & Noctalia live theme palette
+      # Writable outputs.toml (prponkshe/umbriel-displays) & Noctalia live theme palette
       [include.optional]
-      files = ["outputs.toml", "noctalia-shaders.toml", "noctalia.toml"]
+      files = ["outputs.toml", "noctalia.toml"]
 
       [general]
       autostart = ["noctalia"]
       xwayland = true
-      xwayland_native_resolution = true
       xwayland_primary_output = "Microstep MAG322CQRV DA4A019261268"
       show_cheatsheet = false
 
@@ -76,10 +66,6 @@ EOF
       tap = true
       natural_scroll = true
       disable_while_typing = true
-
-      [input.focus]
-      follows_mouse = "sloppy"
-      hover_raises = false
 
       [layout]
       mode = "scrolling"
@@ -116,79 +102,16 @@ EOF
       unfocused = "#504945FF"
       outer = "#1D2021FF"
 
-      # Optional GLSL effects: vignette indicator while screen-sharing; border effects toggled via Mod+G / Mod+Shift+G
-      [effects.pool.borders]
-      kind = "border"
-      choose = ["pulse", "audio"]
-      selection = "round_robin"
-
-      [effects]
-      screen_cast = "vignette"
-
-      # Subtle focus/dialog dimming, workspace wipe transition, and top-left overview hot corner
-      [animation.workspaces]
-      style = "reveal"
-      effect = "workspace_wipe"
-      duration_ms = 300
-      curve = "easeout"
-
-      [animation.dialogs]
-      dim = 0.3
-
-      [animation.dim_unfocused]
-      dim = 0.12
-
-      [hot_corners.top_left]
-      enabled = true
-      delay_ms = 400
-      action = "overview-open"
-
-      # Named scratchpads (follow you across workspaces and monitors)
-      [[scratchpad]]
-      name = "term"
-      spawn_when_empty = "foot --app-id foot-scratchpad"
-      proportional_size = true
-      modal = false
-      sticky = true
-      capture_launches = false
-
-      [[scratchpad]]
-      name = "music"
-      spawn_when_empty = "foot --app-id spotatui-scratchpad -e spotatui"
-      proportional_size = true
-      modal = false
-      sticky = true
-      capture_launches = false
-
-      [[scratchpad]]
-      name = "quick"
-      proportional_size = true
-      modal = false
-      sticky = true
-      capture_launches = false
-
       # Window rules
       [[window_rule]]
       blur = true
-
-      [[window_rule]]
-      match.app_id = "^foot-scratchpad$"
-      default_scratchpad = "term"
-      default_floating = true
-      default_floating_size = { width = 0.75, height = 0.7 }
-
-      [[window_rule]]
-      match.app_id = "^spotatui-scratchpad$"
-      default_scratchpad = "music"
-      default_floating = true
-      default_floating_size = { width = 0.78, height = 0.78 }
 
       # Open LibreWolf at full scrolling column width by default
       [[window_rule]]
       match.app_id = "^librewolf$"
       default_scrolling_extent = 1.0
 
-      # Float Noctalia & Umbriel helper dialogs
+      # Float Noctalia, Umbriel, and Luciole dialogs
       [[window_rule]]
       match.app_id = "^dev\\.noctalia\\.Noctalia$"
       default_floating = true
@@ -204,7 +127,6 @@ EOF
       default_floating = true
       default_floating_size_px = { width = 940, height = 640 }
 
-      # Float Luciole XDG Open/Save file chooser dialogs
       [[window_rule]]
       match.app_id = "^dev\\.noctalia\\.luciole-chooser$"
       default_floating = true
@@ -239,9 +161,8 @@ EOF
       blur_optimized = false
 
       [keybinds]
-      # Cheat sheet overlay (Mod+F1 = Mod+Extend+1 on zi) & searchable keybinds panel
+      # Cheat sheet overlay (Mod+F1 = Mod+Extend+1 on zi)
       "Mod+F1" = { action = "cheatsheet-toggle", repeat = false }
-      "Mod+Shift+F1" = { action = "spawn noctalia msg panel-toggle soul/umbriel-keybinds:panel", repeat = false }
 
       # Apps & Noctalia shell controls
       "Mod+T" = { action = "spawn foot", repeat = false }
@@ -255,35 +176,17 @@ EOF
       "Mod+Shift+E" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
       "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
-      # Window, column, tab & overview controls
+      # Window, column & overview controls
       "Mod+O" = { action = "overview-toggle", repeat = false }
-      "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
       "Mod+Q" = { action = "window-close", repeat = false }
       "Mod+R" = "window-cycle-primary-extent"
       "Mod+F" = { action = "window-toggle-maximize", repeat = false }
       "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
       "Mod+V" = { action = "window-toggle-floating", repeat = false }
       "Mod+C" = "column-center"
-      "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
       "Mod+M" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
-      "Mod+G" = { action = "effect-border-toggle", repeat = false }
-      "Mod+Shift+G" = { action = "effect-border-cycle borders", repeat = false }
-      "Mod+Alt+G" = { action = "spawn noctalia msg panel-toggle barrulus/umbriel-shaders:shaders", repeat = false }
       "Alt+Tab" = "window-switcher-hold"
       "Alt+Shift+Tab" = "window-switcher-hold reverse"
-
-      # Scroll-wheel column focus & smooth cursor-centered zoom
-      "Mod+WheelUp" = "window-focus-left"
-      "Mod+WheelDown" = "window-focus-right"
-      "Mod+Ctrl+WheelUp" = "zoom-in"
-      "Mod+Ctrl+WheelDown" = "zoom-out"
-      "Mod+Ctrl+0" = "zoom-reset"
-
-      # Scratchpads (terminal, Spotatui music player, and general quick stash)
-      "Mod+Shift+Return" = "scratchpad-toggle term"
-      "Mod+P" = "scratchpad-toggle music"
-      "Mod+Tab" = "scratchpad-toggle quick"
-      "Mod+Shift+Space" = { action = "window-toggle-scratchpad quick", repeat = false }
 
       # Focus navigation (Vim + Arrows)
       "Mod+H" = "window-focus-left"
