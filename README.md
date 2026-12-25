@@ -255,3 +255,4 @@ nixos-config/
 - `~/.local/state/chromium-webapps/` — Isolated Discord/Spotify sessions & fetched icons
 - `~/.thunderbird/` — Thunderbird accounts, mail cache, and calendars
 - `~/.config/syncthing/` — Syncthing device ID, peers, and synced folder settings (Web UI: `http://127.0.0.1:8384`)
+- `~/.config/umbriel/outputs.toml` — Monitor layout managed live by the `prponkshe/umbriel-displays` Noctalia plugin (seeded by Home Manager)

@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   pkgs,
   ...
 }:
@@ -8,6 +9,27 @@
   imports = [
     inputs.umbriel.homeModules.default
   ];
+
+  # Seed a writable outputs.toml for the Noctalia `prponkshe/umbriel-displays` plugin
+  home.activation.seedUmbrielOutputs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p "$HOME/.config/umbriel"
+    if [ ! -f "$HOME/.config/umbriel/outputs.toml" ]; then
+      cat > "$HOME/.config/umbriel/outputs.toml" <<'EOF'
+# Managed by the Noctalia `prponkshe/umbriel-displays` plugin (seeded by Home Manager)
+[output."Microstep MAG322CQRV DA4A019261268"]
+mode = "2560x1440@143.972"
+scale = 1.0
+position = [0, 0]
+vrr = "fullscreen"
+focus_at_startup = true
+
+[output."Tianma Microelectronics Ltd. TL140ADXP24-0 Unknown"]
+mode = "2880x1800@120.000"
+scale = 1.75
+position = [457, 1440]
+EOF
+    fi
+  '';
 
   programs.umbriel = {
     enable = true;
@@ -22,9 +44,9 @@
         "/run/current-system/sw/share/umbriel/effects/screen/vignette/effect.toml",
       ]
 
-      # Allow Noctalia's built-in Umbriel theme template to override colors live
+      # Writable outputs.toml (prponkshe/umbriel-displays) & Noctalia live theme palette
       [include.optional]
-      files = ["noctalia.toml"]
+      files = ["outputs.toml", "noctalia.toml"]
 
       [general]
       autostart = ["noctalia"]
@@ -41,19 +63,6 @@
       path = "~/Pictures/Screenshots/Screenshot-%Y-%m-%d_%H-%M-%S.png"
       save_to_file = true
       copy_to_clipboard = true
-
-      # Desk display layout: 32" MSI 1440p@144Hz on top, 14" laptop centered directly below
-      [output."Microstep MAG322CQRV DA4A019261268"]
-      mode = "2560x1440@143.972"
-      scale = 1.0
-      position = [0, 0]
-      vrr = "fullscreen"
-      focus_at_startup = true
-
-      [output.eDP-1]
-      mode = "2880x1800@120.000"
-      scale = 1.75
-      position = [457, 1440]
 
       [input.keyboard]
       layout = "zi,dk"
