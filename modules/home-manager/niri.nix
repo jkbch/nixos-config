@@ -12,6 +12,21 @@ let
 
     screenshot-path "~/Pictures/Screenshots/Screenshot-%Y-%m-%d_%H-%M-%S.png"
 
+    // Desk display layout: 32" MSI 1440p@144Hz on top, 14" laptop centered directly below
+    output "Microstep MAG322CQRV DA4A019261268" {
+        mode "2560x1440@143.972"
+        scale 1.0
+        position x=0 y=0
+        variable-refresh-rate on-demand=true
+        focus-at-startup
+    }
+
+    output "eDP-1" {
+        mode "2880x1800@120.000"
+        scale 1.75
+        position x=457 y=1440
+    }
+
     input {
         keyboard {
             xkb {
@@ -142,6 +157,20 @@ let
         // Column width tweaks on zi's physical '-' (AE11 = %) and '=' (AE12 = @) keys
         Mod+Percent { set-column-width "-10%"; }
         Mod+At { set-column-width "+10%"; }
+
+        // Multi-monitor focus & move column between monitors
+        Mod+Shift+Left { focus-monitor-left; }
+        Mod+Shift+Right { focus-monitor-right; }
+        Mod+Shift+Down { focus-monitor-down; }
+        Mod+Shift+Up { focus-monitor-up; }
+        Mod+Shift+Ctrl+Left { move-column-to-monitor-left; }
+        Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+        Mod+Shift+Ctrl+Down { move-column-to-monitor-down; }
+        Mod+Shift+Ctrl+Up { move-column-to-monitor-up; }
+        Mod+Shift+Ctrl+H { move-column-to-monitor-left; }
+        Mod+Shift+Ctrl+L { move-column-to-monitor-right; }
+        Mod+Shift+Ctrl+J { move-column-to-monitor-down; }
+        Mod+Shift+Ctrl+K { move-column-to-monitor-up; }
 
         // Workspaces
         Mod+U { focus-workspace-down; }

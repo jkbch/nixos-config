@@ -69,6 +69,8 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | :--- | :--- |
 | `Mod+H/J/K/L` *(or Arrows)* | Focus left / down / up / right |
 | `Mod+Ctrl+H/J/K/L` *(or Arrows)* | Move column / window left / down / up / right |
+| `Mod+Shift+Up/Down/Left/Right` | Focus monitor up / down / left / right |
+| `Mod+Shift+Ctrl+Up/Down/Left/Right` *(or `H/J/K/L`)* | Move column to monitor up / down / left / right |
 | `Mod+U` / `Mod+I` *(or `Page_Down` / `Page_Up`)* | Focus workspace down / up |
 | `Mod+1` .. `Mod+9` | Switch to workspace `1`–`9` |
 | `Mod+Ctrl+1` .. `Mod+Ctrl+9` | Move column to workspace `1`–`9` |
