@@ -1,39 +1,36 @@
 {
   inputs,
-  lib,
   pkgs,
   ...
 }:
 
 {
-  # Niri scrollable-tiling Wayland compositor
-  programs.niri = {
-    enable = true;
-    useNautilus = false;
-  };
+  imports = [
+    inputs.umbriel.nixosModules.default
+  ];
 
-  # Register Luciole as Niri's XDG FileChooser portal (with GTK fallback)
-  xdg.portal = {
-    extraPortals = [
-      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
-    config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [
-      "luciole"
-      "gtk"
-    ];
-  };
+  # Umbriel Wayland compositor (built-in Xwayland + xdg-desktop-portal-umbriel)
+  programs.umbriel.enable = true;
 
-  # Noctalia Greeter (greetd) — matches Noctalia shell and supports
-  # `noctalia msg greeter-sync` for syncing wallpaper, colors, and monitors.
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    passwordlessSyncUsers = [ "jakob" ];
+  # Register Luciole so xdg-desktop-portal-umbriel's FileChooser=luciole;gtk finds it
+  xdg.portal.extraPortals = [
+    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+
+  # Noctalia Greeter (greetd) — sync wallpaper, theme & monitors in Noctalia Settings -> Security
+  services.displayManager = {
+    defaultSession = "umbriel";
+    noctalia-greeter = {
+      enable = true;
+      passwordlessSyncUsers = [ "jakob" ];
+    };
   };
 
   # PAM service for Noctalia's built-in lockscreen
   security.pam.services.noctalia = { };
 
-  # Desktop services previously pulled in by COSMIC
+  # Desktop services (keyring, power, trash/remote mounts)
+  services.gnome.gnome-keyring.enable = true;
   services.upower.enable = true;
   services.gvfs.enable = true;
   services.power-profiles-daemon.enable = false;
@@ -62,6 +59,5 @@
     hicolor-icon-theme
     playerctl
     xdg-user-dirs
-    xwayland-satellite
   ];
 }

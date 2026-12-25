@@ -5,7 +5,7 @@
     ./dev.nix
     ./librewolf.nix
     ./neovim
-    ./niri.nix
+    ./umbriel.nix
     ./shell.nix
     ./webapps.nix
   ];

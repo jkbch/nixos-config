@@ -13,6 +13,9 @@
 
     # Native Wayland file manager & FileChooser portal (cachix branch, no nixpkgs.follows for binary cache hits)
     luciole.url = "github:noctalia-dev/luciole/cachix";
+
+    # Noctalia's native wlroots/SceneFX Wayland compositor (cachix branch, no nixpkgs.follows for binary cache hits)
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 
   outputs =

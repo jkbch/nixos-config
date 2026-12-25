@@ -2,10 +2,10 @@
 
 Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO Pulse 14 Gen3** (AMD Ryzen 7 7840HS / Radeon 780M, 2880×1800 16:10, Btrfs `compress=zstd`).
 
-- **Desktop:** Niri (scrollable-tiling Wayland compositor) + Noctalia Shell + `noctalia-greeter`
+- **Desktop:** Umbriel (Noctalia's wlroots/SceneFX Wayland compositor, scrolling layout) + Noctalia Shell + `noctalia-greeter` + Luciole
 - **Theme & Fonts:** Gruvbox Dark across all apps, **Fira Sans** (UI) & **FiraCode Nerd Font** (mono)
 - **Keyboard:** Custom `zi` ("Cetti's layout") + `dk(nodeadkeys)`
-- **COSMIC backup:** Old COSMIC + Niri config is preserved at Git tag `cosmic-snapshot`
+- **Backups:** Previous Niri + Luciole config is preserved at Git tag `niri-snapshot` (and old COSMIC at `cosmic-snapshot`)
 
 ---
 
@@ -18,7 +18,7 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | Update flake inputs & rebuild | `nix flake update --flake ~/nixos-config && nh os switch` |
 | Manual garbage collection *(also runs automatically)* | `nh clean all` |
 | Check firmware updates (BIOS/NVMe/peripherals) | `fwupdmgr refresh && fwupdmgr get-updates` |
-| Inspect old COSMIC snapshot | `git -C ~/nixos-config checkout cosmic-snapshot` *(or `git show cosmic-snapshot:...`)* |
+| Inspect previous Niri / COSMIC snapshots | `git -C ~/nixos-config show niri-snapshot:...` *(or `cosmic-snapshot`)* |
 | Open TUXEDO fan/battery GUI | `tailor-gui` |
 | Check Mullvad VPN status | `mullvad status` |
 
@@ -34,9 +34,9 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 ---
 
-## Niri & Noctalia Shortcuts
+## Umbriel & Noctalia Shortcuts
 
-> Press **`Mod+F1`** (`Mod + Extend + 1` on `zi`) anytime to show Niri's built-in hotkey overlay.
+> Press **`Mod+F1`** (`Mod + Extend + 1` on `zi`) anytime to toggle Umbriel's built-in keybind cheatsheet.
 
 ### Apps & Noctalia Shell
 | Shortcut | Action |
@@ -54,13 +54,15 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ### Windows, Columns & Overview
 | Shortcut | Action |
 | :--- | :--- |
-| `Mod+O` | Toggle Niri Overview |
+| `Mod+O` / `Mod+Shift+O` | Toggle Workspace Overview / Window Spread Overview |
 | `Mod+Q` | Close focused window |
 | `Mod+R` | Cycle preset column widths (`33%` → `50%` → `67%` → `100%`) |
 | `Mod+F` | Maximize column width (`100%` ↔ previous) |
 | `Mod+Shift+F` | Fullscreen window |
 | `Mod+C` | Center focused column |
 | `Mod+V` | Toggle floating window |
+| `Mod+W` | Toggle tabbed group for stacked windows in column |
+| `Alt+Tab` / `Alt+Shift+Tab` | Window switcher |
 | `Mod+%` / `Mod+@` *(physical `-` / `=` on `zi`)* | Shrink / grow column width (`-10%` / `+10%`) |
 | `Mod+Shift+H` / `Mod+Shift+L` | Stack / unstack window into left / right column |
 | `Mod+Shift+J` / `Mod+Shift+K` | Shrink / grow stacked window height (`-10%` / `+10%`) |
@@ -216,7 +218,7 @@ Prefix is **`Ctrl+B`** (doesn't clash with Zsh Emacs `Ctrl+A`):
 
 ```text
 nixos-config/
-├── flake.nix                         # Inputs (nixpkgs 26.11, nixos-hardware, home-manager, luciole)
+├── flake.nix                         # Inputs (nixpkgs 26.11, nixos-hardware, home-manager, luciole, umbriel)
 ├── hosts/nixos/
 │   ├── default.nix                   # Host config, PipeWire, kernel, user, Home Manager wiring
 │   └── hardware-configuration.nix    # Generated disk/Btrfs/LUKS/CPU hardware config
@@ -226,7 +228,7 @@ nixos-config/
 │   ├── hardening.nix                 # Clean /tmp on boot, disable TIOCSTI, wheel-only sudo
 │   ├── locale.nix                    # Europe/Copenhagen, en_US text + da_DK regional formats
 │   ├── networking.nix                # NetworkManager, Bluetooth, Mullvad VPN, Syncthing
-│   ├── niri.nix                      # Niri, noctalia-greeter, fonts, PAM, system desktop deps
+│   ├── umbriel.nix                   # Umbriel, xdg-desktop-portal-umbriel + Luciole portal, noctalia-greeter, fonts, PAM
 │   ├── nix.nix                       # Flakes, allowUnfree, nh, auto-optimise-store
 │   ├── power.nix                     # Swap hibernation + 1h suspend-then-hibernate on lid close
 │   ├── tuxedo.nix                    # tuxedo-drivers (90% battery cap), tailord/tailor-gui, fwupd
@@ -237,7 +239,7 @@ nixos-config/
     ├── dev.nix                       # Git, Lazygit (`lg`), direnv, OpenCode
     ├── librewolf.nix                 # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML
     ├── neovim/                       # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/LuaSnip)
-    ├── niri.nix                      # Build-validated Niri config.kdl + Noctalia
+    ├── umbriel.nix                   # Umbriel config.toml (scrolling layout, Noctalia blur, displays, keybinds) + Noctalia
     ├── shell.nix                     # Foot, Zsh, Starship (pure-preset), Tmux, Yazi, btop, fzf, zoxide
     └── webapps.nix                   # Shared Chromium + Widevine isolated web apps (Discord, Spotify)
 ```

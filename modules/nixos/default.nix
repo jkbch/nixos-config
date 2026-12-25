@@ -5,7 +5,7 @@
     ./hardening.nix
     ./locale.nix
     ./networking.nix
-    ./niri.nix
+    ./umbriel.nix
     ./nix.nix
     ./power.nix
     ./tuxedo.nix
