@@ -44,6 +44,7 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `Mod+Space` or `Mod+D` | Noctalia app launcher |
 | `Mod+T` or `Mod+Return` | Open terminal (**Foot**) |
 | `Mod+B` | Open browser (**LibreWolf**) |
+| `Mod+E` | Open file manager (**Luciole**) |
 | `Mod+S` | Noctalia Control Center |
 | `Mod+Alt+L` | Lock screen |
 | `Mod+Shift+E` | Noctalia Session menu (reboot / poweroff / logout) |
@@ -119,6 +120,11 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ---
 
 ## App Cheat Sheets
+
+### Luciole (`Mod+E` or `luciole`)
+- Native Wayland/OpenGL ES GUI file manager matching Noctalia's palette (`color_scheme = "auto"`), also registered as Niri's XDG Open/Save file picker (`dev.noctalia.luciole-chooser`) and default folder opener (`inode/directory`).
+- `Ctrl+1` / `Ctrl+2` / `Ctrl+3`: List / Grid / Miller Columns view, `Ctrl+F`: search/filter, `Ctrl+,`: Settings (saved to writable `~/.config/luciole/settings.toml`).
+- Enable **Noctalia Settings → Theme → Templates → Luciole** so Noctalia keeps `~/.config/luciole/colors.toml` synced with your active Gruvbox palette.
 
 ### Yazi (`y`)
 | Key | Action |
@@ -210,7 +216,7 @@ Prefix is **`Ctrl+B`** (doesn't clash with Zsh Emacs `Ctrl+A`):
 
 ```text
 nixos-config/
-├── flake.nix                         # Inputs (nixpkgs 26.11, nixos-hardware, home-manager)
+├── flake.nix                         # Inputs (nixpkgs 26.11, nixos-hardware, home-manager, luciole)
 ├── hosts/nixos/
 │   ├── default.nix                   # Host config, PipeWire, kernel, user, Home Manager wiring
 │   └── hardware-configuration.nix    # Generated disk/Btrfs/LUKS/CPU hardware config
@@ -227,7 +233,7 @@ nixos-config/
 │   └── xkb-zi/                       # Custom `zi` XKB layout derivation + build-time validation
 └── modules/home-manager/
     ├── box.nix                       # Bubblewrap sandbox (`box` & `oc-box` for OpenCode)
-    ├── desktop.nix                   # GTK/dconf Gruvbox, Zathura, imv, mpv, Thunderbird, upkob, spotatui+Soloist, MIME defaults
+    ├── desktop.nix                   # GTK/dconf Gruvbox, Luciole, Zathura, imv, mpv, Thunderbird, upkob, spotatui+Soloist, MIME defaults
     ├── dev.nix                       # Git, Lazygit (`lg`), direnv, OpenCode
     ├── librewolf.nix                 # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML
     ├── neovim/                       # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/LuaSnip)

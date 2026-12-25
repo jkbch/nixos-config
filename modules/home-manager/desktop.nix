@@ -1,4 +1,5 @@
 {
+  inputs,
   lib,
   pkgs,
   ...
@@ -111,6 +112,21 @@ let
   };
 in
 {
+  imports = [
+    inputs.luciole.homeModules.default
+  ];
+
+  # Native Wayland/OpenGL ES GUI file manager & FileChooser portal (syncs with Noctalia theme)
+  programs.luciole = {
+    enable = true;
+    settings = {
+      browser = {
+        color_scheme = "auto";
+        terminal_command = "foot";
+      };
+    };
+  };
+
   # GTK & GNOME/portal dark-mode + Gruvbox + Fira Sans defaults
   gtk = {
     enable = true;
@@ -221,6 +237,7 @@ EOF
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
+      "inode/directory" = "dev.noctalia.luciole.desktop";
       "application/pdf" = "org.pwmt.zathura.desktop";
       "x-scheme-handler/mailto" = "thunderbird.desktop";
 

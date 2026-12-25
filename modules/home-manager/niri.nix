@@ -97,6 +97,12 @@ let
         open-floating true
     }
 
+    // Float Luciole XDG Open/Save file chooser dialogs
+    window-rule {
+        match app-id=r#"^dev\.noctalia\.luciole-chooser$"#
+        open-floating true
+    }
+
     // Float Steam notification popups in the bottom-right corner
     window-rule {
         match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
@@ -111,6 +117,7 @@ let
         Mod+T hotkey-overlay-title="Open Terminal (Foot)" { spawn "foot"; }
         Mod+Return hotkey-overlay-title="Open Terminal (Foot)" { spawn "foot"; }
         Mod+B hotkey-overlay-title="Open Browser (LibreWolf)" { spawn "librewolf"; }
+        Mod+E hotkey-overlay-title="Open Files (Luciole)" { spawn "luciole"; }
         Mod+D hotkey-overlay-title="Noctalia Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
         Mod+Space hotkey-overlay-title="Noctalia Launcher" { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
         Mod+S hotkey-overlay-title="Noctalia Control Center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }

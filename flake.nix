@@ -10,6 +10,9 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Native Wayland file manager & FileChooser portal (cachix branch, no nixpkgs.follows for binary cache hits)
+    luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
   outputs =

@@ -1,11 +1,27 @@
 {
+  inputs,
+  lib,
   pkgs,
   ...
 }:
 
 {
   # Niri scrollable-tiling Wayland compositor
-  programs.niri.enable = true;
+  programs.niri = {
+    enable = true;
+    useNautilus = false;
+  };
+
+  # Register Luciole as Niri's XDG FileChooser portal (with GTK fallback)
+  xdg.portal = {
+    extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
+    config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [
+      "luciole"
+      "gtk"
+    ];
+  };
 
   # Noctalia Greeter (greetd) — matches Noctalia shell and supports
   # `noctalia msg greeter-sync` for syncing wallpaper, colors, and monitors.
