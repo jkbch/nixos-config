@@ -186,13 +186,9 @@ Prefix is **`Ctrl+B`** (doesn't clash with Zsh Emacs `Ctrl+A`):
 | `Ctrl+B d` | Detach session (`tmux attach` to resume) |
 
 ### Wallpapers
-- **Animated Gruvbox forest (default via `mpvpaper.service`):** `~/Videos/gruvbox-forest.mp4`
-  - Auto-pauses (`-p`) whenever a window fully covers the screen to save battery.
-  - Pause/stop anytime: `systemctl --user stop mpvpaper`
-  - Resume anytime: `systemctl --user start mpvpaper`
-- **Static matching forest wallpaper (lockscreen & fallback):** `~/Pictures/Wallpapers/gruvbox-forest.png`
-- **Other saved wallpapers:** `~/Pictures/Wallpapers/gruvbox-mountains.png`, `~/Videos/gruvbox-waves.mp4`
-- Set static wallpaper via CLI: `noctalia msg wallpaper-set ~/Pictures/Wallpapers/gruvbox-forest.png`
+- **Active wallpaper (Gruvbox lush rainforest):** `~/Pictures/Wallpapers/gruvbox-rainforest.png`
+- **Other saved wallpapers:** `~/Pictures/Wallpapers/gruvbox-forest.png`, `~/Pictures/Wallpapers/gruvbox-mountains.png`
+- Switch wallpaper via CLI: `noctalia msg wallpaper-set ~/Pictures/Wallpapers/<file>.png`
 
 ---
 
@@ -218,7 +214,7 @@ nixos-config/
     ├── dev.nix                       # Git, Lazygit (`lg`), direnv, OpenCode
     ├── librewolf.nix                 # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML
     ├── neovim/                       # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/LuaSnip)
-    ├── niri.nix                      # Build-validated Niri config.kdl + Noctalia + mpvpaper
+    ├── niri.nix                      # Build-validated Niri config.kdl + Noctalia
     ├── shell.nix                     # Foot, Zsh, Starship (pure-preset), Yazi, btop, fzf, zoxide, rbw + `bw`
     └── webapps.nix                   # Shared Chromium + Widevine isolated web apps (Discord, Spotify)
 ```
