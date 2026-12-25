@@ -222,7 +222,7 @@ nixos-config/
 │   ├── gaming.nix                    # Steam, Proton-GE, GameMode, Gamescope
 │   ├── hardening.nix                 # Clean /tmp on boot, disable TIOCSTI, wheel-only sudo
 │   ├── locale.nix                    # Europe/Copenhagen, en_US text + da_DK regional formats
-│   ├── networking.nix                # NetworkManager, Bluetooth, Mullvad VPN
+│   ├── networking.nix                # NetworkManager, Bluetooth, Mullvad VPN, Syncthing
 │   ├── niri.nix                      # Niri, noctalia-greeter, fonts, PAM, system desktop deps
 │   ├── nix.nix                       # Flakes, allowUnfree, nh, auto-optimise-store
 │   ├── power.nix                     # Swap hibernation + 1h suspend-then-hibernate on lid close
@@ -245,3 +245,4 @@ nixos-config/
 - `~/.local/share/rbw/` — Encrypted local Bitwarden cache
 - `~/.local/state/chromium-webapps/` — Isolated Discord/Spotify sessions & fetched icons
 - `~/.thunderbird/` — Thunderbird accounts, mail cache, and calendars
+- `~/.config/syncthing/` — Syncthing device ID, peers, and synced folder settings (Web UI: `http://127.0.0.1:8384`)
