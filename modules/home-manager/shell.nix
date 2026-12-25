@@ -185,6 +185,7 @@ in
         "$git_state"
         "$git_status"
         "$nix_shell"
+        "\${env_var.BOX}"
         "$cmd_duration"
         "$line_break"
         "$python"
@@ -227,6 +228,11 @@ in
         format = "[$symbol]($style) ";
         symbol = "";
         style = "#8ec07c";
+      };
+
+      env_var.BOX = {
+        format = "[\\[box\\]]($style) ";
+        style = "#fe8019 bold";
       };
 
       cmd_duration = {

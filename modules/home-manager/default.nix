@@ -1,5 +1,6 @@
 {
   imports = [
+    ./box.nix
     ./desktop.nix
     ./dev.nix
     ./librewolf.nix
