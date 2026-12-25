@@ -29,7 +29,7 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - **Toggle layout (`zi` ↔ `dk(nodeadkeys)`):** press **Left Ctrl + Right Ctrl** together (`grp:ctrls_toggle`).
 - **Bar indicator:** Noctalia's top bar displays **`ZI`** / **`DK`** via the `keyboard_layout` widget.
 - **Modifier swap (`altwin:swap_alt_win`):**
-  - Physical **Left Alt** & **AltGr** → **`Mod` (`Super`)** *(used for all Niri shortcuts below)*
+  - Physical **Left Alt** & **AltGr** → **`Mod` (`Super`)** *(used for all Umbriel shortcuts below)*
   - Physical **Super / Windows key** → **`Alt`**
 
 ---
@@ -124,7 +124,7 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ## App Cheat Sheets
 
 ### Luciole (`Mod+E` or `luciole`)
-- Native Wayland/OpenGL ES GUI file manager matching Noctalia's palette (`color_scheme = "auto"`), also registered as Niri's XDG Open/Save file picker (`dev.noctalia.luciole-chooser`) and default folder opener (`inode/directory`).
+- Native Wayland/OpenGL ES GUI file manager matching Noctalia's palette (`color_scheme = "auto"`), also registered as Umbriel's XDG Open/Save file picker (`dev.noctalia.luciole-chooser`) and default folder opener (`inode/directory`).
 - `Ctrl+1` / `Ctrl+2` / `Ctrl+3`: List / Grid / Miller Columns view, `Ctrl+F`: search/filter, `Ctrl+,`: Settings (saved to writable `~/.config/luciole/settings.toml`).
 - Enable **Noctalia Settings → Theme → Templates → Luciole** so Noctalia keeps `~/.config/luciole/colors.toml` synced with your active Gruvbox palette.
 
