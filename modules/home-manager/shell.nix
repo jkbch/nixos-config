@@ -341,6 +341,48 @@ in
     };
   };
 
+  # Tmux terminal multiplexer (Gruvbox Dark, Vi keys, Foot truecolor + Yazi Sixel passthrough)
+  programs.tmux = {
+    enable = true;
+    terminal = "tmux-256color";
+    baseIndex = 1;
+    escapeTime = 0;
+    historyLimit = 50000;
+    mouse = true;
+    keyMode = "vi";
+    customPaneNavigationAndResize = true;
+    clock24 = true;
+    focusEvents = true;
+    extraConfig = ''
+      # Truecolor support for Foot & image passthrough for Yazi Sixel
+      set -as terminal-features ",foot*:RGB"
+      set -g allow-passthrough on
+      set -ga update-environment TERM
+      set -ga update-environment TERM_PROGRAM
+
+      # Keep window numbering tidy & open splits/windows in current directory
+      set -g renumber-windows on
+      bind | split-window -h -c "#{pane_current_path}"
+      bind - split-window -v -c "#{pane_current_path}"
+      bind c new-window -c "#{pane_current_path}"
+
+      # Vi copy-mode selection + Wayland clipboard
+      bind -T copy-mode-vi v send-keys -X begin-selection
+      bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "wl-copy"
+
+      # Gruvbox Dark status bar & pane borders
+      set -g status-style "bg=#282828,fg=#ebdbb2"
+      set -g status-left-length 30
+      set -g status-left "#[bg=#d79921,fg=#282828,bold] #S #[bg=#282828] "
+      set -g status-right "#[fg=#928374]%H:%M "
+      set -g window-status-format "#[fg=#928374] #I:#W "
+      set -g window-status-current-format "#[bg=#3c3836,fg=#fabd2f,bold] #I:#W "
+      set -g pane-border-style "fg=#504945"
+      set -g pane-active-border-style "fg=#d79921"
+      set -g message-style "bg=#3c3836,fg=#ebdbb2"
+    '';
+  };
+
   home.packages = with pkgs; [
     bwPicker
 

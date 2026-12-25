@@ -27,6 +27,7 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ## Keyboard Layout (`zi` & `dk`)
 
 - **Toggle layout (`zi` ↔ `dk(nodeadkeys)`):** press **Left Ctrl + Right Ctrl** together (`grp:ctrls_toggle`).
+- **Bar indicator:** Noctalia's top bar displays **`ZI`** / **`DK`** via the `keyboard_layout` widget.
 - **Modifier swap (`altwin:swap_alt_win`):**
   - Physical **Left Alt** & **AltGr** → **`Mod` (`Super`)** *(used for all Niri shortcuts below)*
   - Physical **Super / Windows key** → **`Alt`**
@@ -86,6 +87,7 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ### Quick Commands & Aliases
 | Command | Tool | What it does |
 | :--- | :--- | :--- |
+| `tmux` | **Tmux** | Gruvbox terminal multiplexer (Vi keys, mouse, Sixel passthrough) |
 | `y` | **Yazi** | Terminal file manager (cd-on-quit, Sixel image previews) |
 | `z <dir>` | **Zoxide** | Smart frecent directory jump |
 | `lg` | **Lazygit** | Gruvbox Git TUI (cd-on-quit) |
@@ -171,10 +173,26 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
   - Performance mode: `gamemoderun %command%`
   - Crisp FSR upscaling on 2880×1800 display: `gamescope -w 1920 -h 1200 -W 2880 -H 1800 -F fsr -f -- gamemoderun %command%`
 
+### Tmux (`tmux`)
+Prefix is **`Ctrl+B`** (doesn't clash with Zsh Emacs `Ctrl+A`):
+| Shortcut | Action |
+| :--- | :--- |
+| `Ctrl+B \|` / `Ctrl+B -` | Split pane right / down (in current folder) |
+| `Ctrl+B h/j/k/l` | Move between panes |
+| `Ctrl+B H/J/K/L` | Resize active pane |
+| `Ctrl+B c` / `n` / `p` | New window / next / previous window |
+| `Ctrl+B z` | Zoom / unzoom current pane |
+| `Ctrl+B [` | Enter Vi scroll/copy mode (`v` select, `y` copy to Wayland clipboard) |
+| `Ctrl+B d` | Detach session (`tmux attach` to resume) |
+
 ### Wallpapers
-- Static wallpaper: `~/Pictures/Wallpapers/gruvbox-mountains.png`
-- Animated wallpaper loop (for Noctalia's `mpvpaper` plugin): `~/Videos/gruvbox-waves.mp4`
-- Set static wallpaper via CLI: `noctalia msg wallpaper-set ~/Pictures/Wallpapers/gruvbox-mountains.png`
+- **Animated Gruvbox forest (default via `mpvpaper.service`):** `~/Videos/gruvbox-forest.mp4`
+  - Auto-pauses (`-p`) whenever a window fully covers the screen to save battery.
+  - Pause/stop anytime: `systemctl --user stop mpvpaper`
+  - Resume anytime: `systemctl --user start mpvpaper`
+- **Static matching forest wallpaper (lockscreen & fallback):** `~/Pictures/Wallpapers/gruvbox-forest.png`
+- **Other saved wallpapers:** `~/Pictures/Wallpapers/gruvbox-mountains.png`, `~/Videos/gruvbox-waves.mp4`
+- Set static wallpaper via CLI: `noctalia msg wallpaper-set ~/Pictures/Wallpapers/gruvbox-forest.png`
 
 ---
 

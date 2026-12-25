@@ -208,4 +208,22 @@ in
   ];
 
   xdg.configFile."niri/config.kdl".source = niriConfigValidated;
+
+  # Animated Gruvbox forest wallpaper via mpvpaper (-p auto-pauses when covered by a window)
+  systemd.user.services.mpvpaper = {
+    Unit = {
+      Description = "Animated Wayland wallpaper (mpvpaper)";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+      ConditionPathExists = "/home/jakob/Videos/gruvbox-forest.mp4";
+    };
+    Service = {
+      ExecStart = "${pkgs.mpvpaper}/bin/mpvpaper -p -o 'no-audio loop hwdec=auto-safe panscan=1.0' '*' /home/jakob/Videos/gruvbox-forest.mp4";
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
+    };
+  };
 }
