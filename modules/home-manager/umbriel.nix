@@ -150,6 +150,7 @@ EOF
       proportional_size = true
       modal = false
       sticky = true
+      capture_launches = false
 
       [[scratchpad]]
       name = "music"
@@ -157,12 +158,14 @@ EOF
       proportional_size = true
       modal = false
       sticky = true
+      capture_launches = false
 
       [[scratchpad]]
       name = "quick"
       proportional_size = true
       modal = false
       sticky = true
+      capture_launches = false
 
       # Window rules
       [[window_rule]]
