@@ -62,6 +62,11 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `Mod+C` | Center focused column |
 | `Mod+V` | Toggle floating window |
 | `Mod+W` | Toggle tabbed group for stacked windows in column |
+| `Mod+M` | Cycle current workspace layout (`scrolling` → `dwindle` → `master` → `stacking`) |
+| `Mod+Shift+Return` | Toggle floating **Foot** scratchpad terminal |
+| `Mod+P` | Toggle floating **Spotatui** music scratchpad |
+| `Mod+Shift+Space` / `Mod+Tab` | Stash/unstash focused window in `quick` scratchpad / toggle `quick` scratchpad |
+| `Mod+G` / `Mod+Shift+G` | Toggle / cycle GLSL border effects (`pulse`, `audio`) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Window switcher |
 | `Mod+%` / `Mod+@` *(physical `-` / `=` on `zi`)* | Shrink / grow column width (`-10%` / `+10%`) |
 | `Mod+Shift+H` / `Mod+Shift+L` | Stack / unstack window into left / right column |

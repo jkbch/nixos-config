@@ -14,6 +14,14 @@
     # Installed system-wide by the NixOS module
     package = null;
     settings = ''
+      # Bundled GLSL effect presets (toggled on demand via Mod+G / Mod+Shift+G, plus screencast indicator)
+      [include]
+      files = [
+        "/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml",
+        "/run/current-system/sw/share/umbriel/effects/border/audio/effect.toml",
+        "/run/current-system/sw/share/umbriel/effects/screen/vignette/effect.toml",
+      ]
+
       # Allow Noctalia's built-in Umbriel theme template to override colors live
       [include.optional]
       files = ["noctalia.toml"]
@@ -21,6 +29,8 @@
       [general]
       autostart = ["noctalia"]
       xwayland = true
+      xwayland_native_resolution = true
+      xwayland_primary_output = "Microstep MAG322CQRV DA4A019261268"
       show_cheatsheet = false
 
       # Lock screen on lid close (logind handles 1h suspend-then-hibernate on battery)
@@ -92,9 +102,51 @@
       unfocused = "#504945FF"
       outer = "#1D2021FF"
 
+      # Optional GLSL effects: vignette indicator while screen-sharing; border effects toggled via Mod+G / Mod+Shift+G
+      [effects.pool.borders]
+      kind = "border"
+      choose = ["pulse", "audio"]
+      selection = "round_robin"
+
+      [effects]
+      screen_cast = "vignette"
+
+      # Named scratchpads (follow you across workspaces and monitors)
+      [[scratchpad]]
+      name = "term"
+      spawn_when_empty = "foot --app-id foot-scratchpad"
+      proportional_size = true
+      modal = false
+      sticky = true
+
+      [[scratchpad]]
+      name = "music"
+      spawn_when_empty = "foot --app-id spotatui-scratchpad -e spotatui"
+      proportional_size = true
+      modal = false
+      sticky = true
+
+      [[scratchpad]]
+      name = "quick"
+      proportional_size = true
+      modal = false
+      sticky = true
+
       # Window rules
       [[window_rule]]
       blur = true
+
+      [[window_rule]]
+      match.app_id = "^foot-scratchpad$"
+      default_scratchpad = "term"
+      default_floating = true
+      default_floating_size = { width = 0.75, height = 0.7 }
+
+      [[window_rule]]
+      match.app_id = "^spotatui-scratchpad$"
+      default_scratchpad = "music"
+      default_floating = true
+      default_floating_size = { width = 0.78, height = 0.78 }
 
       # Open LibreWolf at full scrolling column width by default
       [[window_rule]]
@@ -177,8 +229,17 @@
       "Mod+V" = { action = "window-toggle-floating", repeat = false }
       "Mod+C" = "column-center"
       "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+      "Mod+M" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+      "Mod+G" = { action = "effect-border-toggle", repeat = false }
+      "Mod+Shift+G" = { action = "effect-border-cycle borders", repeat = false }
       "Alt+Tab" = "window-switcher-hold"
       "Alt+Shift+Tab" = "window-switcher-hold reverse"
+
+      # Scratchpads (terminal, Spotatui music player, and general quick stash)
+      "Mod+Shift+Return" = "scratchpad-toggle term"
+      "Mod+P" = "scratchpad-toggle music"
+      "Mod+Tab" = "scratchpad-toggle quick"
+      "Mod+Shift+Space" = { action = "window-toggle-scratchpad quick", repeat = false }
 
       # Focus navigation (Vim + Arrows)
       "Mod+H" = "window-focus-left"
