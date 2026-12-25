@@ -218,9 +218,6 @@ EOF
     profiles = { };
   };
 
-  # Wayland clipboard history daemon (text + images, works with Noctalia clipboard panel)
-  services.cliphist.enable = true;
-
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {

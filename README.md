@@ -225,7 +225,7 @@ nixos-config/
 │   └── xkb-zi/                       # Custom `zi` XKB layout derivation + build-time validation
 └── modules/home-manager/
     ├── box.nix                       # Bubblewrap sandbox (`box` & `oc-box` for OpenCode)
-    ├── desktop.nix                   # GTK/dconf Gruvbox, Zathura, imv, Thunderbird, cliphist, spotatui+Soloist, MIME defaults
+    ├── desktop.nix                   # GTK/dconf Gruvbox, Zathura, imv, mpv, Thunderbird, upkob, spotatui+Soloist, MIME defaults
     ├── dev.nix                       # Git, Lazygit (`lg`), direnv, OpenCode
     ├── librewolf.nix                 # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML
     ├── neovim/                       # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/LuaSnip)
