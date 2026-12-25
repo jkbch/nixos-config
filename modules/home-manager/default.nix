@@ -6,6 +6,7 @@
     ./neovim
     ./niri.nix
     ./shell.nix
+    ./webapps.nix
   ];
 
   home = {
