@@ -58,7 +58,7 @@ EOF
       [input.keyboard]
       layout = "zi,dk"
       variant = ",nodeadkeys"
-      options = "grp:ctrls_toggle,altwin:swap_alt_win"
+      options = "grp:ctrls_toggle"
       repeat_delay = 600
       repeat_rate = 25
 

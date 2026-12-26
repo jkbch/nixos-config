@@ -93,7 +93,7 @@ let
         EOF
 
         # Verify libxkbcommon compiles zi + dk(nodeadkeys) + options cleanly
-        XKB_CONFIG_ROOT="$out/share/X11/xkb" xkbvalidate pc105 "zi,dk" ",nodeadkeys" "grp:ctrls_toggle,altwin:swap_alt_win"
+        XKB_CONFIG_ROOT="$out/share/X11/xkb" xkbvalidate pc105 "zi,dk" ",nodeadkeys" "grp:ctrls_toggle"
       '';
 
   xkbDir = "${xkbZi}/share/X11/xkb";
@@ -104,7 +104,7 @@ in
     dir = xkbDir;
     layout = "zi,dk";
     variant = ",nodeadkeys";
-    options = "grp:ctrls_toggle,altwin:swap_alt_win";
+    options = "grp:ctrls_toggle";
   };
 
   # Ensure libxkbcommon finds zi in both desktop sessions and system services
@@ -118,6 +118,6 @@ in
     XKB_CONFIG_ROOT = xkbDir;
     XKB_DEFAULT_LAYOUT = "zi,dk";
     XKB_DEFAULT_VARIANT = ",nodeadkeys";
-    XKB_DEFAULT_OPTIONS = "grp:ctrls_toggle,altwin:swap_alt_win";
+    XKB_DEFAULT_OPTIONS = "grp:ctrls_toggle";
   };
 }

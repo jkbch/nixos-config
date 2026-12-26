@@ -28,9 +28,9 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 - **Toggle layout (`zi` ↔ `dk(nodeadkeys)`):** press **Left Ctrl + Right Ctrl** together (`grp:ctrls_toggle`).
 - **Bar indicator:** Noctalia's top bar displays **`ZI`** / **`DK`** via the `keyboard_layout` widget.
-- **Modifier swap (`altwin:swap_alt_win`):**
-  - Physical **Left Alt** & **AltGr** → **`Mod` (`Super`)** *(used for all Umbriel shortcuts below)*
-  - Physical **Super / Windows key** → **`Alt`**
+- **Modifier keys (encoded directly in `zi`):**
+  - Physical **Left Alt** → **`Mod` (`Super`)** and physical **Left Win** → **`Alt`** (in both `zi` and `dk`).
+  - Physical **Right Alt (`AltGr`)** → **`Mod` (`Super`)** in `zi`, and real **`AltGr`** (`@`, `{`, `[`, `]`, `}`, `$`, `\`) in `dk(nodeadkeys)`.
 
 ---
 

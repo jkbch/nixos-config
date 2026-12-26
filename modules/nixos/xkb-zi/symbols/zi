@@ -61,6 +61,14 @@ xkb_symbols "basic" {
     key <AB10> { [ ISO_Level5_Shift ],
                  actions[Group1] = [ SetMods(mods=LevelFive) ],
                  vmods=LevelFive };
+    // Swap Left Alt / Right Alt -> Super (Mod) and Left Win -> Alt in zi only,
+    // leaving secondary layouts (e.g. dk) with standard Alt, Win, and AltGr.
+    key <LALT> { [ Super_L ],
+                 actions[Group1] = [ SetMods(mods=Mod4) ] };
+    key <RALT> { [ Super_R ],
+                 actions[Group1] = [ SetMods(mods=Mod4) ] };
+    key <LWIN> { [ Alt_L ],
+                 actions[Group1] = [ SetMods(mods=Mod1) ] };
     key <AD11> { [    BackSpace ] };
     key <AD12> { [    BackSpace ] };
     modifier_map Mod3 { ISO_Level5_Shift };
