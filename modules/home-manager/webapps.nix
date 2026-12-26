@@ -128,26 +128,4 @@ in
       StartupWMClass = "webapp-${slug}";
     };
   }) webapps;
-
-  systemd.user.services.fetch-webapp-icons = {
-    Unit = {
-      Description = "Fetch Chromium web app icons";
-      After = [ "network-online.target" ];
-      Wants = [ "network-online.target" ];
-    };
-    Service = {
-      Type = "oneshot";
-      ExecStart = lib.getExe fetcherScript;
-    };
-  };
-
-  systemd.user.timers.fetch-webapp-icons = {
-    Unit.Description = "Daily timer for fetching Chromium web app icons";
-    Timer = {
-      OnCalendar = "daily";
-      RandomizedDelaySec = "5m";
-      Persistent = true;
-    };
-    Install.WantedBy = [ "timers.target" ];
-  };
 }
