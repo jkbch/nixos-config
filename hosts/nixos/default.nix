@@ -10,8 +10,11 @@
     ../../modules/nixos
   ];
 
-  # Bootloader & latest kernel
-  boot.loader.systemd-boot.enable = true;
+  # Bootloader & latest kernel (cap boot menu to 5 entries)
+  boot.loader.systemd-boot = {
+    enable = true;
+    configurationLimit = 5;
+  };
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
@@ -33,7 +36,7 @@
   # Default user shell
   programs.zsh.enable = true;
 
-  # System Nerd Font (matches COSMIC's Fira typography)
+  # System Nerd Font
   fonts.packages = with pkgs; [
     nerd-fonts.fira-code
   ];
