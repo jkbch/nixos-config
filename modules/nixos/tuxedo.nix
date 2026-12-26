@@ -12,6 +12,9 @@
     tailor-gui.enable = true;
   };
 
+  # Avoid conflict with tailord (tuxedo-rs)
+  services.power-profiles-daemon.enable = false;
+
   # Firmware updates (BIOS/NVMe/peripherals via `fwupdmgr`)
   services.fwupd.enable = true;
 }

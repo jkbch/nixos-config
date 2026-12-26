@@ -1,10 +1,10 @@
 {
   time.timeZone = "Europe/Copenhagen";
 
-  # English UI text with Danish regional formats, plus all glibc locales as fallback.
+  # English UI text with Danish regional formats.
   i18n = {
     defaultLocale = "en_US.UTF-8";
-    extraLocales = "all";
+    extraLocales = [ "da_DK.UTF-8/UTF-8" ];
     extraLocaleSettings = {
       LC_ADDRESS = "da_DK.UTF-8";
       LC_IDENTIFICATION = "da_DK.UTF-8";

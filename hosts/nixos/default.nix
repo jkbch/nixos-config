@@ -36,11 +36,6 @@
   # Default user shell
   programs.zsh.enable = true;
 
-  # System Nerd Font
-  fonts.packages = with pkgs; [
-    nerd-fonts.fira-code
-  ];
-
   # User account
   users.users.jakob = {
     isNormalUser = true;

@@ -71,5 +71,5 @@
   };
 
   # Keep the Feedbro OPML handy for import (Feedbro -> Options -> Import Feed Subscriptions)
-  xdg.configFile."librewolf/feedbro-subscriptions.opml".source = ./librewolf/feedbro-subscriptions.opml;
+  xdg.configFile."librewolf/feedbro-subscriptions.opml".source = ./feedbro-subscriptions.opml;
 }

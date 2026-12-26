@@ -1,4 +1,9 @@
 {
+  pkgs,
+  ...
+}:
+
+{
   programs.git = {
     enable = true;
     lfs.enable = true;
@@ -99,4 +104,18 @@
       cli = true;
     };
   };
+
+  home.packages = with pkgs; [
+    antigravity-cli
+
+    # Python (global scripting & uv)
+    python3
+    uv
+
+    # Rust toolchain (paired with rust-analyzer in Neovim)
+    cargo
+    clippy
+    rustc
+    rustfmt
+  ];
 }

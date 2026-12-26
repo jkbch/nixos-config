@@ -6,11 +6,6 @@
 }:
 
 let
-  # Single shared Chromium install with Widevine CDM enabled (needed for Spotify web DRM)
-  chromiumWithWidevine = pkgs.chromium.override {
-    enableWideVine = true;
-  };
-
   stateRoot = "${config.home.homeDirectory}/.local/state/chromium-webapps";
   iconStorage = "${stateRoot}/icons";
 
@@ -22,15 +17,6 @@ let
       categories = [
         "Network"
         "InstantMessaging"
-      ];
-    };
-    spotify = {
-      name = "Spotify";
-      url = "https://open.spotify.com";
-      categories = [
-        "AudioVideo"
-        "Audio"
-        "Player"
       ];
     };
     syncthing-ui = {
@@ -112,7 +98,7 @@ in
   xdg.desktopEntries = lib.mapAttrs (slug: app: {
     name = app.name;
     exec = lib.concatStringsSep " " [
-      "${chromiumWithWidevine}/bin/chromium"
+      "${pkgs.chromium}/bin/chromium"
       "--ozone-platform=wayland"
       "--enable-features=WebRTCPipeWireCapturer"
       "--user-data-dir=${stateRoot}/${slug}"

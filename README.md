@@ -1,11 +1,11 @@
-# NixOS Config
+# Jakob's NixOS Config
 
-Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO Pulse 14 Gen3** (AMD Ryzen 7 7840HS / Radeon 780M, 2880×1800 16:10, Btrfs `compress=zstd`).
+Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO Pulse 14 Gen3** (AMD Ryzen 7 7840HS / Radeon 780M, 2880×1800 16:10, Btrfs `compress=zstd,noatime`).
 
 - **Desktop:** Umbriel (Wayland compositor, scrolling layout) + Noctalia Shell + `noctalia-greeter` + Luciole
 - **Theme, Fonts & Cursor:** Gruvbox Dark across all apps, **Fira Sans** (UI), **FiraCode Nerd Font** (mono), **Bibata-Modern-Classic** (size 28)
 - **Keyboard:** Custom `zi` ("Cetti's layout") + `dk(nodeadkeys)`
-- **System:** `systemd-boot` (capped at 5 entries), swap hibernation (1 h `suspend-then-hibernate` on battery), 90% battery charge cap (`tuxedo-drivers`), Mullvad VPN, Syncthing, Btrfs monthly scrub + weekly `fstrim`
+- **System:** `systemd-boot` (capped at 5 entries), swap hibernation (1 h `suspend-then-hibernate` on battery / power button), 90% battery charge cap (`tuxedo-drivers`), Mullvad VPN, Syncthing, Btrfs monthly scrub + weekly `fstrim`
 
 ---
 
@@ -16,7 +16,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | Rebuild & switch | `nh os switch` |
 | Test config without adding a boot entry | `nh os test` |
 | Update flake inputs & rebuild | `nix flake update --flake ~/nixos-config && nh os switch` |
-| Garbage-collect old generations & store paths | `nh clean all --keep 3` *(auto-runs weekly)* |
+| Garbage-collect old generations & store paths | `nh clean all --keep-since 7d --keep 5` *(auto-runs weekly)* |
 | Validate Umbriel config | `umbriel config validate` |
 | Check firmware updates (BIOS / NVMe / peripherals) | `fwupdmgr refresh && fwupdmgr get-updates` |
 | Open TUXEDO fan & battery GUI | `tailor-gui` |
@@ -28,9 +28,9 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 - **Toggle layout (`zi` ↔ `dk(nodeadkeys)`):** press **Left Ctrl + Right Ctrl** together (`grp:ctrls_toggle`).
 - **Bar indicator:** Noctalia's top bar displays **`ZI`** / **`DK`** via the `keyboard_layout` widget.
-- **Modifier keys (encoded directly in `zi`):**
-  - Physical **Left Alt** → **`Mod` (`Super`)** and physical **Left Win** → **`Alt`** (in both `zi` and `dk`).
-  - Physical **Right Alt (`AltGr`)** → **`Mod` (`Super`)** in `zi`, and real **`AltGr`** (`@`, `{`, `[`, `]`, `}`, `$`, `\`) in `dk(nodeadkeys)`.
+- **Modifier keys (encoded directly in `zi` only):**
+  - In **`zi`**: physical **Left Alt** & **Right Alt (`AltGr`)** → **`Mod` (`Super`)**, and physical **Left Win** → **`Alt`**.
+  - In **`dk(nodeadkeys)`**: standard **Alt**, **Win (`Super`)**, and **`AltGr`** (`@`, `{`, `[`, `]`, `}`, `$`, `\`).
 
 ---
 
@@ -48,8 +48,9 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `Mod+S` | Noctalia Control Center |
 | `Mod+Alt+L` | Lock screen |
 | `Mod+Shift+E` | Noctalia Session menu (reboot / poweroff / logout) |
+| Power button | `s2idle` suspend → auto-hibernate to swap after **1 hour** on battery |
 | Close laptop lid (battery) | Lock + `s2idle` suspend → auto-hibernate to swap after **1 hour** (~0 W) |
-| Close laptop lid (AC / docked) | Lock + `s2idle` suspend on AC; stay awake when docked to an external monitor |
+| Close laptop lid (AC / docked) | Lock + `s2idle` suspend on AC; stay awake & unlocked when docked to an external monitor |
 
 ### Windows, Columns & Overview
 | Shortcut | Action |
@@ -112,18 +113,19 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `z <dir>` | **Zoxide** | Smart frecent directory jump |
 | `lg` | **Lazygit** | Gruvbox Git TUI with `delta` diffs (cd-on-quit) |
 | `sp` | **Spotatui** | Terminal Spotify client (Soloist lossless audio engine) |
-| `opencode` | **OpenCode** | Terminal AI coding agent (sandboxed via `box --net --rw . opencode`) |
+| `opencode` | **OpenCode** | Terminal AI coding agent (run via `box --net --rw . opencode` to sandbox) |
+| `agy` | **Antigravity CLI** | AI coding CLI (run via `box --net --rw . agy` to sandbox) |
 | `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--rw <dir>`, `--ro <dir>`) |
 | `nvim` | **Neovim (LazyVim)** | Editor with Nix LSPs, Treesitter, LaTeX/VimTeX, LuaSnip |
 | `btop` | **btop** | Gruvbox system monitor (CPU/RAM/GPU/disk/net) |
-| `discord` / `spotify` / `syncthing-ui` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+Space`) |
+| `discord` / `syncthing-ui` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+Space`) |
 | `bat <file>` / `man <cmd>` | **bat / batman** | Syntax-highlighted file viewer & man pages |
 | `help <cmd>` | **bat help** | Syntax-highlighted `<cmd> --help` output |
 | `fif <text>` | **ripgrep + fzf** | Live fuzzy search inside file contents with preview |
 | `eza` | **eza** | Modern `ls` with icons and Git status |
 | `dust` / `duf` | **dust / duf** | Visual disk usage (`du`) & mounted filesystems (`df`) |
 | `tldr <cmd>` | **tealdeer** | Auto-updating CLI cheat sheets |
-| `upkob [dir]` | **Kobo sync + kepubify** | Auto-converts `.epub` → `.kepub.epub` & syncs `~/Books` safely to Kobo `Books/` |
+| `upkob [dir]` | **Kobo sync + kepubify** | Auto-converts `.epub` → `.kepub.epub` & syncs `~/Books` safely to Kobo `Books/` via `udisksctl` |
 | `trash-put <file>` | **trash-cli** | Safe delete to Trash (auto-purged after 30 days) |
 
 ### Foot Terminal Shortcuts
@@ -193,17 +195,17 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - *Note:* Soloist binaries expire roughly every 90 days; when warned, update the flake (`nix flake update --flake ~/nixos-config && nh os switch`) or refresh in `spotatui` Settings.
 
 ### AI Coding Agents & Sandbox (`box`)
-- **OpenCode (`opencode`):** `/connect` → **OpenRouter** (one-time API key login), `/models` to switch models, `/theme` to change theme (defaults to **Gruvbox Dark**).
+- **OpenCode (`opencode`):** `/connect` → **OpenRouter** (one-time API key login), `/models` to switch models, `/theme` to change theme (defaults to **Gruvbox Dark**). Runs unsandboxed by default; prefix with `box --net --rw .` to sandbox.
 - **Bubblewrap sandbox (`box`):** Offline by default with `$PWD` read-only and an isolated fake `$HOME` (prompt shows orange `[box]`). Option parsing stops at the first command name so any harness and its flags pass through verbatim:
   - `box` — offline shell with `$PWD` read-only
   - `box --rw .` — offline shell with `$PWD` read-write
   - `box --net --rw . opencode --session <id>` — sandboxed OpenCode
   - `box --net --rw . agy -c` — sandboxed Antigravity CLI
   - `box --net --rw . claude --resume` / `box --net --rw . codex` — sandboxed Claude Code / Codex (state stored in `~/.local/state/box/`)
-  - Only agent state/config, Nix daemon socket, and explicitly mounted paths are visible; mail, browser profiles, Bitwarden, and SSH keys stay hidden.
+  - `~/.local/share/opencode` and `~/.gemini` are shared RW with host for auth/session continuity; Claude/Codex state and sandbox caches stay isolated in `~/.local/state/box/`; mail, browser profiles, Bitwarden, and SSH keys stay hidden.
 
 ### Isolated Chromium Web Apps (`webapps.nix`)
-- Launch **Discord**, **Spotify**, or **Syncthing** from `Mod+Space` or via `discord` / `spotify` / `syncthing-ui` in Foot.
+- Launch **Discord** or **Syncthing** from `Mod+Space` or via `discord` / `syncthing-ui` in Foot.
 - Add more web apps by adding an entry to `webapps` in `modules/home-manager/webapps.nix`, then run `nh os switch && fetch-webapp-icons`.
 
 ### Steam Gaming (`gaming.nix`)
@@ -227,7 +229,7 @@ Prefix is **`Ctrl+B`**:
 ### Kobo eReader (`upkob` & `kepubify`)
 - Drop `.epub`, `.kepub.epub`, or `.pdf` files into `~/Books/` (subfolders supported).
 - Plug in your Kobo, tap **Connect** on the screen, and run **`upkob`** *(or `upkob /path/to/books`)*.
-- Incrementally converts `.epub` → `.kepub.epub` (cached in `~/.cache/upkob-staging`), mirrors safely into `KOBOeReader/Books/` (never touches `.kobo/` or `Digital Editions/`), prints storage used, and unmounts cleanly.
+- Incrementally converts `.epub` → `.kepub.epub` (cached in `~/.cache/upkob-staging`), mounts via `udisksctl` (no `sudo` prompt), mirrors safely into `KOBOeReader/Books/` (never touches `.kobo/` or `Digital Editions/`), prints storage used, and unmounts cleanly.
 
 ---
 
@@ -238,27 +240,33 @@ nixos-config/
 ├── flake.nix                         # Inputs (nixpkgs 26.11, nixos-hardware, home-manager, luciole, umbriel)
 ├── hosts/nixos/
 │   ├── default.nix                   # Host config, systemd-boot (limit 5), PipeWire, kernel, user, Home Manager wiring
-│   └── hardware-configuration.nix    # Generated disk/Btrfs/LUKS/CPU hardware config
+│   └── hardware-configuration.nix    # Generated disk/Btrfs/swap/CPU hardware config
 ├── modules/nixos/
-│   ├── btrfs.nix                     # zstd compression, monthly scrub, weekly fstrim
+│   ├── default.nix                   # Imports all NixOS modules
+│   ├── btrfs.nix                     # zstd compression, noatime, monthly scrub, weekly fstrim
 │   ├── gaming.nix                    # Steam, Proton-GE, GameMode, Gamescope
 │   ├── hardening.nix                 # Clean /tmp on boot, disable TIOCSTI, wheel-only sudo
 │   ├── locale.nix                    # Europe/Copenhagen, en_US text + da_DK regional formats
 │   ├── networking.nix                # NetworkManager, Bluetooth, Mullvad VPN, Syncthing
-│   ├── nix.nix                       # Flakes, allowUnfree, Noctalia Cachix, nh, auto-optimise-store
-│   ├── power.nix                     # Swap hibernation + 1h suspend-then-hibernate on lid close
-│   ├── tuxedo.nix                    # tuxedo-drivers (90% battery cap), tailord/tailor-gui, fwupd
-│   ├── umbriel.nix                   # Umbriel, xdg-desktop-portal-umbriel + Luciole portal, noctalia-greeter, fonts, PAM
+│   ├── nix.nix                       # Flakes, allowUnfree, Noctalia Cachix, nh, nix-ld, auto-optimise-store
+│   ├── power.nix                     # Swap hibernation + 1h suspend-then-hibernate on lid close / power button
+│   ├── tuxedo.nix                    # tuxedo-drivers (90% battery cap), tailord/tailor-gui, disable PPD, fwupd
+│   ├── umbriel.nix                   # Umbriel, portals, noctalia-greeter, udisks2/gvfs, fonts, PAM
 │   └── xkb-zi/                       # Custom `zi` XKB layout derivation + build-time validation
 └── modules/home-manager/
+    ├── default.nix                   # Imports all Home Manager modules & user basics
     ├── box.nix                       # Bubblewrap sandbox (`box`, explicit flags for any CLI/AI harness)
-    ├── desktop.nix                   # GTK/dconf/cursor Gruvbox, Luciole, Zathura, imv, mpv, Thunderbird, upkob, spotatui+Soloist, MIME defaults
-    ├── dev.nix                       # Git + delta, GitHub CLI (`gh`), Lazygit (`lg`), direnv, OpenCode
-    ├── librewolf.nix                 # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML + clear-on-close
+    ├── desktop.nix                   # Luciole, Thunderbird, qBittorrent, MIME defaults
+    ├── dev.nix                       # Git + delta, gh, Lazygit, direnv, OpenCode, agy, Python/uv, Rust toolchain
+    ├── kobo.nix                      # `upkob` (udisksctl + rsync) & `kepubify`
+    ├── librewolf/                    # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML + clear-on-close
+    ├── media.nix                     # Zathura, imv, mpv, spotatui + Soloist
     ├── neovim/                       # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/LuaSnip)
-    ├── shell.nix                     # Foot, Zsh, Starship (pure-preset), Tmux, Yazi, btop, fzf, zoxide, trash-cli
+    ├── shell.nix                     # Foot, Zsh, Starship (pure-preset), Tmux, btop, fzf, zoxide, trash-cli
+    ├── theme.nix                     # GTK, dconf, and Bibata cursor (Gruvbox Dark + Fira)
     ├── umbriel.nix                   # Umbriel config.toml (scrolling layout, Gruvbox, Noctalia blur, keybinds) + Noctalia
-    └── webapps.nix                   # Shared Chromium + Widevine isolated web apps (Discord, Spotify, Syncthing)
+    ├── webapps.nix                   # Shared Chromium isolated web apps (Discord, Syncthing)
+    └── yazi.nix                      # Yazi terminal file manager, Gruvbox theme, plugins, preview deps
 ```
 
 ### Local Stateful Files *(kept out of Git)*
@@ -268,6 +276,6 @@ nixos-config/
 - `~/.config/spotatui/config.yml` & `soloist_credentials.yml` — Spotatui settings & Soloist credentials
 - `~/.local/share/opencode/auth.json` — OpenCode OpenRouter API key
 - `~/.local/state/box/` — Persistent sandbox caches & isolated Claude/Codex state
-- `~/.local/state/chromium-webapps/` — Isolated Discord/Spotify/Syncthing profiles & fetched icons
+- `~/.local/state/chromium-webapps/` — Isolated Discord/Syncthing profiles & fetched icons
 - `~/.thunderbird/` — Thunderbird accounts, mail cache, and calendars
 - `~/.config/syncthing/` — Syncthing device ID, peers, and synced folder settings (Web UI: `http://127.0.0.1:8384`)

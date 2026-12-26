@@ -5,6 +5,28 @@
   ...
 }:
 
+let
+  # Lock screen on lid close unless docked to an external monitor (matches logind HandleLidSwitchDocked = "ignore")
+  lockOnLidClose = pkgs.writeShellApplication {
+    name = "umbriel-lid-lock";
+    runtimeInputs = [ pkgs.noctalia ];
+    text = ''
+      for status_file in /sys/class/drm/card*-*/status; do
+        [ -r "$status_file" ] || continue
+        connector="''${status_file%/status}"
+        connector="''${connector##*/}"
+        case "$connector" in
+          *-eDP-*) continue ;;
+        esac
+        IFS= read -r state < "$status_file" || continue
+        if [ "$state" = "connected" ]; then
+          exit 0
+        fi
+      done
+      exec noctalia msg session lock
+    '';
+  };
+in
 {
   imports = [
     inputs.umbriel.homeModules.default
@@ -46,9 +68,9 @@ EOF
       xwayland_primary_output = "Microstep MAG322CQRV DA4A019261268"
       show_cheatsheet = false
 
-      # Lock screen on lid close (logind handles 1h suspend-then-hibernate on battery)
+      # Lock screen on lid close when undocked (logind handles 1h suspend-then-hibernate on battery)
       [events]
-      lid_close = "noctalia msg session lock"
+      lid_close = "${lockOnLidClose}/bin/umbriel-lid-lock"
 
       [screenshot]
       path = "~/Pictures/Screenshots/Screenshot-%Y-%m-%d_%H-%M-%S.png"

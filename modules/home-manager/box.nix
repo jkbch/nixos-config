@@ -88,10 +88,10 @@ let
       pwd_real="$(realpath -e -- "$PWD")"
       home_real="$(realpath -e -- "${homeDir}")"
 
-      # Refuse mounting all of $HOME or / read-write
+      # Refuse mounting /, $HOME, or any ancestor of $HOME (e.g. /home) read-write
       for p in "''${rw_paths[@]}"; do
         resolved="$(realpath -e -- "$p")"
-        if [ "$resolved" = "$home_real" ] || [ "$resolved" = "/" ]; then
+        if [ "$resolved" = "/" ] || [ "$resolved" = "$home_real" ] || [[ "$home_real" == "$resolved/"* ]]; then
           echo "box: refusing to mount '$resolved' read-write — cd into a project directory first." >&2
           exit 1
         fi
@@ -173,6 +173,7 @@ let
         --setenv TERM "''${TERM:-foot}"
         --setenv COLORTERM "''${COLORTERM:-truecolor}"
         --setenv LANG "en_US.UTF-8"
+        --setenv LOCALE_ARCHIVE "/run/current-system/sw/lib/locale/locale-archive"
         --setenv EDITOR "nvim"
         --setenv VISUAL "nvim"
         --setenv BOX "1"

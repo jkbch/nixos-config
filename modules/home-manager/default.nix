@@ -3,11 +3,15 @@
     ./box.nix
     ./desktop.nix
     ./dev.nix
-    ./librewolf.nix
+    ./kobo.nix
+    ./librewolf
+    ./media.nix
     ./neovim
-    ./umbriel.nix
     ./shell.nix
+    ./theme.nix
+    ./umbriel.nix
     ./webapps.nix
+    ./yazi.nix
   ];
 
   home = {

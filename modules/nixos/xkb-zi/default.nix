@@ -109,7 +109,6 @@ in
 
   # Ensure libxkbcommon finds zi in both desktop sessions and system services
   environment.variables.XKB_CONFIG_ROOT = xkbDir;
-  environment.sessionVariables.XKB_CONFIG_ROOT = xkbDir;
   environment.etc."X11/xkb".source = xkbDir;
 
   # Ensure greetd / noctalia-greeter defaults to zi + dk(nodeadkeys) at login

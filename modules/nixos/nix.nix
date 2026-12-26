@@ -34,8 +34,10 @@
     };
   };
 
+  # Dynamic linker shim for unpatched binaries (e.g. uv/pip Python wheels)
+  programs.nix-ld.enable = true;
+
   environment.systemPackages = with pkgs; [
-    antigravity-cli
     curl
     git
     vim

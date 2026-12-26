@@ -29,16 +29,17 @@
   # PAM service for Noctalia's built-in lockscreen
   security.pam.services.noctalia = { };
 
-  # Desktop services (keyring, power, trash/remote mounts)
+  # Desktop services (keyring, power, removable media, trash/remote mounts)
   services.gnome.gnome-keyring.enable = true;
   services.upower.enable = true;
+  services.udisks2.enable = true;
   services.gvfs.enable = true;
-  services.power-profiles-daemon.enable = false;
 
-  # Fonts & system-wide Fira defaults (paired with nerd-fonts.fira-code)
+  # Fonts & system-wide Fira defaults
   fonts = {
     packages = with pkgs; [
       fira
+      nerd-fonts.fira-code
       noto-fonts
       noto-fonts-color-emoji
     ];

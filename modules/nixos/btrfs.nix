@@ -1,9 +1,18 @@
 {
-  # Enable transparent zstd compression on the Btrfs volume while preserving
-  # subvol= options from hardware-configuration.nix.
-  fileSystems."/".options = [ "compress=zstd" ];
-  fileSystems."/home".options = [ "compress=zstd" ];
-  fileSystems."/nix".options = [ "compress=zstd" ];
+  # Enable transparent zstd compression and noatime on the Btrfs volume while
+  # preserving subvol= options from hardware-configuration.nix.
+  fileSystems."/".options = [
+    "compress=zstd"
+    "noatime"
+  ];
+  fileSystems."/home".options = [
+    "compress=zstd"
+    "noatime"
+  ];
+  fileSystems."/nix".options = [
+    "compress=zstd"
+    "noatime"
+  ];
 
   # Periodic integrity scrubbing (automatically deduplicates the shared device).
   services.btrfs.autoScrub = {

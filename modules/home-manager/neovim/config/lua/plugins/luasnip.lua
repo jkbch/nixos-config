@@ -7,7 +7,6 @@ return {
         require("luasnip.loaders.from_vscode").lazy_load({
           exclude = { "tex", "latex", "plaintex" },
         })
-        require("luasnip.loaders.from_vscode").lazy_load({ paths = { vim.fn.stdpath("config") .. "/snippets" } })
       end,
     },
   },
