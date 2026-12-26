@@ -38,6 +38,8 @@ let
         box --rw .                            # Offline shell, $PWD read-write
         box --net --rw . opencode --session X # Sandboxed OpenCode
         box --net --rw . agy -c               # Sandboxed Antigravity CLI
+        box --net --rw . claude --resume      # Sandboxed Claude Code
+        box --net --rw . codex                # Sandboxed Codex
       EOF
       }
 
@@ -96,7 +98,8 @@ let
       done
 
       # Persistent isolated state inside ~/.local/state/box
-      mkdir -p "${stateDir}/cache" "${stateDir}/nix" "${stateDir}/state" "${stateDir}/cargo" "${stateDir}/zsh"
+      mkdir -p "${stateDir}/cache" "${stateDir}/nix" "${stateDir}/state" "${stateDir}/cargo" "${stateDir}/zsh" "${stateDir}/claude" "${stateDir}/codex"
+      [ -e "${stateDir}/claude.json" ] || printf '{}\n' > "${stateDir}/claude.json"
       mkdir -p "${homeDir}/.local/share/opencode" "${homeDir}/.gemini"
 
       bwrap_args=(
@@ -135,10 +138,13 @@ let
         --bind "${stateDir}/cargo" "${homeDir}/.cargo"
         --bind "${stateDir}/zsh" "${homeDir}/.local/state/zsh"
 
-        # Agent auth & config (existing logins work without exposing the rest of $HOME)
+        # Agent auth & state (OpenCode & agy reuse host logins; Claude & Codex stay isolated in ~/.local/state/box)
         --bind "${homeDir}/.local/share/opencode" "${homeDir}/.local/share/opencode"
         --ro-bind-try "${homeDir}/.config/opencode" "${homeDir}/.config/opencode"
         --bind "${homeDir}/.gemini" "${homeDir}/.gemini"
+        --bind "${stateDir}/claude" "${homeDir}/.claude"
+        --bind "${stateDir}/claude.json" "${homeDir}/.claude.json"
+        --bind "${stateDir}/codex" "${homeDir}/.codex"
 
         # Read-only shell & git config for a familiar Gruvbox prompt and git identity
         --ro-bind-try "${homeDir}/.zshrc" "${homeDir}/.zshrc"

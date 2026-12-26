@@ -181,7 +181,8 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
   - `box` — offline shell with `$PWD` read-only
   - `box --net --rw . opencode --session <id>` — sandboxed OpenCode
   - `box --net --rw . agy -c` — sandboxed Antigravity CLI
-  - Only OpenCode's & `agy`'s own state/config, Nix daemon socket, and explicitly mounted paths are visible; mail, browser profiles, Bitwarden, and SSH keys stay hidden.
+  - `box --net --rw . claude --resume` / `box --net --rw . codex` — sandboxed Claude Code / Codex (persistent state stored cleanly in `~/.local/state/box/`)
+  - Only agent state/config, Nix daemon socket, and explicitly mounted paths are visible; mail, browser profiles, Bitwarden, and SSH keys stay hidden.
 
 ### Isolated Chromium Web Apps (`webapps.nix`)
 - Launch **Discord**, **Spotify**, or **Syncthing** from `Mod+Space` or via `discord` / `spotify` / `syncthing-ui` in Foot.
