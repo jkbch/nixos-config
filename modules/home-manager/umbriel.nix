@@ -67,6 +67,10 @@ EOF
       natural_scroll = true
       disable_while_typing = true
 
+      [input.cursor]
+      theme = "Bibata-Modern-Classic"
+      size = 28
+
       [layout]
       mode = "scrolling"
       gap = 8

@@ -127,6 +127,16 @@ in
     };
   };
 
+  # Crisp HiDPI cursor across Wayland, GTK, dconf, and XWayland
+  home.pointerCursor = {
+    enable = true;
+    name = "Bibata-Modern-Classic";
+    package = pkgs.bibata-cursors;
+    size = 28;
+    gtk.enable = true;
+    x11.enable = true;
+  };
+
   # GTK & GNOME/portal dark-mode + Gruvbox + Fira Sans defaults
   gtk = {
     enable = true;
@@ -152,6 +162,8 @@ in
 
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";
+    cursor-theme = "Bibata-Modern-Classic";
+    cursor-size = 28;
     gtk-theme = "Gruvbox-Dark";
     font-name = "Fira Sans 10";
     document-font-name = "Fira Sans 10";
