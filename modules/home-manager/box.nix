@@ -20,30 +20,28 @@ let
 
       usage() {
         cat >&2 <<'EOF'
-      Usage: box [OPTIONS] [--] [COMMAND...]
+      Usage: box [OPTIONS] [COMMAND...]
 
       Run a shell or command inside a Bubblewrap sandbox with an isolated
-      home directory and network disabled by default.
+      home directory, read-only $PWD, and network disabled by default.
+      Option parsing stops at the first command name, forwarding all
+      remaining arguments verbatim.
 
       Options:
         --net          Allow network access (disabled by default)
-        --rw PATH      Mount PATH read-write (repeatable; refuses $HOME)
+        --rw PATH      Mount PATH read-write (repeatable; refuses $HOME and /)
         --ro PATH      Mount PATH read-only (repeatable)
-        --opencode     Expose ~/.local/share/opencode (rw) & ~/.config/opencode (ro)
-        --agy          Expose ~/.gemini (rw) for antigravity-cli
         -h, --help     Show this help
 
       Examples:
-        box                         # Offline shell, current directory read-only
-        box --rw .                  # Offline shell, current directory read-write
-        box --net --opencode --rw . opencode
-        oc-box                      # Shorthand for the line above
+        box                                   # Offline shell, $PWD read-only
+        box --rw .                            # Offline shell, $PWD read-write
+        box --net --rw . opencode --session X # Sandboxed OpenCode
+        box --net --rw . agy -c               # Sandboxed Antigravity CLI
       EOF
       }
 
       allow_net=0
-      mount_opencode=0
-      mount_agy=0
       rw_paths=()
       ro_paths=()
       cmd=()
@@ -52,14 +50,6 @@ let
         case "$1" in
           --net)
             allow_net=1
-            shift
-            ;;
-          --opencode)
-            mount_opencode=1
-            shift
-            ;;
-          --agy)
-            mount_agy=1
             shift
             ;;
           --rw)
@@ -96,7 +86,7 @@ let
       pwd_real="$(realpath -e -- "$PWD")"
       home_real="$(realpath -e -- "${homeDir}")"
 
-      # Refuse mounting all of $HOME read-write (prevents accidental secret exposure)
+      # Refuse mounting all of $HOME or / read-write
       for p in "''${rw_paths[@]}"; do
         resolved="$(realpath -e -- "$p")"
         if [ "$resolved" = "$home_real" ] || [ "$resolved" = "/" ]; then
@@ -106,7 +96,8 @@ let
       done
 
       # Persistent isolated state inside ~/.local/state/box
-      mkdir -p "${stateDir}/cache" "${stateDir}/state" "${stateDir}/cargo" "${stateDir}/zsh"
+      mkdir -p "${stateDir}/cache" "${stateDir}/nix" "${stateDir}/state" "${stateDir}/cargo" "${stateDir}/zsh"
+      mkdir -p "${homeDir}/.local/share/opencode" "${homeDir}/.gemini"
 
       bwrap_args=(
         --tmpfs /
@@ -116,8 +107,9 @@ let
         --dir /var
         --symlink /tmp /var/tmp
 
-        # Read-only Nix store & system profiles
+        # Read-only Nix store, system profiles & Nix daemon socket (for `nix build` / `nix develop`)
         --ro-bind /nix/store /nix/store
+        --bind-try /nix/var/nix/daemon-socket /nix/var/nix/daemon-socket
         --ro-bind /run/current-system /run/current-system
         --ro-bind /etc/profiles /etc/profiles
         --ro-bind-try /etc/static /etc/static
@@ -138,11 +130,17 @@ let
         --dir "${homeDir}/.local"
         --dir "${homeDir}/.local/share"
         --bind "${stateDir}/cache" "${homeDir}/.cache"
+        --bind "${stateDir}/nix" "${homeDir}/.cache/nix"
         --bind "${stateDir}/state" "${homeDir}/.local/state"
         --bind "${stateDir}/cargo" "${homeDir}/.cargo"
         --bind "${stateDir}/zsh" "${homeDir}/.local/state/zsh"
 
-        # Read-only shell & editor config for a familiar Gruvbox prompt/git identity
+        # Agent auth & config (existing logins work without exposing the rest of $HOME)
+        --bind "${homeDir}/.local/share/opencode" "${homeDir}/.local/share/opencode"
+        --ro-bind-try "${homeDir}/.config/opencode" "${homeDir}/.config/opencode"
+        --bind "${homeDir}/.gemini" "${homeDir}/.gemini"
+
+        # Read-only shell & git config for a familiar Gruvbox prompt and git identity
         --ro-bind-try "${homeDir}/.zshrc" "${homeDir}/.zshrc"
         --ro-bind-try "${homeDir}/.zshenv" "${homeDir}/.zshenv"
         --ro-bind-try "${homeDir}/.config/starship.toml" "${homeDir}/.config/starship.toml"
@@ -163,6 +161,7 @@ let
         --setenv LOGNAME "${user}"
         --setenv SHELL "/run/current-system/sw/bin/zsh"
         --setenv HISTFILE "${homeDir}/.local/state/zsh/histfile"
+        --setenv NIX_REMOTE "daemon"
         --setenv SSL_CERT_FILE "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
         --setenv NIX_SSL_CERT_FILE "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
         --setenv TERM "''${TERM:-foot}"
@@ -177,22 +176,7 @@ let
         bwrap_args+=(--unshare-net)
       fi
 
-      if [ "$mount_opencode" -eq 1 ]; then
-        mkdir -p "${homeDir}/.local/share/opencode"
-        bwrap_args+=(
-          --bind "${homeDir}/.local/share/opencode" "${homeDir}/.local/share/opencode"
-          --ro-bind-try "${homeDir}/.config/opencode" "${homeDir}/.config/opencode"
-        )
-      fi
-
-      if [ "$mount_agy" -eq 1 ]; then
-        mkdir -p "${homeDir}/.gemini"
-        bwrap_args+=(
-          --bind "${homeDir}/.gemini" "${homeDir}/.gemini"
-        )
-      fi
-
-      # Mount current directory read-only by default (unless it is $HOME itself)
+      # Mount current directory read-only by default (unless it is $HOME or /)
       if [ "$pwd_real" != "$home_real" ] && [ "$pwd_real" != "/" ]; then
         bwrap_args+=(--ro-bind "$pwd_real" "$pwd_real")
         bwrap_args+=(--chdir "$pwd_real")
@@ -217,18 +201,9 @@ let
       fi
     '';
   };
-
-  ocBox = pkgs.writeShellApplication {
-    name = "oc-box";
-    runtimeInputs = [ box ];
-    text = ''
-      exec box --net --opencode --rw . -- opencode "$@"
-    '';
-  };
 in
 {
   home.packages = [
     box
-    ocBox
   ];
 }

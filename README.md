@@ -98,8 +98,8 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `z <dir>` | **Zoxide** | Smart frecent directory jump |
 | `lg` | **Lazygit** | Gruvbox Git TUI (cd-on-quit) |
 | `sp` | **Spotatui** | Terminal Spotify client (Soloist lossless audio engine) |
-| `opencode` / `oc-box` | **OpenCode** | Terminal AI coding agent (`oc-box` runs it sandboxed in Bubblewrap) |
-| `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--rw .`, `--ro <dir>`, `--opencode`) |
+| `opencode` | **OpenCode** | Terminal AI coding agent (run sandboxed via `box --net --rw . opencode`) |
+| `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--rw .`, `--ro <dir>`); works with any harness |
 | `nvim` | **Neovim (LazyVim)** | Editor with LSPs, Treesitter, LaTeX/VimTeX, LuaSnip |
 | `btop` | **btop** | Gruvbox system monitor (CPU/RAM/GPU/disk/net) |
 | `discord` / `spotify` / `syncthing-ui` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+Space`) |
@@ -175,10 +175,13 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - Keys: `Space` play/pause, `n`/`p` next/prev track, `/` search, `F` like track, `d` devices, `B` lyrics, `?` help, `q` back.
 - *Note:* Spotify Soloist binaries expire every ~90 days; when `spotatui` warns you, update your flake (`nix flake update && nh os switch`) or download a fresh build in `spotatui` Settings.
 
-### OpenCode (`opencode` & `oc-box`)
-- Inside OpenCode: `/connect` → **OpenRouter** (one-time API key login), `/models` to switch models, `/theme` to change theme (defaults to **Gruvbox Dark**).
-- **Sandboxed mode (`oc-box`):** `cd ~/my-project && oc-box` runs OpenCode inside Bubblewrap (`box --net --opencode --rw . -- opencode`) — only the current project folder and OpenCode's own auth/config are mounted; your mail, Bitwarden cache, SSH keys, and browser profiles are completely hidden.
-- **General sandbox (`box`):** `box` opens an offline shell (prompt shows orange `[box]`) with `$PWD` read-only. Add `--rw .` to allow writes, `--net` for internet, `--ro <path>` for extra read-only folders.
+### AI Coding Agents & Sandbox (`box`)
+- **OpenCode (`opencode`):** `/connect` → **OpenRouter** (one-time API key login), `/models` to switch models, `/theme` to change theme (defaults to **Gruvbox Dark**).
+- **Bubblewrap sandbox (`box`):** Offline by default with `$PWD` read-only and an isolated fake `$HOME` (prompt shows orange `[box]`). Stops parsing `box` options at the first command name, so any harness and its flags work directly:
+  - `box` — offline shell with `$PWD` read-only
+  - `box --net --rw . opencode --session <id>` — sandboxed OpenCode
+  - `box --net --rw . agy -c` — sandboxed Antigravity CLI
+  - Only OpenCode's & `agy`'s own state/config, Nix daemon socket, and explicitly mounted paths are visible; mail, browser profiles, Bitwarden, and SSH keys stay hidden.
 
 ### Isolated Chromium Web Apps (`webapps.nix`)
 - Launch **Discord**, **Spotify**, or **Syncthing** from `Mod+Space` or via `discord` / `spotify` / `syncthing-ui` in Foot.
@@ -234,7 +237,7 @@ nixos-config/
 │   ├── tuxedo.nix                    # tuxedo-drivers (90% battery cap), tailord/tailor-gui, fwupd
 │   └── xkb-zi/                       # Custom `zi` XKB layout derivation + build-time validation
 └── modules/home-manager/
-    ├── box.nix                       # Bubblewrap sandbox (`box` & `oc-box` for OpenCode)
+    ├── box.nix                       # Bubblewrap sandbox (`box`, Rasmus-style explicit flags for any harness)
     ├── desktop.nix                   # GTK/dconf Gruvbox, Luciole, Zathura, imv, mpv, Thunderbird, upkob, spotatui+Soloist, MIME defaults
     ├── dev.nix                       # Git, Lazygit (`lg`), direnv, OpenCode
     ├── librewolf.nix                 # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML
