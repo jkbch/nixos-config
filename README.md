@@ -1,4 +1,4 @@
-# Jakob's NixOS Config
+# NixOS Config
 
 Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO Pulse 14 Gen3** (AMD Ryzen 7 7840HS / Radeon 780M, 2880×1800 16:10, Btrfs `compress=zstd`).
 
