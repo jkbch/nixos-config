@@ -78,6 +78,14 @@
     enableZshIntegration = true;
   };
 
+  # GitHub CLI (`gh`) configured to use SSH remotes
+  programs.gh = {
+    enable = true;
+    settings = {
+      git_protocol = "ssh";
+    };
+  };
+
   # OpenCode terminal AI coding agent (Gruvbox Dark; run `/connect` -> OpenRouter)
   programs.opencode = {
     enable = true;

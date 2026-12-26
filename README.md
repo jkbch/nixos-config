@@ -253,7 +253,7 @@ nixos-config/
 └── modules/home-manager/
     ├── box.nix                       # Bubblewrap sandbox (`box`, explicit flags for any CLI/AI harness)
     ├── desktop.nix                   # GTK/dconf/cursor Gruvbox, Luciole, Zathura, imv, mpv, Thunderbird, upkob, spotatui+Soloist, MIME defaults
-    ├── dev.nix                       # Git + delta, Lazygit (`lg`), direnv, OpenCode
+    ├── dev.nix                       # Git + delta, GitHub CLI (`gh`), Lazygit (`lg`), direnv, OpenCode
     ├── librewolf.nix                 # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML + clear-on-close
     ├── neovim/                       # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/LuaSnip)
     ├── shell.nix                     # Foot, Zsh, Starship (pure-preset), Tmux, Yazi, btop, fzf, zoxide, trash-cli
