@@ -124,9 +124,8 @@ Declarative NixOS **26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ## App Cheat Sheets
 
 ### Luciole (`Mod+E` or `luciole`)
-- Native Wayland/OpenGL ES GUI file manager matching Noctalia's palette (`color_scheme = "auto"`), also registered as Umbriel's XDG Open/Save file picker (`dev.noctalia.luciole-chooser`) and default folder opener (`inode/directory`).
+- Native Wayland/OpenGL ES GUI file manager (Gruvbox Dark palette managed declaratively in `desktop.nix`), also registered as Umbriel's XDG Open/Save file picker (`dev.noctalia.luciole-chooser`) and default folder opener (`inode/directory`).
 - `Ctrl+1` / `Ctrl+2` / `Ctrl+3`: List / Grid / Miller Columns view, `Ctrl+F`: search/filter, `Ctrl+,`: Settings (saved to writable `~/.config/luciole/settings.toml`).
-- Enable **Noctalia Settings → Theme → Templates → Luciole** so Noctalia keeps `~/.config/luciole/colors.toml` synced with your active Gruvbox palette.
 
 ### Yazi (`y`)
 | Key | Action |

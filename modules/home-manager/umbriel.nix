@@ -36,9 +36,9 @@ EOF
     # Installed system-wide by the NixOS module
     package = null;
     settings = ''
-      # Writable outputs.toml (prponkshe/umbriel-displays) & Noctalia live theme palette
+      # Writable outputs.toml managed by the `prponkshe/umbriel-displays` Noctalia plugin
       [include.optional]
-      files = ["outputs.toml", "noctalia.toml"]
+      files = ["outputs.toml"]
 
       [general]
       autostart = ["noctalia"]
@@ -88,23 +88,53 @@ EOF
       [appearance.blur]
       radius = 3
 
-      # Gruvbox Dark defaults (overridden live if Noctalia's Umbriel template writes noctalia.toml)
+      # Declarative Gruvbox Dark palette (matches Noctalia's built-in Gruvbox scheme)
       [colors]
-      background = "#282828FF"
-      text_primary = "#EBDBB2FF"
-      text_muted = "#A89984FF"
-      accent_primary = "#D79921FF"
-      accent_secondary = "#83A598FF"
-      warning = "#FABD2FFF"
-      error = "#FB4934FF"
-      insert_hint = "#D7992180"
-      backdrop = "#1D2021FF"
+      background = "#3c3836FF"
+      text_primary = "#fbf1c7FF"
+      text_muted = "#ebdbb2FF"
+      accent_primary = "#b8bb26FF"
+      accent_secondary = "#fabd2fFF"
+      warning = "#83a598FF"
+      error = "#fb4934FF"
+      insert_hint = "#83a59880"
+      backdrop = "#3c3836FF"
       shadow = "#0000007F"
 
       [colors.border]
-      focused = "#D79921FF"
-      unfocused = "#504945FF"
-      outer = "#1D2021FF"
+      focused = "#b8bb26FF"
+      unfocused = "#3c3836FF"
+      outer = "#282828FF"
+
+      [colors.overview]
+      background_tint = "#28282888"
+      badge = "#b8bb26FF"
+      workspace_background = "#282828FF"
+
+      [colors.tab_bar]
+      background = "#3c3836FF"
+      text = "#ebdbb2FF"
+      active = "#b8bb26FF"
+      active_text = "#282828FF"
+      active_unfocused = "#3c3836FF"
+      active_unfocused_text = "#fbf1c7FF"
+      urgent = "#fb4934FF"
+      urgent_text = "#282828FF"
+
+      [colors.title_bar]
+      background = "#3c3836FF"
+      background_unfocused = "#282828FF"
+      text = "#fbf1c7FF"
+      text_unfocused = "#ebdbb2FF"
+      close = "#fb4934FF"
+      close_glyph = "#282828FF"
+      close_glyph_hover = "#282828FF"
+      maximize = "#b8bb26FF"
+      maximize_glyph = "#282828FF"
+      maximize_glyph_hover = "#282828FF"
+      minimize = "#fabd2fFF"
+      minimize_glyph = "#282828FF"
+      minimize_glyph_hover = "#282828FF"
 
       # Window rules
       [[window_rule]]
