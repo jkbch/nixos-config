@@ -59,8 +59,8 @@ let
           layout = "${xkb.layout}"
           variant = "${xkb.variant}"
           options = "${xkb.options}"
-          repeat_delay = 600
-          repeat_rate = 25
+          repeat_delay = 250
+          repeat_rate = 45
 
           [input.cursor]
           theme = "${palette.cursor.name}"
