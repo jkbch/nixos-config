@@ -31,9 +31,20 @@ while IFS= read -r -d "" staged; do
   keep=0
   if [ -f "$book_dir/$rel" ]; then
     keep=1
-  elif [[ "$rel" == *.kepub.epub ]]; then
-    orig="${rel%.kepub.epub}.epub"
-    [ -f "$book_dir/$orig" ] && keep=1
+  elif [[ "${rel,,}" == *.kepub.epub ]]; then
+    base="${rel:0:${#rel}-11}"
+    target_lc="${base,,}.epub"
+    dir="$(dirname -- "$book_dir/$base")"
+    if [ -d "$dir" ]; then
+      for cand in "$dir"/*; do
+        [ -f "$cand" ] || continue
+        cand_rel="${cand#"$book_dir"/}"
+        if [ "${cand_rel,,}" = "$target_lc" ]; then
+          keep=1
+          break
+        fi
+      done
+    fi
   fi
   if [ "$keep" -eq 0 ]; then
     rm -f "$staged"

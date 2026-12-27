@@ -54,16 +54,12 @@ default_floating_size_px = { width = 940, height = 640 }
 match.app_id = "^dev\\.noctalia\\.luciole-chooser$"
 default_floating = true
 
-# Float Picture-in-Picture & Tuxedo Tailor GUI
+# Float Picture-in-Picture
 [[window_rule]]
 match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
-
-[[window_rule]]
-match.app_id = "tailor-gui"
-default_floating = true
 
 # Float Steam notification popups in the bottom-right corner
 [[window_rule]]

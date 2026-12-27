@@ -21,8 +21,7 @@ let
   };
 in
 {
-  home.packages = with pkgs; [
-    kepubify
+  home.packages = [
     upkob
   ];
 }

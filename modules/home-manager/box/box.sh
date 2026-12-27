@@ -191,6 +191,7 @@ fi
 
 if [ "$allow_nix" -eq 1 ]; then
   bwrap_args+=(
+    --ro-bind-try /etc/nix /etc/nix
     --bind-try /nix/var/nix/daemon-socket /nix/var/nix/daemon-socket
     --setenv NIX_REMOTE "daemon"
   )

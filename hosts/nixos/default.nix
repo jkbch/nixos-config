@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   palette,
   pkgs,
   user,
@@ -12,6 +13,10 @@ let
   host = {
     xwaylandPrimaryOutput = "Microstep MAG322CQRV DA4A019261268";
     umbrielOutputsSeed = ./outputs.toml;
+    display = {
+      width = 2880;
+      height = 1800;
+    };
   };
 in
 {
@@ -29,7 +34,7 @@ in
     configurationLimit = 5;
   };
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.resumeDevice = (builtins.head config.swapDevices).device;
+  boot.resumeDevice = lib.mkIf (config.swapDevices != [ ]) (builtins.head config.swapDevices).device;
 
   networking.hostName = "nixos";
 

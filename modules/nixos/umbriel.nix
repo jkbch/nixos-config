@@ -25,6 +25,10 @@
     noctalia-greeter = {
       enable = true;
       passwordlessSyncUsers = [ user.name ];
+      cursorTheme = {
+        name = palette.cursor.name;
+        package = pkgs.bibata-cursors;
+      };
     };
   };
 
@@ -56,8 +60,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    adwaita-icon-theme
-    bibata-cursors
     brightnessctl
     playerctl
     xdg-user-dirs

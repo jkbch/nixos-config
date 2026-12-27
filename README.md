@@ -19,7 +19,6 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | Garbage-collect old generations & store paths | `nh clean all --keep-since 7d --keep 5` *(auto-runs weekly)* |
 | Validate Umbriel config | `umbriel config validate` |
 | Check firmware updates (BIOS / NVMe / peripherals) | `fwupdmgr refresh && fwupdmgr get-updates` |
-| Open TUXEDO fan & battery GUI | `tailor-gui` |
 | Check Mullvad VPN status | `mullvad status` |
 
 ---
@@ -297,7 +296,7 @@ Config/
 │   ├── hardware-configuration.nix    # Generated disk/Btrfs/swap/CPU hardware config
 │   ├── btrfs.nix                     # zstd compression, noatime, monthly scrub, weekly fstrim
 │   ├── outputs.toml                  # Seeded monitor layout for `prponkshe/umbriel-displays`
-│   └── tuxedo.nix                    # tuxedo-drivers (90% battery cap), tailord/tailor-gui, disable PPD, fwupd
+│   └── tuxedo.nix                    # tuxedo-drivers (90% battery cap), TLP (3-tier AC/bat/<=25%), fwupd
 ├── modules/nixos/
 │   ├── default.nix                   # Imports all NixOS modules
 │   ├── core.nix                      # Locale/timezone, PipeWire + rtkit, 1h suspend-then-hibernate, hardening

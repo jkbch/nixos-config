@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   ...
 }:
@@ -47,4 +48,11 @@
     "nvim/lazyvim.json".source = ./config/lazyvim.json;
     "nvim/lua".source = ./config/lua;
   };
+
+  # Seed a writable lazy-lock.json on fresh installs for reproducible plugin versions
+  home.activation.seedLazyLock = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -f "$HOME/.config/nvim/lazy-lock.json" ]; then
+      run install -Dm644 ${./config/lazy-lock.json} "$HOME/.config/nvim/lazy-lock.json"
+    fi
+  '';
 }

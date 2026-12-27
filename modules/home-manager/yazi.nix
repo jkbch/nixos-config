@@ -1,4 +1,5 @@
 {
+  host,
   palette,
   pkgs,
   ...
@@ -47,8 +48,8 @@ in
         }
       ];
       preview = {
-        max_width = 2880;
-        max_height = 1800;
+        max_width = host.display.width;
+        max_height = host.display.height;
       };
       plugin.prepend_fetchers = [
         {
