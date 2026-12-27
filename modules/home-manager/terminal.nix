@@ -1,5 +1,9 @@
+{
+  palette,
+  ...
+}:
+
 let
-  palette = import ./palette.nix;
   c = palette.colors;
   hex = palette.stripHash;
 in

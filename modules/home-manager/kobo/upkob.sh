@@ -22,7 +22,7 @@ if find "$book_dir" -type f -iname '*.epub' ! -iname '*.kepub.epub' -print -quit
 fi
 
 # 2. Copy non-EPUB formats (.pdf, .cbz, etc.) and pre-converted .kepub.epub
-rsync -a --exclude='.*' --include='*/' --include='*.kepub.epub' --exclude='*.epub' \
+rsync -a --exclude='.*' --include='*/' --include='*.[kK][eE][pP][uU][bB].[eE][pP][uU][bB]' --exclude='*.[eE][pP][uU][bB]' \
   "$book_dir/" "$staging_dir/"
 
 # 3. Prune staged books that were removed from $book_dir

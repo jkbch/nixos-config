@@ -34,19 +34,35 @@ let
   };
 in
 {
-  inherit colors;
-
-  # Strip leading '#' for tools expecting bare 6-digit hex (e.g. Foot, imv)
-  stripHash = hex: builtins.substring 1 6 hex;
-
-  fonts = {
-    sans = "Fira Sans";
-    serif = "Noto Serif";
-    mono = "FiraCode Nerd Font";
+  user = {
+    name = "jakob";
+    fullName = "Jakob Cetti Hansen";
+    email = "jkbch@coga.io";
+    homeDirectory = "/home/jakob";
+    flakeDir = "/home/jakob/Config";
   };
 
-  cursor = {
-    name = "Bibata-Modern-Classic";
-    size = 28;
+  xkb = {
+    layout = "zi,dk";
+    variant = ",nodeadkeys";
+    options = "grp:ctrls_toggle";
+  };
+
+  palette = {
+    inherit colors;
+
+    # Strip leading '#' for tools expecting bare 6-digit hex (e.g. Foot, imv)
+    stripHash = hex: builtins.substring 1 6 hex;
+
+    fonts = {
+      sans = "Fira Sans";
+      serif = "Noto Serif";
+      mono = "FiraCode Nerd Font";
+    };
+
+    cursor = {
+      name = "Bibata-Modern-Classic";
+      size = 28;
+    };
   };
 }

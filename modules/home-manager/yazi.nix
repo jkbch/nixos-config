@@ -1,10 +1,24 @@
 {
+  palette,
   pkgs,
   ...
 }:
 
 let
-  c = (import ./palette.nix).colors;
+  c = palette.colors;
+
+  # Load (or unload) the current directory's allowed direnv devShell before opening $EDITOR,
+  # falling back cleanly when .envrc is absent or not yet approved.
+  editWithDirenv = pkgs.writeShellApplication {
+    name = "yazi-edit";
+    runtimeInputs = [ pkgs.direnv ];
+    text = ''
+      if env_sh="$(direnv export bash 2>/dev/null)"; then
+        eval "$env_sh"
+      fi
+      exec "''${EDITOR:-nvim}" "$@"
+    '';
+  };
 in
 {
   # Yazi terminal file manager (cd-on-quit via `y`, Gruvbox Dark + plugins)
@@ -24,6 +38,14 @@ in
       toggle-pane = pkgs.yaziPlugins.toggle-pane;
     };
     settings = {
+      opener.edit = [
+        {
+          run = "${editWithDirenv}/bin/yazi-edit %s";
+          desc = "$EDITOR (with direnv)";
+          block = true;
+          for = "unix";
+        }
+      ];
       preview = {
         max_width = 2880;
         max_height = 1800;
@@ -44,8 +66,8 @@ in
     keymap.mgr.prepend_keymap = [
       {
         on = "e";
-        run = "shell --block -- $EDITOR %s";
-        desc = "Open selected files in Neovim";
+        run = "shell --block -- ${editWithDirenv}/bin/yazi-edit %s";
+        desc = "Open selected files in Neovim (with direnv)";
       }
       {
         on = [

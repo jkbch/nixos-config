@@ -1,17 +1,20 @@
 {
   config,
+  palette,
   pkgs,
   ...
 }:
 
 let
-  c = (import ./palette.nix).colors;
+  c = palette.colors;
 in
 {
   # EDITOR is set by programs.neovim.defaultEditor = true
   home.sessionVariables = {
     VISUAL = "nvim";
     TERMINAL = "foot";
+    MANPAGER = "sh -c 'col -bx | bat -l man -p'";
+    MANROFFOPT = "-c";
   };
 
   home.sessionPath = [
@@ -33,14 +36,8 @@ in
     };
 
     initContent = ''
-      # Inside `box`, keep sandbox history in its persistent isolated state dir
-      [[ -n "''${BOX:-}" ]] && HISTFILE="$HOME/.local/state/zsh/histfile"
-
       setopt extendedglob nomatch notify
       unsetopt autocd beep
-
-      # Use bat (via batman) for syntax-highlighted man pages
-      eval "$(batman --export-env)"
 
       # Syntax-highlighted `--help` output
       help() {
@@ -143,9 +140,6 @@ in
     config = {
       theme = "gruvbox-dark";
     };
-    extraPackages = with pkgs.bat-extras; [
-      batman
-    ];
   };
 
   programs.eza = {

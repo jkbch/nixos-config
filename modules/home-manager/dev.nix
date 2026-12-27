@@ -1,10 +1,12 @@
 {
+  palette,
   pkgs,
+  user,
   ...
 }:
 
 let
-  c = (import ./palette.nix).colors;
+  c = palette.colors;
 in
 {
   programs.git = {
@@ -12,8 +14,8 @@ in
     lfs.enable = true;
     settings = {
       user = {
-        name = "Jakob Cetti Hansen";
-        email = "jkbch@coga.io";
+        name = user.fullName;
+        email = user.email;
       };
       init.defaultBranch = "main";
       push.autoSetupRemote = true;

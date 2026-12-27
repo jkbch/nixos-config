@@ -1,6 +1,8 @@
 {
   inputs,
+  palette,
   pkgs,
+  user,
   ...
 }:
 
@@ -22,18 +24,17 @@
     defaultSession = "umbriel";
     noctalia-greeter = {
       enable = true;
-      passwordlessSyncUsers = [ "jakob" ];
+      passwordlessSyncUsers = [ user.name ];
     };
   };
 
   # PAM service for Noctalia's built-in lockscreen
   security.pam.services.noctalia = { };
 
-  # Desktop services (keyring, power, removable media, trash/remote mounts)
+  # Desktop services (keyring, power, removable media)
   services.gnome.gnome-keyring.enable = true;
   services.upower.enable = true;
   services.udisks2.enable = true;
-  services.gvfs.enable = true;
 
   # Fonts & system-wide Fira defaults
   fonts = {
@@ -45,11 +46,11 @@
     ];
     fontconfig.defaultFonts = {
       sansSerif = [
-        "Fira Sans"
+        palette.fonts.sans
         "Noto Sans"
       ];
-      serif = [ "Noto Serif" ];
-      monospace = [ "FiraCode Nerd Font" ];
+      serif = [ palette.fonts.serif ];
+      monospace = [ palette.fonts.mono ];
       emoji = [ "Noto Color Emoji" ];
     };
   };

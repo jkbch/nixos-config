@@ -1,18 +1,26 @@
 {
   config,
   lib,
+  palette,
   pkgs,
   ...
 }:
 
 let
-  palette = import ./palette.nix;
   c = palette.colors;
 
   spotatuiWithSoloist = pkgs.spotatui.overrideAttrs (old: {
     cargoBuildFeatures = (old.cargoBuildFeatures or [ ]) ++ [ "soloist" ];
     cargoCheckFeatures = (old.cargoCheckFeatures or [ ]) ++ [ "soloist" ];
   });
+
+  spotatuiSeed = pkgs.writeText "spotatui-config.yml" ''
+    behavior:
+      enable_streaming: true
+      playback_engine: soloist
+      soloist_path: "/etc/profiles/per-user/${config.home.username}/bin/soloist"
+      soloist_audio_quality: lossless
+  '';
 in
 {
   # PDF viewer for LaTeX / VimTeX (Gruvbox Dark UI; press Ctrl+R to toggle Gruvbox PDF recolor)
@@ -135,16 +143,9 @@ in
 
   # Seed a writable spotatui config pointed at our Nix-installed Soloist binary
   home.activation.seedSpotatuiConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        mkdir -p "$HOME/.config/spotatui"
-        if [ ! -f "$HOME/.config/spotatui/config.yml" ]; then
-          cat > "$HOME/.config/spotatui/config.yml" <<'EOF'
-    behavior:
-      enable_streaming: true
-      playback_engine: soloist
-      soloist_path: "/etc/profiles/per-user/${config.home.username}/bin/soloist"
-      soloist_audio_quality: lossless
-    EOF
-        fi
+    if [ ! -f "$HOME/.config/spotatui/config.yml" ]; then
+      run install -Dm644 ${spotatuiSeed} "$HOME/.config/spotatui/config.yml"
+    fi
   '';
 
   home.packages = with pkgs; [

@@ -98,15 +98,16 @@ let
         exec ${pkgs.chromium}/bin/chromium ${lib.escapeShellArgs (chromiumArgs slug app)} "$@"
       '';
     };
+  launchers = lib.mapAttrs mkCliLauncher webapps;
 in
 {
-  home.packages = (lib.mapAttrsToList mkCliLauncher webapps) ++ [
+  home.packages = (lib.attrValues launchers) ++ [
     fetcherScript
   ];
 
   xdg.desktopEntries = lib.mapAttrs (slug: app: {
     name = app.name;
-    exec = lib.concatStringsSep " " ([ "${pkgs.chromium}/bin/chromium" ] ++ chromiumArgs slug app);
+    exec = "${launchers.${slug}}/bin/${slug}";
     icon = "${iconStorage}/${slug}.png";
     categories = app.categories;
     settings = {

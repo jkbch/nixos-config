@@ -1,12 +1,14 @@
 {
+  host,
   inputs,
   lib,
+  palette,
   pkgs,
+  xkb,
   ...
 }:
 
 let
-  palette = import ../palette.nix;
   c = palette.colors;
 
   # Lock screen on lid close unless docked to an external monitor (matches logind HandleLidSwitchDocked = "ignore")
@@ -36,25 +38,13 @@ in
   ];
 
   # Seed a writable outputs.toml for the Noctalia `prponkshe/umbriel-displays` plugin
-  home.activation.seedUmbrielOutputs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        mkdir -p "$HOME/.config/umbriel"
-        if [ ! -f "$HOME/.config/umbriel/outputs.toml" ]; then
-          cat > "$HOME/.config/umbriel/outputs.toml" <<'EOF'
-    # Managed by the Noctalia `prponkshe/umbriel-displays` plugin (seeded by Home Manager)
-    [output."Microstep MAG322CQRV DA4A019261268"]
-    mode = "2560x1440@143.972"
-    scale = 1.0
-    position = [0, 0]
-    vrr = "fullscreen"
-    focus_at_startup = true
-
-    [output."Tianma Microelectronics Ltd. TL140ADXP24-0 Unknown"]
-    mode = "2880x1800@120.000"
-    scale = 1.75
-    position = [457, 1440]
-    EOF
-        fi
-  '';
+  home.activation.seedUmbrielOutputs = lib.mkIf (host.umbrielOutputsSeed != null) (
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [ ! -f "$HOME/.config/umbriel/outputs.toml" ]; then
+        run install -Dm644 ${host.umbrielOutputsSeed} "$HOME/.config/umbriel/outputs.toml"
+      fi
+    ''
+  );
 
   programs.umbriel = {
     enable = true;
@@ -68,12 +58,21 @@ in
       [general]
       autostart = ["noctalia"]
       xwayland = true
-      xwayland_primary_output = "Microstep MAG322CQRV DA4A019261268"
+      ${lib.optionalString (
+        host.xwaylandPrimaryOutput != null
+      ) ''xwayland_primary_output = "${host.xwaylandPrimaryOutput}"''}
       show_cheatsheet = false
 
       # Lock screen on lid close when undocked (logind handles 1h suspend-then-hibernate on battery)
       [events]
       lid_close = "${lockOnLidClose}/bin/umbriel-lid-lock"
+
+      [input.keyboard]
+      layout = "${xkb.layout}"
+      variant = "${xkb.variant}"
+      options = "${xkb.options}"
+      repeat_delay = 600
+      repeat_rate = 25
 
       [input.cursor]
       theme = "${palette.cursor.name}"

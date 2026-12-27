@@ -3,28 +3,32 @@ usage() {
 Usage: box [OPTIONS] [COMMAND...]
 
 Run a shell or command inside a Bubblewrap sandbox with an isolated
-home directory, read-only $PWD, and network & Nix daemon disabled by default.
-Option parsing stops at the first command name, forwarding all
-remaining arguments verbatim.
+home directory, read-only $PWD, and network, host agent auth, & Nix
+daemon disabled by default. Option parsing stops at the first command
+name, forwarding all remaining arguments verbatim.
 
 Options:
   --net          Allow network access (disabled by default)
+  --opencode     Mount host OpenCode auth/state RW (disabled by default)
+  --gemini       Mount host Gemini/agy auth/state RW (disabled by default)
+  --agents       Mount all host agent auth/state (--opencode + --gemini)
   --nix          Allow host Nix daemon socket (for `nix build` / `nix develop`)
   --rw PATH      Mount PATH read-write (repeatable; refuses $HOME and /)
   --ro PATH      Mount PATH read-only (repeatable)
   -h, --help     Show this help
 
 Examples:
-  box                                   # Offline shell, $PWD read-only
-  box --rw .                            # Offline shell, $PWD read-write
-  box --net --rw . opencode --session X # Sandboxed OpenCode
-  box --net --rw . agy -c               # Sandboxed Antigravity CLI
-  box --net --rw . claude --resume      # Sandboxed Claude Code
-  box --net --rw . codex                # Sandboxed Codex
+  box                                              # Offline shell, $PWD read-only
+  box --rw .                                       # Offline shell, $PWD read-write
+  box --net --opencode --rw . opencode --session X # Sandboxed OpenCode
+  box --net --gemini --rw . agy -c                 # Sandboxed Antigravity CLI
+  box --net --agents --rw .                        # Interactive shell with all agent auth
 EOF
 }
 
 allow_net=0
+allow_opencode=0
+allow_gemini=0
 allow_nix=0
 rw_paths=()
 ro_paths=()
@@ -34,6 +38,19 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --net)
       allow_net=1
+      shift
+      ;;
+    --opencode)
+      allow_opencode=1
+      shift
+      ;;
+    --gemini)
+      allow_gemini=1
+      shift
+      ;;
+    --agents)
+      allow_opencode=1
+      allow_gemini=1
       shift
       ;;
     --nix)
@@ -84,9 +101,7 @@ for p in "${rw_paths[@]}"; do
 done
 
 # Persistent isolated state inside ~/.local/state/box
-mkdir -p "$BOX_STATE_DIR/cache" "$BOX_STATE_DIR/nix" "$BOX_STATE_DIR/state" "$BOX_STATE_DIR/cargo" "$BOX_STATE_DIR/zsh" "$BOX_STATE_DIR/claude" "$BOX_STATE_DIR/codex"
-[ -e "$BOX_STATE_DIR/claude.json" ] || printf '{}\n' > "$BOX_STATE_DIR/claude.json"
-mkdir -p "$BOX_HOME/.local/share/opencode" "$BOX_HOME/.gemini"
+mkdir -p "$BOX_STATE_DIR/cache" "$BOX_STATE_DIR/state/zsh" "$BOX_STATE_DIR/cargo"
 
 bwrap_args=(
   --tmpfs /
@@ -107,29 +122,17 @@ bwrap_args=(
   --ro-bind-try /etc/hosts /etc/hosts
   --ro-bind-try /etc/nsswitch.conf /etc/nsswitch.conf
   --ro-bind-try /etc/localtime /etc/localtime
-  --ro-bind-try /etc/resolv.conf /etc/resolv.conf
-  --ro-bind-try /run/systemd/resolve /run/systemd/resolve
   --symlink "$BOX_SH" /bin/sh
   --symlink "$BOX_ENV" /usr/bin/env
 
-  # Empty isolated home with persistent sandbox caches
+  # Empty isolated home with persistent sandbox caches & state (including zsh history)
   --dir "$BOX_HOME"
   --dir "$BOX_HOME/.config"
   --dir "$BOX_HOME/.local"
   --dir "$BOX_HOME/.local/share"
   --bind "$BOX_STATE_DIR/cache" "$BOX_HOME/.cache"
-  --bind "$BOX_STATE_DIR/nix" "$BOX_HOME/.cache/nix"
   --bind "$BOX_STATE_DIR/state" "$BOX_HOME/.local/state"
   --bind "$BOX_STATE_DIR/cargo" "$BOX_HOME/.cargo"
-  --bind "$BOX_STATE_DIR/zsh" "$BOX_HOME/.local/state/zsh"
-
-  # Agent auth & state (OpenCode & agy reuse host logins; Claude & Codex stay isolated in ~/.local/state/box)
-  --bind "$BOX_HOME/.local/share/opencode" "$BOX_HOME/.local/share/opencode"
-  --ro-bind-try "$BOX_HOME/.config/opencode" "$BOX_HOME/.config/opencode"
-  --bind "$BOX_HOME/.gemini" "$BOX_HOME/.gemini"
-  --bind "$BOX_STATE_DIR/claude" "$BOX_HOME/.claude"
-  --bind "$BOX_STATE_DIR/claude.json" "$BOX_HOME/.claude.json"
-  --bind "$BOX_STATE_DIR/codex" "$BOX_HOME/.codex"
 
   # Read-only shell & git config for a familiar Gruvbox prompt and git identity
   --ro-bind-try "$BOX_HOME/.zshrc" "$BOX_HOME/.zshrc"
@@ -162,8 +165,28 @@ bwrap_args=(
   --setenv BOX "1"
 )
 
-if [ "$allow_net" -ne 1 ]; then
+if [ "$allow_net" -eq 1 ]; then
+  bwrap_args+=(
+    --ro-bind-try /etc/resolv.conf /etc/resolv.conf
+    --ro-bind-try /run/systemd/resolve /run/systemd/resolve
+  )
+else
   bwrap_args+=(--unshare-net)
+fi
+
+if [ "$allow_opencode" -eq 1 ]; then
+  mkdir -p "$BOX_HOME/.local/share/opencode"
+  bwrap_args+=(
+    --bind "$BOX_HOME/.local/share/opencode" "$BOX_HOME/.local/share/opencode"
+    --ro-bind-try "$BOX_HOME/.config/opencode" "$BOX_HOME/.config/opencode"
+  )
+fi
+
+if [ "$allow_gemini" -eq 1 ]; then
+  mkdir -p "$BOX_HOME/.gemini"
+  bwrap_args+=(
+    --bind "$BOX_HOME/.gemini" "$BOX_HOME/.gemini"
+  )
 fi
 
 if [ "$allow_nix" -eq 1 ]; then

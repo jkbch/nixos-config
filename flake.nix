@@ -27,12 +27,16 @@
       home-manager,
       ...
     }@inputs:
+    let
+      constants = import ./lib/constants.nix;
+    in
     {
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
 
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit inputs;
+          inherit (constants) user xkb palette;
         };
         modules = [
           ./hosts/nixos

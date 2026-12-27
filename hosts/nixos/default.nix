@@ -1,10 +1,19 @@
 {
   config,
   inputs,
+  palette,
   pkgs,
+  user,
+  xkb,
   ...
 }:
 
+let
+  host = {
+    xwaylandPrimaryOutput = "Microstep MAG322CQRV DA4A019261268";
+    umbrielOutputsSeed = ./outputs.toml;
+  };
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -14,25 +23,21 @@
     ../../modules/nixos
   ];
 
-  # Bootloader, latest kernel, and swap hibernation resume (cap boot menu to 5 entries)
+  # Bootloader and swap hibernation resume (cap boot menu to 5 entries)
   boot.loader.systemd-boot = {
     enable = true;
     configurationLimit = 5;
   };
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.resumeDevice = (builtins.head config.swapDevices).device;
 
   networking.hostName = "nixos";
 
-  # Printing
-  services.printing.enable = true;
-
   # Default user shell & account
   programs.zsh.enable = true;
-  users.users.jakob = {
+  users.users.${user.name} = {
     isNormalUser = true;
-    description = "Jakob Cetti Hansen";
+    description = user.fullName;
     shell = pkgs.zsh;
     extraGroups = [
       "networkmanager"
@@ -46,9 +51,15 @@
     useUserPackages = true;
     backupFileExtension = "hm-backup";
     extraSpecialArgs = {
-      inherit inputs;
+      inherit
+        host
+        inputs
+        palette
+        user
+        xkb
+        ;
     };
-    users.jakob = import ../../modules/home-manager;
+    users.${user.name} = import ../../modules/home-manager;
   };
 
   system.stateVersion = "26.11";

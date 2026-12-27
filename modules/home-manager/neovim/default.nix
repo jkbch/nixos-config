@@ -11,17 +11,12 @@
     vimAlias = true;
 
     # Declarative LSPs, formatters, linters, and build tools (replaces Mason on NixOS)
+    # Core CLI tools (git, curl, ripgrep, fd, fzf, wl-clipboard) are provided globally by nix.nix & shell.nix
     extraPackages = with pkgs; [
-      # Core LazyVim / Treesitter / LuaSnip deps
+      # Treesitter & LuaSnip build deps
       gcc
       gnumake
-      git
-      curl
-      ripgrep
-      fd
-      fzf
       tree-sitter
-      wl-clipboard
 
       # Lua
       lua-language-server
@@ -41,17 +36,8 @@
       pyright
       ruff
 
-      # LaTeX
-      texlab
-
-      # JSON / Markdown / TOML / Docker
-      vscode-langservers-extracted
-      marksman
-      prettier
+      # TOML (project-specific LSPs like texlab, prettier, json/html/css, rust, haskell live in project devShells)
       taplo
-      dockerfile-language-server
-      docker-compose-language-service
-      hadolint
     ];
   };
 

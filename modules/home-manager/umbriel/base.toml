@@ -3,13 +3,6 @@ path = "~/Pictures/Screenshots/Screenshot-%Y-%m-%d_%H-%M-%S.png"
 save_to_file = true
 copy_to_clipboard = true
 
-[input.keyboard]
-layout = "zi,dk"
-variant = ",nodeadkeys"
-options = "grp:ctrls_toggle"
-repeat_delay = 600
-repeat_rate = 25
-
 [input.touchpad]
 tap = true
 natural_scroll = true

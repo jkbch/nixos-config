@@ -165,13 +165,13 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `z <dir>` | **Zoxide** | Smart frecent directory jump |
 | `lg` | **Lazygit** | Gruvbox Git TUI with `delta` diffs (cd-on-quit) |
 | `sp` | **Spotatui** | Terminal Spotify client (Soloist lossless audio engine) |
-| `opencode` | **OpenCode** | Terminal AI coding agent (run via `box --net --rw . opencode` to sandbox) |
-| `agy` | **Antigravity CLI** | AI coding CLI (run via `box --net --rw . agy` to sandbox) |
-| `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--rw <dir>`, `--ro <dir>`) |
+| `opencode` | **OpenCode** | Terminal AI coding agent (run via `box --net --opencode --rw . opencode` to sandbox) |
+| `agy` | **Antigravity CLI** | AI coding CLI (run via `box --net --gemini --rw . agy` to sandbox) |
+| `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--opencode`, `--gemini`, `--agents`, `--nix`, `--rw <dir>`, `--ro <dir>`) |
 | `nvim` | **Neovim (LazyVim)** | Editor with Nix LSPs, Treesitter, LaTeX/VimTeX, LuaSnip |
 | `btop` | **btop** | Gruvbox system monitor (CPU/RAM/GPU/disk/net) |
 | `discord` / `syncthing-ui` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+Space`) |
-| `bat <file>` / `man <cmd>` | **bat / batman** | Syntax-highlighted file viewer & man pages |
+| `bat <file>` / `man <cmd>` | **bat** | Syntax-highlighted file viewer & `MANPAGER` man pages |
 | `help <cmd>` | **bat help** | Syntax-highlighted `<cmd> --help` output |
 | `fif <text>` | **ripgrep + fzf** | Live fuzzy search inside file contents with preview |
 | `eza` | **eza** | Modern `ls` with icons and Git status |
@@ -247,15 +247,15 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - *Note:* Soloist binaries expire roughly every 90 days; when warned, update the flake (`nix flake update --flake ~/Config && nh os switch`) or refresh in `spotatui` Settings.
 
 ### AI Coding Agents & Sandbox (`box`)
-- **OpenCode (`opencode`):** `/connect` → **OpenRouter** (one-time API key login), `/models` to switch models, `/theme` to change theme (defaults to **Gruvbox Dark**). Runs unsandboxed by default; prefix with `box --net --rw .` to sandbox.
-- **Bubblewrap sandbox (`box`):** Offline by default with `$PWD` read-only, Nix daemon disabled, and an isolated fake `$HOME` (prompt shows orange `[box]`). Option parsing stops at the first command name so any harness and its flags pass through verbatim:
+- **OpenCode (`opencode`):** `/connect` → **OpenRouter** (one-time API key login), `/models` to switch models, `/theme` to change theme (defaults to **Gruvbox Dark**). Runs unsandboxed by default; prefix with `box --net --opencode --rw .` to sandbox.
+- **Bubblewrap sandbox (`box`):** Offline by default with `$PWD` read-only, Nix daemon and host agent auth disabled, and an isolated fake `$HOME` (prompt shows orange `[box]`). Option parsing stops at the first command name so any harness and its flags pass through verbatim:
   - `box` — offline shell with `$PWD` read-only
   - `box --rw .` — offline shell with `$PWD` read-write
   - `box --nix --rw .` — allow host Nix daemon socket (`nix build` / `nix develop`)
-  - `box --net --rw . opencode --session <id>` — sandboxed OpenCode
-  - `box --net --rw . agy -c` — sandboxed Antigravity CLI
-  - `box --net --rw . claude --resume` / `box --net --rw . codex` — sandboxed Claude Code / Codex (state stored in `~/.local/state/box/`)
-  - `~/.local/share/opencode` and `~/.gemini` are shared RW with host for auth/session continuity; Claude/Codex state and sandbox caches stay isolated in `~/.local/state/box/`; mail, browser profiles, Bitwarden, and SSH keys stay hidden.
+  - `box --net --opencode --rw . opencode --session <id>` — sandboxed OpenCode
+  - `box --net --gemini --rw . agy -c` — sandboxed Antigravity CLI
+  - `box --net --agents --rw .` — mount all host agent auth (`--opencode` + `--gemini`)
+  - Pass `--opencode`, `--gemini`, or `--agents` to mount `~/.local/share/opencode` and/or `~/.gemini` RW for auth/session continuity; otherwise host agent credentials stay hidden alongside mail, browser profiles, Bitwarden, and SSH keys.
 
 ### Isolated Chromium Web Apps (`webapps.nix`)
 - Launch **Discord** or **Syncthing** from `Mod+Space` or via `discord` / `syncthing-ui` in Foot.
@@ -291,26 +291,24 @@ Prefix is **`Ctrl+B`**:
 ```text
 Config/
 ├── flake.nix                         # Inputs (nixpkgs 26.11, nixos-hardware, home-manager, luciole, umbriel) + nixfmt formatter
+├── lib/constants.nix                 # Shared user, XKB, Gruvbox Dark palette, fonts, and cursor constants
 ├── hosts/nixos/
-│   ├── default.nix                   # Host entry: systemd-boot (limit 5), kernel, swap resume, user, Home Manager wiring
+│   ├── default.nix                   # Host entry: systemd-boot (limit 5), swap resume, user, Home Manager wiring
 │   ├── hardware-configuration.nix    # Generated disk/Btrfs/swap/CPU hardware config
 │   ├── btrfs.nix                     # zstd compression, noatime, monthly scrub, weekly fstrim
+│   ├── outputs.toml                  # Seeded monitor layout for `prponkshe/umbriel-displays`
 │   └── tuxedo.nix                    # tuxedo-drivers (90% battery cap), tailord/tailor-gui, disable PPD, fwupd
 ├── modules/nixos/
-│   ├── default.nix                   # Imports all reusable NixOS modules
-│   ├── audio.nix                     # PipeWire + rtkit
+│   ├── default.nix                   # Imports all NixOS modules
+│   ├── core.nix                      # Locale/timezone, PipeWire + rtkit, 1h suspend-then-hibernate, hardening
 │   ├── gaming.nix                    # Steam, Proton-GE, GameMode, Gamescope
-│   ├── hardening.nix                 # Clean /tmp on boot, disable TIOCSTI, wheel-only sudo
-│   ├── locale.nix                    # Europe/Copenhagen, en_US text + da_DK regional formats
 │   ├── networking.nix                # NetworkManager, Bluetooth, Mullvad VPN, Syncthing
 │   ├── nix.nix                       # Flakes, allowUnfree, Noctalia Cachix, nh, nix-ld, scheduled store optimise
-│   ├── power.nix                     # 1h suspend-then-hibernate on lid close / power button
-│   ├── umbriel.nix                   # Umbriel, portals, noctalia-greeter, udisks2/gvfs, fonts, PAM
+│   ├── umbriel.nix                   # Umbriel, portals, noctalia-greeter, udisks2, fonts, PAM
 │   └── xkb-zi/                       # Custom `zi` XKB layout derivation + patch-xkb.py + build-time validation
 └── modules/home-manager/
     ├── default.nix                   # Imports all Home Manager modules & user basics
-    ├── palette.nix                   # Shared Gruvbox Dark colors, fonts, and cursor constants
-    ├── box/                          # Bubblewrap sandbox (`box` + `box.sh`, `--net`, `--nix`, `--rw`, `--ro`)
+    ├── box/                          # Bubblewrap sandbox (`box` + `box.sh`, `--net`, `--opencode`, `--gemini`, `--agents`, `--nix`, `--rw`, `--ro`)
     ├── desktop.nix                   # Luciole, Thunderbird, qBittorrent, folder/mailto MIME defaults
     ├── dev.nix                       # Git + delta, gh, Lazygit, direnv, OpenCode, agy, Python/uv
     ├── kobo/                         # `upkob` (`upkob.sh`, udisksctl + rsync) & `kepubify`
@@ -331,7 +329,7 @@ Config/
 - `~/.config/luciole/settings.toml` — Luciole GUI preference overrides
 - `~/.config/spotatui/config.yml` & `soloist_credentials.yml` — Spotatui settings & Soloist credentials
 - `~/.local/share/opencode/auth.json` — OpenCode OpenRouter API key
-- `~/.local/state/box/` — Persistent sandbox caches & isolated Claude/Codex state
+- `~/.local/state/box/` — Persistent sandbox caches & isolated state (Zsh history, cargo, caches)
 - `~/.local/state/chromium-webapps/` — Isolated Discord/Syncthing profiles & fetched icons
 - `~/.thunderbird/` — Thunderbird accounts, mail cache, and calendars
 - `~/.config/syncthing/` — Syncthing device ID, peers, and synced folder settings (Web UI: `http://127.0.0.1:8384`)

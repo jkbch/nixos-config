@@ -1,4 +1,9 @@
 {
+  user,
+  ...
+}:
+
+{
   imports = [
     ./box
     ./desktop.nix
@@ -16,8 +21,8 @@
   ];
 
   home = {
-    username = "jakob";
-    homeDirectory = "/home/jakob";
+    username = user.name;
+    homeDirectory = user.homeDirectory;
     stateVersion = "26.11";
   };
 

@@ -1,6 +1,7 @@
 {
   inputs,
   pkgs,
+  user,
   ...
 }:
 
@@ -27,7 +28,7 @@
 
   programs.nh = {
     enable = true;
-    flake = "/home/jakob/Config";
+    flake = user.flakeDir;
     clean = {
       enable = true;
       extraArgs = "--keep-since 7d --keep 5";

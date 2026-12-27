@@ -1,11 +1,11 @@
 {
   inputs,
+  palette,
   pkgs,
   ...
 }:
 
 let
-  palette = import ./palette.nix;
   c = palette.colors;
 in
 {
@@ -57,12 +57,6 @@ in
     on_hover = "${c.bg0}"
   '';
 
-  # Email & calendar client (follows GTK Gruvbox Dark theme)
-  programs.thunderbird = {
-    enable = true;
-    profiles = { };
-  };
-
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
@@ -73,5 +67,6 @@ in
 
   home.packages = with pkgs; [
     qbittorrent
+    thunderbird
   ];
 }

@@ -1,13 +1,10 @@
 {
   pkgs,
+  xkb,
   ...
 }:
 
 let
-  layout = "zi,dk";
-  variant = ",nodeadkeys";
-  options = "grp:ctrls_toggle";
-
   xkbZi =
     pkgs.runCommand "xkeyboard-config-zi"
       {
@@ -27,7 +24,7 @@ let
         python3 "${./patch-xkb.py}" "$out/share/X11/xkb"
 
         # Verify libxkbcommon compiles zi + dk(nodeadkeys) + options cleanly
-        XKB_CONFIG_ROOT="$out/share/X11/xkb" xkbvalidate pc105 "${layout}" "${variant}" "${options}"
+        XKB_CONFIG_ROOT="$out/share/X11/xkb" xkbvalidate pc105 "${xkb.layout}" "${xkb.variant}" "${xkb.options}"
       '';
 
   xkbDir = "${xkbZi}/share/X11/xkb";
@@ -36,7 +33,7 @@ in
   # Point NixOS & libxkbcommon to our custom XKB root
   services.xserver.xkb = {
     dir = xkbDir;
-    inherit layout variant options;
+    inherit (xkb) layout variant options;
   };
 
   # Ensure libxkbcommon finds zi in both desktop sessions and system services
@@ -47,8 +44,8 @@ in
   # while keeping /var/lib/noctalia-greeter/greeter.toml writable for greeter-sync
   systemd.services.greetd.environment = {
     XKB_CONFIG_ROOT = xkbDir;
-    XKB_DEFAULT_LAYOUT = layout;
-    XKB_DEFAULT_VARIANT = variant;
-    XKB_DEFAULT_OPTIONS = options;
+    XKB_DEFAULT_LAYOUT = xkb.layout;
+    XKB_DEFAULT_VARIANT = xkb.variant;
+    XKB_DEFAULT_OPTIONS = xkb.options;
   };
 }

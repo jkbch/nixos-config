@@ -1,11 +1,9 @@
 {
+  palette,
   pkgs,
   ...
 }:
 
-let
-  palette = import ./palette.nix;
-in
 {
   # Crisp HiDPI cursor across Wayland, GTK, dconf, and XWayland
   home.pointerCursor = {
