@@ -25,7 +25,6 @@ default xkb_types "basic" {
         map[LevelFive+LevelThree+Shift] = Level4;
         map[LevelFive+LevelThree+Shift+Lock] = Level4;
 
-        preserve[LevelThree+Shift] = Shift;
         preserve[LevelFive+Shift] = Shift;
         preserve[LevelFive+LevelThree] = LevelThree;
         preserve[LevelFive+LevelThree+Lock] = LevelThree;
@@ -46,6 +45,26 @@ default xkb_types "basic" {
 
         level_name[Level1] = "Base";
         level_name[Level2] = "Extend";
+    };
+
+    type "LEVEL3_LOCK" {
+        modifiers = LevelThree;
+
+        map[None] = Level1;
+        map[LevelThree] = Level2;
+
+        level_name[Level1] = "Base";
+        level_name[Level2] = "Level3";
+    };
+
+    type "LEVEL5_LOCK" {
+        modifiers = LevelFive;
+
+        map[None] = Level1;
+        map[LevelFive] = Level2;
+
+        level_name[Level1] = "Base";
+        level_name[Level2] = "Level5";
     };
 
 };

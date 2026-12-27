@@ -27,7 +27,7 @@
 
   programs.nh = {
     enable = true;
-    flake = "/home/jakob/nixos-config";
+    flake = "/home/jakob/Config";
     clean = {
       enable = true;
       extraArgs = "--keep-since 7d --keep 5";

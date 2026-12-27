@@ -15,7 +15,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | :--- | :--- |
 | Rebuild & switch | `nh os switch` |
 | Test config without adding a boot entry | `nh os test` |
-| Update flake inputs & rebuild | `nix flake update --flake ~/nixos-config && nh os switch` |
+| Update flake inputs & rebuild | `nix flake update --flake ~/Config && nh os switch` |
 | Garbage-collect old generations & store paths | `nh clean all --keep-since 7d --keep 5` *(auto-runs weekly)* |
 | Validate Umbriel config | `umbriel config validate` |
 | Check firmware updates (BIOS / NVMe / peripherals) | `fwupdmgr refresh && fwupdmgr get-updates` |
@@ -31,6 +31,58 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - **Modifier keys (encoded directly in `zi` only):**
   - In **`zi`**: physical **Left Alt** & **Right Alt (`AltGr`)** → **`Mod` (`Super`)**, and physical **Left Win** → **`Alt`**.
   - In **`dk(nodeadkeys)`**: standard **Alt**, **Win (`Super`)**, and **`AltGr`** (`@`, `{`, `[`, `]`, `}`, `$`, `\`).
+- **Layer locks (in `zi`):**
+  - **Caps Lock:** press **Left Shift + Right Shift** together.
+  - **`AltGr` lock:** press two **`AltGr`** keys together *(tap any `AltGr` to unlock)*.
+  - **`Extend` lock:** press both **`Ext`** keys together *(tap either `Ext` to unlock)*.
+- **Compose key (`Comp`, physical `<AD12>`):** uses built-in XKB compose sequences (e.g. `Comp e =` → `€`, `Comp ' e` → `é`, `Comp - - -` → `—`, `Comp o o` → `°`, `Comp + -` → `±`, `Comp s o` → `§`).
+
+### `zi` Layout Reference
+
+#### Base Layer *(Shift = uppercase)*
+```text
+┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬───────────┐
+│  #  │  1  │  2  │  3  │  4  │  5  │  6  │  7  │  8  │  9  │  0  │  %  │  @  │   BkSp    │
+├─────┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬────────┤
+│  Tab   │  q  │  w  │  e  │  r  │  t  │  y  │  u  │  i  │  o  │  p  │BkSp │Comp │ Enter  │
+├────────┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┐      │
+│  AltGr   │  a  │  s  │  d  │  f  │  g  │  h  │  j  │  k  │  l  │  æ  │AltGr│AltGr│Enter │
+├───────┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴─────┴──────┤
+│ Shift │ Ext │  z  │  x  │  c  │  v  │  b  │  n  │  m  │  ø  │  å  │ Ext │     Shift     │
+├───────┴┬────┴──┬──┴────┬┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴┬────┴──┬────────────┤
+│  Ctrl  │  Alt  │  Mod  │                   Space                   │  Mod  │    Ctrl    │
+└────────┴───────┴───────┴───────────────────────────────────────────┴───────┴────────────┘
+```
+
+#### `AltGr` Layer *(hold any `AltGr`; press two to lock, tap any to unlock)*
+```text
+┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬───────────┐
+│  #  │  1  │  2  │  3  │  4  │  5  │  6  │  7  │  8  │  9  │  0  │  %  │  @  │   BkSp    │
+├─────┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬────────┤
+│  Tab   │  [  │  ]  │  <  │  >  │  *  │  +  │  -  │  /  │  \  │  ;  │BkSp │Comp │ Enter  │
+├────────┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┐      │
+│  AltGr   │  {  │  }  │  (  │  )  │  =  │  _  │  .  │  ,  │  $  │  :  │AltGr│AltGr│Enter │
+├───────┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴─────┴──────┤
+│ Shift │ Ext │  ~  │  |  │  &  │  ^  │  `  │  '  │  "  │  !  │  ?  │ Ext │     Shift     │
+├───────┴┬────┴──┬──┴────┬┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴┬────┴──┬────────────┤
+│  Ctrl  │  Alt  │  Mod  │                   Space                   │  Mod  │    Ctrl    │
+└────────┴───────┴───────┴───────────────────────────────────────────┴───────┴────────────┘
+```
+
+#### `Extend` Layer *(hold either `Ext`; press both to lock, tap either to unlock)*
+```text
+┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┬───────────┐
+│MicMt│ F1  │ F2  │ F3  │ F4  │ F5  │ F6  │ F7  │ F8  │ F9  │ F10 │ F11 │ F12 │   BkSp    │
+├─────┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬────────┤
+│  Tab   │  0  │  1  │  2  │  3  │  4  │Home │PgDn │PgUp │ End │ Del │BkSp │Comp │ Enter  │
+├────────┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┬───┴─┐      │
+│  AltGr   │  5  │  6  │  7  │  8  │  9  │  ←  │  ↓  │  ↑  │  →  │ Esc │AltGr│AltGr│Enter │
+├───────┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴──┬──┴─────┴──────┤
+│ Shift │ Ext │PrtSc│Mute │Vol- │Vol+ │Play │Prev │Next │Bri- │Bri+ │ Ext │     Shift     │
+├───────┴┬────┴──┬──┴────┬┴─────┴─────┴─────┴─────┴─────┴─────┴─────┴┬────┴──┬────────────┤
+│  Ctrl  │  Alt  │  Mod  │                   Enter                   │  Mod  │    Ctrl    │
+└────────┴───────┴───────┴───────────────────────────────────────────┴───────┴────────────┘
+```
 
 ---
 
@@ -192,7 +244,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ### Spotatui (`sp`)
 - Uses **Spotify Soloist** (`playback_engine: soloist`, `lossless`) for native streaming.
 - Keys: `Space` play/pause, `n`/`p` next/prev track, `/` search, `F` like track, `d` devices, `B` lyrics, `?` help, `q` back.
-- *Note:* Soloist binaries expire roughly every 90 days; when warned, update the flake (`nix flake update --flake ~/nixos-config && nh os switch`) or refresh in `spotatui` Settings.
+- *Note:* Soloist binaries expire roughly every 90 days; when warned, update the flake (`nix flake update --flake ~/Config && nh os switch`) or refresh in `spotatui` Settings.
 
 ### AI Coding Agents & Sandbox (`box`)
 - **OpenCode (`opencode`):** `/connect` → **OpenRouter** (one-time API key login), `/models` to switch models, `/theme` to change theme (defaults to **Gruvbox Dark**). Runs unsandboxed by default; prefix with `box --net --rw .` to sandbox.
@@ -236,7 +288,7 @@ Prefix is **`Ctrl+B`**:
 ## Repository Structure
 
 ```text
-nixos-config/
+Config/
 ├── flake.nix                         # Inputs (nixpkgs 26.11, nixos-hardware, home-manager, luciole, umbriel)
 ├── hosts/nixos/
 │   ├── default.nix                   # Host config, systemd-boot (limit 5), PipeWire, kernel, user, Home Manager wiring
