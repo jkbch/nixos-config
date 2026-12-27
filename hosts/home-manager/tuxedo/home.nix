@@ -1,0 +1,63 @@
+{
+  pkgs,
+  ...
+}:
+
+let
+  username = "jakob";
+in
+{
+  cetti.llm = {
+    box.enable = true;
+    foot.enable = true;
+    git = {
+      enable = true;
+      userName = "Jakob Cetti Hansen";
+      userEmail = "jkbch@coga.io";
+    };
+    imv.enable = true;
+    kobo.enable = true;
+    librewolf.enable = true;
+    luciole.enable = true;
+    mpv.enable = true;
+    neovim.enable = true;
+    opencode.enable = true;
+    spotatui.enable = true;
+    terminalTools.enable = true;
+    theme.enable = true;
+    tmux.enable = true;
+    umbriel = {
+      enable = true;
+      xwaylandPrimaryOutput = "Microstep MAG322CQRV DA4A019261268";
+      outputsSeed = ../../nixos/tuxedo/outputs.toml;
+    };
+    webapps.enable = true;
+    xdgMime.enable = true;
+    yazi = {
+      enable = true;
+      previewMaxWidth = 2880;
+      previewMaxHeight = 1800;
+    };
+    zathura.enable = true;
+    zsh.enable = true;
+  };
+
+  home = {
+    username = username;
+    homeDirectory = "/home/${username}";
+    stateVersion = "26.11";
+
+    packages = with pkgs; [
+      antigravity-cli
+      python3
+      qbittorrent
+      signal-desktop
+      thunderbird
+      uv
+      wl-clipboard
+    ];
+  };
+
+  fonts.fontconfig.enable = true;
+  programs.home-manager.enable = true;
+}

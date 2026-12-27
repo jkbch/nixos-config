@@ -23,25 +23,50 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       home-manager,
       ...
     }@inputs:
-    let
-      constants = import ./lib/constants.nix;
-    in
     {
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
 
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs;
-          inherit (constants) user xkb palette;
+      nixosModules.default = {
+        imports = [ ./modules/nixos ];
+      };
+
+      homeManagerModules.default = {
+        imports = [ ./modules/home-manager ];
+      };
+
+      nixosConfigurations = {
+        tuxedo = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = {
+            inherit inputs;
+          };
+          modules = [
+            ./hosts/nixos/tuxedo/configuration.nix
+            self.nixosModules.default
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "hm-backup";
+                extraSpecialArgs = {
+                  inherit inputs;
+                };
+                users.jakob = {
+                  imports = [
+                    ./hosts/home-manager/tuxedo/home.nix
+                    self.homeManagerModules.default
+                  ];
+                };
+              };
+            }
+          ];
         };
-        modules = [
-          ./hosts/nixos
-          home-manager.nixosModules.home-manager
-        ];
       };
     };
 }

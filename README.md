@@ -4,7 +4,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 - **Desktop:** Umbriel (Wayland compositor, scrolling layout) + Noctalia Shell + `noctalia-greeter` + Luciole
 - **Theme, Fonts & Cursor:** Gruvbox Dark across all apps, **Fira Sans** (UI), **FiraCode Nerd Font** (mono), **Bibata-Modern-Classic** (size 28)
-- **Keyboard:** Custom `zi` ("Cetti's layout") + `dk(nodeadkeys)`
+- **Keyboard:** Custom `zi` ("Cetti's layout") + `dk(nodeadkeys)` + `us`
 - **System:** `systemd-boot` (capped at 5 entries), swap hibernation (1 h `suspend-then-hibernate` on battery / power button), 90% battery charge cap (`tuxedo-drivers`), Mullvad VPN, Syncthing, Btrfs monthly scrub + weekly `fstrim`
 
 ---
@@ -13,7 +13,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 | Task | Command |
 | :--- | :--- |
-| Rebuild & switch | `nh os switch` |
+| Rebuild & switch | `nh os switch` *(first switch after rename: `nh os switch -H tuxedo`)* |
 | Test config without adding a boot entry | `nh os test` |
 | Update flake inputs & rebuild | `nix flake update --flake ~/Config && nh os switch` |
 | Garbage-collect old generations & store paths | `nh clean all --keep-since 7d --keep 5` *(auto-runs weekly)* |
@@ -24,18 +24,18 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 ---
 
-## Keyboard Layout (`zi` & `dk`)
+## Keyboard Layout (`zi`, `dk` & `us`)
 
-- **Toggle layout (`zi` ↔ `dk(nodeadkeys)`):** press **Left Ctrl + Right Ctrl** together (`grp:ctrls_toggle`).
-- **Bar indicator:** Noctalia's top bar displays **`ZI`** / **`DK`** via the `keyboard_layout` widget.
+- **Cycle layout (`zi` → `dk(nodeadkeys)` → `us`):** press **Left Ctrl + Right Ctrl** together (`grp:ctrls_toggle`).
+- **Bar indicator:** Noctalia's top bar displays **`ZI`** / **`DK`** / **`US`** via the `keyboard_layout` widget.
 - **Modifier keys (encoded directly in `zi` only):**
   - In **`zi`**: physical **Left Alt** & **Right Alt (`AltGr`)** → **`Mod` (`Super`)**, and physical **Left Win** → **`Alt`**.
-  - In **`dk(nodeadkeys)`**: standard **Alt**, **Win (`Super`)**, and **`AltGr`** (`@`, `{`, `[`, `]`, `}`, `$`, `\`).
+  - In **`dk(nodeadkeys)`** & **`us`**: standard **Alt**, **Win (`Super`)**, and **Right Alt / `AltGr`**.
 - **Layer locks (in `zi`):**
   - **Caps Lock:** press **Left Shift + Right Shift** together.
   - **`AltGr` lock:** press two **`AltGr`** keys together *(tap any `AltGr` to unlock)*.
   - **`Extend` lock:** press both **`Ext`** keys together *(tap either `Ext` to unlock)*.
-- **Repeat rate:** `250 ms` delay, `45` keys/sec (configured in `modules/home-manager/umbriel/default.nix`).
+- **Repeat rate:** `250 ms` delay, `45` keys/sec (configured in `modules/home-manager/llm/umbriel/default.nix`).
 - **Compose key (`Comp`, physical `<AD12>`):** uses built-in XKB compose sequences (e.g. `Comp e =` → `€`, `Comp ' e` → `é`, `Comp - - -` → `—`, `Comp o o` → `°`, `Comp + -` → `±`, `Comp s o` → `§`).
 
 ### `zi` Layout Reference
@@ -214,7 +214,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `~` | Show all Yazi keybindings |
 
 ### Luciole (`Mod+E` — GUI File Manager & File Picker)
-- Native Wayland/OpenGL ES GUI file manager (Gruvbox Dark palette managed declaratively in `desktop.nix`), registered as Umbriel's XDG Open/Save file picker (`dev.noctalia.luciole-chooser`) and default folder opener (`inode/directory`).
+- Native Wayland/OpenGL ES GUI file manager (Gruvbox Dark palette managed declaratively in `modules/home-manager/llm/luciole/default.nix`), registered as Umbriel's XDG Open/Save file picker (`dev.noctalia.luciole-chooser`) and default folder opener (`inode/directory`).
 - `Ctrl+1` / `Ctrl+2` / `Ctrl+3`: List / Grid / Miller Columns view, `Ctrl+F`: search/filter, `Ctrl+,`: Settings (saved to writable `~/.config/luciole/settings.toml`).
 
 ### LibreWolf (`Mod+B`)
@@ -260,12 +260,12 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
   - `box --net --agents --rw .` — mount all host agent auth (`--opencode` + `--gemini`)
   - Pass `--opencode`, `--gemini`, or `--agents` to mount `~/.local/share/opencode` and/or `~/.gemini` RW for auth/session continuity; otherwise host agent credentials stay hidden alongside mail, browser profiles, Bitwarden, and SSH keys.
 
-### Messaging & Isolated Web Apps (`desktop.nix`, `webapps.nix`)
+### Messaging & Isolated Web Apps (`home.nix`, `webapps`)
 - **Signal Desktop (`signal-desktop`):** Native Electron desktop client (runs on Wayland via `NIXOS_OZONE_WL = "1"`, unlocked via GNOME Keyring).
 - **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, **WhatsApp**, or **Syncthing** from `Mod+Space` or via `discord` / `messenger` / `whatsapp` / `syncthing-ui` in Foot.
-- Add more web apps by adding an entry to `webapps` in `modules/home-manager/webapps.nix`, then run `nh os switch && fetch-webapp-icons`.
+- Add more web apps via `cetti.llm.webapps.apps` in `hosts/home-manager/tuxedo/home.nix` (or defaults in `modules/home-manager/llm/webapps/default.nix`), then run `nh os switch && fetch-webapp-icons`.
 
-### Steam Gaming (`gaming.nix`)
+### Steam Gaming (`configuration.nix`)
 - Includes `programs.steam`, **`GE-Proton`** (`proton-ge-bin`), **`gamemode`**, and **`gamescope`**.
 - Useful per-game Steam Launch Options:
   - Performance mode: `gamemoderun %command%`
@@ -294,37 +294,50 @@ Prefix is **`Ctrl+B`**:
 
 ```text
 Config/
-├── flake.nix                         # Inputs (nixpkgs 26.11, nixos-hardware, home-manager, luciole, umbriel) + nixfmt formatter
-├── lib/constants.nix                 # Shared user, XKB, Gruvbox Dark palette, fonts, and cursor constants
-├── hosts/nixos/
-│   ├── default.nix                   # Host entry: systemd-boot (limit 5), swap resume, user, Home Manager wiring
-│   ├── hardware-configuration.nix    # Generated disk/Btrfs/swap/CPU hardware config
-│   ├── btrfs.nix                     # zstd compression, noatime, monthly scrub, weekly fstrim
-│   ├── outputs.toml                  # Seeded monitor layout for `prponkshe/umbriel-displays`
-│   └── tuxedo.nix                    # tuxedo-drivers (90% battery cap), TLP (3-tier AC/bat/<=25%), fwupd
-├── modules/nixos/
-│   ├── default.nix                   # Imports all NixOS modules
-│   ├── core.nix                      # Locale/timezone, PipeWire + rtkit, 1h suspend-then-hibernate, hardening
-│   ├── gaming.nix                    # Steam, Proton-GE, GameMode, Gamescope
-│   ├── networking.nix                # NetworkManager, Bluetooth, Mullvad VPN, Syncthing
-│   ├── nix.nix                       # Flakes, allowUnfree, Noctalia Cachix, nh, nix-ld, scheduled store optimise
-│   ├── umbriel.nix                   # Umbriel, portals, noctalia-greeter, udisks2, fonts, PAM
-│   └── xkb-zi/                       # Custom `zi` XKB layout derivation + patch-xkb.py + build-time validation
-└── modules/home-manager/
-    ├── default.nix                   # Imports all Home Manager modules & user basics
-    ├── box/                          # Bubblewrap sandbox (`box` + `box.sh`, `--net`, `--opencode`, `--gemini`, `--agents`, `--nix`, `--rw`, `--ro`)
-    ├── desktop.nix                   # Luciole, Signal, Thunderbird, qBittorrent, folder/mailto MIME defaults
-    ├── dev.nix                       # Git + delta, gh, Lazygit, direnv, OpenCode, agy, Python/uv
-    ├── kobo/                         # `upkob` (`upkob.sh`, udisksctl + rsync) & `kepubify`
-    ├── librewolf/                    # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML + clear-on-close
-    ├── media.nix                     # Zathura, imv, mpv, spotatui + Soloist, media MIME defaults, `sp` alias
-    ├── neovim/                       # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/VimTeX/LuaSnip, Haskell)
-    ├── shell.nix                     # Zsh (XDG history), Starship, bat, eza, fzf, zoxide, btop, tealdeer, trash-cli
-    ├── terminal.nix                  # Foot & Tmux (Gruvbox Dark, Sixel passthrough)
-    ├── theme.nix                     # GTK, dconf, and Bibata cursor (Gruvbox Dark + Fira)
-    ├── umbriel/                      # Umbriel config (`default.nix` + `base.toml`) + Noctalia
-    ├── webapps.nix                   # Shared Chromium isolated web apps (Discord, Messenger, WhatsApp, Syncthing)
-    └── yazi.nix                      # Yazi terminal file manager, Gruvbox theme, plugins, preview deps
+├── AGENTS.md                         # Conventions for host layout and LLM-authored modules (`cetti.llm.*`)
+├── flake.nix                         # Inputs, nixfmt formatter, module exports, and per-host NixOS + Home Manager wiring
+├── lib/palette.nix                   # Shared Gruvbox Dark colors, fonts, and Bibata cursor constants
+├── hosts/
+│   ├── nixos/tuxedo/
+│   │   ├── configuration.nix         # TUXEDO Pulse 14 Gen3 host config (boot, Btrfs, TUXEDO/TLP, PipeWire, Steam, VPN, Syncthing)
+│   │   ├── hardware-configuration.nix # Generated disk/Btrfs/swap/CPU hardware config
+│   │   └── outputs.toml              # Seeded monitor layout for `prponkshe/umbriel-displays`
+│   └── home-manager/tuxedo/
+│       └── home.nix                  # TUXEDO user profile enabling `cetti.llm.*` modules + plain GUI/CLI packages
+└── modules/
+    ├── nixos/
+    │   ├── default.nix               # NixOS module manifest (`nixosModules.default`)
+    │   └── llm/                      # Agent-authored NixOS modules (`cetti.llm.*`)
+    │       ├── default.nix
+    │       ├── hardening/            # Boot/sudo/sysctl hardening & disable speech-dispatcher
+    │       ├── locale/               # Copenhagen timezone, en_US + da_DK formats, console keymap
+    │       ├── nix/                  # Flakes, allowUnfree, Noctalia Cachix, nh, nix-ld, scheduled store optimise
+    │       ├── umbriel/              # Umbriel, Luciole portal, noctalia-greeter, keyring/upower/udisks2, fonts, PAM
+    │       └── xkb-zi/               # Custom `zi` XKB derivation + patch-xkb.py + build-time validation
+    └── home-manager/
+        ├── default.nix               # Home Manager module manifest (`homeManagerModules.default`)
+        └── llm/                      # Agent-authored per-program Home Manager modules (`cetti.llm.*`)
+            ├── default.nix
+            ├── box/                  # Bubblewrap sandbox (`box` + `box.sh`)
+            ├── foot/                 # Foot terminal (Gruvbox Dark, zi zoom keys)
+            ├── git/                  # Git + delta, Lazygit, gh (SSH remotes)
+            ├── imv/                  # Wayland image viewer (Gruvbox Dark)
+            ├── kobo/                 # `upkob` (`upkob.sh`, udisksctl + rsync) & `kepubify`
+            ├── librewolf/            # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML + clear-on-close
+            ├── luciole/              # Luciole file manager + declarative Gruvbox Dark palette
+            ├── mpv/                  # mpv + uosc, thumbfast, mpris, autoload
+            ├── neovim/               # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/VimTeX/LuaSnip, Haskell)
+            ├── opencode/             # OpenCode terminal AI coding agent (Gruvbox Dark)
+            ├── spotatui/             # Spotatui + Soloist lossless streaming + `sp` alias
+            ├── terminal-tools/       # bat, eza, fzf, zoxide, btop, direnv, tealdeer, trash-cli + cleanup timer
+            ├── theme/                # GTK, dconf, and Bibata HiDPI cursor
+            ├── tmux/                 # Tmux (Gruvbox Dark, Vi keys, Sixel passthrough)
+            ├── umbriel/              # Umbriel config (`default.nix` + `base.toml`) + Noctalia + plugin deps
+            ├── webapps/              # Isolated Chromium web apps (Discord, Messenger, WhatsApp, Syncthing)
+            ├── xdg-mime/             # Default XDG MIME handlers (Luciole, Thunderbird, Zathura, imv, mpv)
+            ├── yazi/                 # Yazi file manager, Gruvbox theme, plugins, direnv opener, preview deps
+            ├── zathura/              # Zathura PDF viewer (Gruvbox Dark)
+            └── zsh/                  # Zsh (XDG history), Starship prompt, `help`/`fif` helpers, session vars
 ```
 
 ### Local Stateful Files *(kept out of Git)*

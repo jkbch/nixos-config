@@ -1,0 +1,24 @@
+{
+  imports = [
+    ./box
+    ./foot
+    ./git
+    ./imv
+    ./kobo
+    ./librewolf
+    ./luciole
+    ./mpv
+    ./neovim
+    ./opencode
+    ./spotatui
+    ./terminal-tools
+    ./theme
+    ./tmux
+    ./umbriel
+    ./webapps
+    ./xdg-mime
+    ./yazi
+    ./zathura
+    ./zsh
+  ];
+}
