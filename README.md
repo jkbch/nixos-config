@@ -18,6 +18,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | Update flake inputs & rebuild | `nix flake update --flake ~/Config && nh os switch` |
 | Garbage-collect old generations & store paths | `nh clean all --keep-since 7d --keep 5` *(auto-runs weekly)* |
 | Validate Umbriel config | `umbriel config validate` |
+| Format Nix files | `nix fmt ~/Config` |
 | Check firmware updates (BIOS / NVMe / peripherals) | `fwupdmgr refresh && fwupdmgr get-updates` |
 | Check Mullvad VPN status | `mullvad status` |
 
@@ -34,6 +35,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
   - **Caps Lock:** press **Left Shift + Right Shift** together.
   - **`AltGr` lock:** press two **`AltGr`** keys together *(tap any `AltGr` to unlock)*.
   - **`Extend` lock:** press both **`Ext`** keys together *(tap either `Ext` to unlock)*.
+- **Repeat rate:** `250 ms` delay, `45` keys/sec (configured in `modules/home-manager/umbriel/default.nix`).
 - **Compose key (`Comp`, physical `<AD12>`):** uses built-in XKB compose sequences (e.g. `Comp e =` → `€`, `Comp ' e` → `é`, `Comp - - -` → `—`, `Comp o o` → `°`, `Comp + -` → `±`, `Comp s o` → `§`).
 
 ### `zi` Layout Reference
@@ -163,6 +165,8 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `tmux` | **Tmux** | Gruvbox terminal multiplexer (Vi keys, mouse, Sixel passthrough) |
 | `z <dir>` | **Zoxide** | Smart frecent directory jump |
 | `lg` | **Lazygit** | Gruvbox Git TUI with `delta` diffs (cd-on-quit) |
+| `gh` | **GitHub CLI** | GitHub repos, PRs & issues (configured for SSH remotes) |
+| `uv` | **uv** | Fast Python package & virtual environment manager |
 | `sp` | **Spotatui** | Terminal Spotify client (Soloist lossless audio engine) |
 | `opencode` | **OpenCode** | Terminal AI coding agent (run via `box --net --opencode --rw . opencode` to sandbox) |
 | `agy` | **Antigravity CLI** | AI coding CLI (run via `box --net --gemini --rw . agy` to sandbox) |
@@ -256,8 +260,9 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
   - `box --net --agents --rw .` — mount all host agent auth (`--opencode` + `--gemini`)
   - Pass `--opencode`, `--gemini`, or `--agents` to mount `~/.local/share/opencode` and/or `~/.gemini` RW for auth/session continuity; otherwise host agent credentials stay hidden alongside mail, browser profiles, Bitwarden, and SSH keys.
 
-### Isolated Chromium Web Apps (`webapps.nix`)
-- Launch **Discord**, **Messenger**, **WhatsApp**, or **Syncthing** from `Mod+Space` or via `discord` / `messenger` / `whatsapp` / `syncthing-ui` in Foot.
+### Messaging & Isolated Web Apps (`desktop.nix`, `webapps.nix`)
+- **Signal Desktop (`signal-desktop`):** Native Electron desktop client (runs on Wayland via `NIXOS_OZONE_WL = "1"`, unlocked via GNOME Keyring).
+- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, **WhatsApp**, or **Syncthing** from `Mod+Space` or via `discord` / `messenger` / `whatsapp` / `syncthing-ui` in Foot.
 - Add more web apps by adding an entry to `webapps` in `modules/home-manager/webapps.nix`, then run `nh os switch && fetch-webapp-icons`.
 
 ### Steam Gaming (`gaming.nix`)
