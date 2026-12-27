@@ -1,14 +1,13 @@
 {
   imports = [
-    ./btrfs.nix
+    ./audio.nix
     ./gaming.nix
     ./hardening.nix
     ./locale.nix
     ./networking.nix
-    ./umbriel.nix
     ./nix.nix
     ./power.nix
-    ./tuxedo.nix
+    ./umbriel.nix
     ./xkb-zi
   ];
 }

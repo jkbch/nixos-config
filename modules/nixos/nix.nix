@@ -11,12 +11,12 @@
   nix = {
     nixPath = [ "nixpkgs=${inputs.nixpkgs}" ];
     registry.nixpkgs.flake = inputs.nixpkgs;
+    optimise.automatic = true;
     settings = {
       experimental-features = [
         "nix-command"
         "flakes"
       ];
-      auto-optimise-store = true;
       download-buffer-size = 500000000; # 500 MB
       extra-substituters = [ "https://noctalia.cachix.org" ];
       extra-trusted-public-keys = [
@@ -40,6 +40,5 @@
   environment.systemPackages = with pkgs; [
     curl
     git
-    vim
   ];
 }

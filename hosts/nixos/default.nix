@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   pkgs,
   ...
@@ -7,36 +8,28 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./btrfs.nix
+    ./tuxedo.nix
+    inputs.nixos-hardware.nixosModules.tuxedo-pulse-14-gen3
     ../../modules/nixos
   ];
 
-  # Bootloader & latest kernel (cap boot menu to 5 entries)
+  # Bootloader, latest kernel, and swap hibernation resume (cap boot menu to 5 entries)
   boot.loader.systemd-boot = {
     enable = true;
     configurationLimit = 5;
   };
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.resumeDevice = (builtins.head config.swapDevices).device;
 
   networking.hostName = "nixos";
-
-  # Audio (PipeWire)
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
 
   # Printing
   services.printing.enable = true;
 
-  # Default user shell
+  # Default user shell & account
   programs.zsh.enable = true;
-
-  # User account
   users.users.jakob = {
     isNormalUser = true;
     description = "Jakob Cetti Hansen";

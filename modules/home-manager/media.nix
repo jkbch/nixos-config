@@ -6,6 +6,9 @@
 }:
 
 let
+  palette = import ./palette.nix;
+  c = palette.colors;
+
   spotatuiWithSoloist = pkgs.spotatui.overrideAttrs (old: {
     cargoBuildFeatures = (old.cargoBuildFeatures or [ ]) ++ [ "soloist" ];
     cargoCheckFeatures = (old.cargoCheckFeatures or [ ]) ++ [ "soloist" ];
@@ -16,42 +19,42 @@ in
   programs.zathura = {
     enable = true;
     options = {
-      font = "Fira Sans 10";
+      font = "${palette.fonts.sans} 10";
       selection-clipboard = "clipboard";
 
-      default-bg = "#282828";
-      default-fg = "#ebdbb2";
-      statusbar-bg = "#3c3836";
-      statusbar-fg = "#ebdbb2";
-      inputbar-bg = "#282828";
-      inputbar-fg = "#ebdbb2";
+      default-bg = c.bg0;
+      default-fg = c.fg1;
+      statusbar-bg = c.bg1;
+      statusbar-fg = c.fg1;
+      inputbar-bg = c.bg0;
+      inputbar-fg = c.fg1;
 
-      notification-bg = "#282828";
-      notification-fg = "#ebdbb2";
-      notification-error-bg = "#cc241d";
-      notification-error-fg = "#ebdbb2";
-      notification-warning-bg = "#d79921";
-      notification-warning-fg = "#282828";
+      notification-bg = c.bg0;
+      notification-fg = c.fg1;
+      notification-error-bg = c.red;
+      notification-error-fg = c.fg1;
+      notification-warning-bg = c.yellow;
+      notification-warning-fg = c.bg0;
 
-      completion-bg = "#3c3836";
-      completion-fg = "#ebdbb2";
-      completion-group-bg = "#282828";
-      completion-group-fg = "#928374";
-      completion-highlight-bg = "#83a598";
-      completion-highlight-fg = "#282828";
+      completion-bg = c.bg1;
+      completion-fg = c.fg1;
+      completion-group-bg = c.bg0;
+      completion-group-fg = c.gray;
+      completion-highlight-bg = c.brightBlue;
+      completion-highlight-fg = c.bg0;
 
-      index-bg = "#282828";
-      index-fg = "#ebdbb2";
-      index-active-bg = "#83a598";
-      index-active-fg = "#282828";
+      index-bg = c.bg0;
+      index-fg = c.fg1;
+      index-active-bg = c.brightBlue;
+      index-active-fg = c.bg0;
 
       highlight-color = "rgba(215, 153, 33, 0.5)";
       highlight-active-color = "rgba(254, 128, 25, 0.5)";
 
       recolor = false;
       recolor-keephue = true;
-      recolor-lightcolor = "#282828";
-      recolor-darkcolor = "#ebdbb2";
+      recolor-lightcolor = c.bg0;
+      recolor-darkcolor = c.fg1;
     };
   };
 
@@ -60,10 +63,10 @@ in
     enable = true;
     settings = {
       options = {
-        background = "282828";
-        overlay_text_color = "ebdbb2";
-        overlay_background_color = "3c3836";
-        overlay_font = "Fira Sans:14";
+        background = palette.stripHash c.bg0;
+        overlay_text_color = palette.stripHash c.fg1;
+        overlay_background_color = palette.stripHash c.bg1;
+        overlay_font = "${palette.fonts.sans}:14";
       };
     };
   };
@@ -105,18 +108,43 @@ in
     };
   };
 
+  xdg.mimeApps.defaultApplications = {
+    "application/pdf" = "org.pwmt.zathura.desktop";
+
+    "image/bmp" = "imv.desktop";
+    "image/gif" = "imv.desktop";
+    "image/heif" = "imv.desktop";
+    "image/jpeg" = "imv.desktop";
+    "image/jxl" = "imv.desktop";
+    "image/png" = "imv.desktop";
+    "image/svg+xml" = "imv.desktop";
+    "image/tiff" = "imv.desktop";
+    "image/webp" = "imv.desktop";
+
+    "video/mp4" = "mpv.desktop";
+    "video/ogg" = "mpv.desktop";
+    "video/quicktime" = "mpv.desktop";
+    "video/webm" = "mpv.desktop";
+    "video/x-matroska" = "mpv.desktop";
+    "video/x-msvideo" = "mpv.desktop";
+  };
+
+  programs.zsh.shellAliases = {
+    sp = "spotatui";
+  };
+
   # Seed a writable spotatui config pointed at our Nix-installed Soloist binary
   home.activation.seedSpotatuiConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    mkdir -p "$HOME/.config/spotatui"
-    if [ ! -f "$HOME/.config/spotatui/config.yml" ]; then
-      cat > "$HOME/.config/spotatui/config.yml" <<'EOF'
-behavior:
-  enable_streaming: true
-  playback_engine: soloist
-  soloist_path: "/etc/profiles/per-user/${config.home.username}/bin/soloist"
-  soloist_audio_quality: lossless
-EOF
-    fi
+        mkdir -p "$HOME/.config/spotatui"
+        if [ ! -f "$HOME/.config/spotatui/config.yml" ]; then
+          cat > "$HOME/.config/spotatui/config.yml" <<'EOF'
+    behavior:
+      enable_streaming: true
+      playback_engine: soloist
+      soloist_path: "/etc/profiles/per-user/${config.home.username}/bin/soloist"
+      soloist_audio_quality: lossless
+    EOF
+        fi
   '';
 
   home.packages = with pkgs; [

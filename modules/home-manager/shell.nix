@@ -4,9 +4,12 @@
   ...
 }:
 
+let
+  c = (import ./palette.nix).colors;
+in
 {
+  # EDITOR is set by programs.neovim.defaultEditor = true
   home.sessionVariables = {
-    EDITOR = "nvim";
     VISUAL = "nvim";
     TERMINAL = "foot";
   };
@@ -14,48 +17,6 @@
   home.sessionPath = [
     "$HOME/.local/bin"
   ];
-
-  # Foot (native Wayland terminal with sixel support for Yazi previews)
-  programs.foot = {
-    enable = true;
-    settings = {
-      main = {
-        font = "FiraCode Nerd Font:size=11";
-        pad = "6x6";
-      };
-      scrollback = {
-        lines = 10000;
-      };
-      # Gruvbox Dark palette
-      colors-dark = {
-        background = "282828";
-        foreground = "ebdbb2";
-        selection-foreground = "ebdbb2";
-        selection-background = "504945";
-        regular0 = "282828"; # black
-        regular1 = "cc241d"; # red
-        regular2 = "98971a"; # green
-        regular3 = "d79921"; # yellow
-        regular4 = "458588"; # blue
-        regular5 = "b16286"; # magenta
-        regular6 = "689d6a"; # cyan
-        regular7 = "a89984"; # white
-        bright0 = "928374"; # bright black
-        bright1 = "fb4934"; # bright red
-        bright2 = "b8bb26"; # bright green
-        bright3 = "fabd2f"; # bright yellow
-        bright4 = "83a598"; # bright blue
-        bright5 = "d3869b"; # bright magenta
-        bright6 = "8ec07c"; # bright cyan
-        bright7 = "ebdbb2"; # bright white
-      };
-      key-bindings = {
-        # Also allow zoom on zi's physical '-' (%) and '=' (@) keys
-        font-increase = "Control+plus Control+equal Control+at Control+KP_Add";
-        font-decrease = "Control+minus Control+percent Control+KP_Subtract";
-      };
-    };
-  };
 
   # Zsh
   programs.zsh = {
@@ -66,13 +27,9 @@
     defaultKeymap = "emacs";
 
     history = {
-      path = "${config.home.homeDirectory}/.histfile";
+      path = "${config.xdg.stateHome}/zsh/history";
       size = 100000;
       save = 100000;
-    };
-
-    shellAliases = {
-      sp = "spotatui";
     };
 
     initContent = ''
@@ -124,23 +81,23 @@
       ];
 
       directory = {
-        style = "#83a598";
+        style = c.brightBlue;
       };
 
       character = {
-        success_symbol = "[❯](#d3869b)";
-        error_symbol = "[❯](#fb4934)";
-        vimcmd_symbol = "[❮](#b8bb26)";
+        success_symbol = "[❯](${c.brightPurple})";
+        error_symbol = "[❯](${c.brightRed})";
+        vimcmd_symbol = "[❮](${c.brightGreen})";
       };
 
       git_branch = {
         format = "[$branch]($style)";
-        style = "#928374";
+        style = c.gray;
       };
 
       git_status = {
-        format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](#d3869b) ($ahead_behind$stashed)]($style)";
-        style = "#8ec07c";
+        format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](${c.brightPurple}) ($ahead_behind$stashed)]($style)";
+        style = c.brightAqua;
         conflicted = "​";
         untracked = "​";
         modified = "​";
@@ -152,28 +109,28 @@
 
       git_state = {
         format = "\\([$state( $progress_current/$progress_total)]($style)\\) ";
-        style = "#928374";
+        style = c.gray;
       };
 
       nix_shell = {
         format = "[$symbol]($style) ";
         symbol = "";
-        style = "#8ec07c";
+        style = c.brightAqua;
       };
 
       env_var.BOX = {
         format = "[\\[box\\]]($style) ";
-        style = "#fe8019 bold";
+        style = "${c.brightOrange} bold";
       };
 
       cmd_duration = {
         format = "[$duration]($style) ";
-        style = "#fabd2f";
+        style = c.brightYellow;
       };
 
       python = {
         format = "[$virtualenv]($style) ";
-        style = "#928374";
+        style = c.gray;
         detect_extensions = [ ];
         detect_files = [ ];
       };
@@ -202,19 +159,19 @@
     enable = true;
     enableZshIntegration = true;
     colors = {
-      bg = "#282828";
-      "bg+" = "#3c3836";
-      fg = "#ebdbb2";
-      "fg+" = "#fbf1c7";
-      hl = "#fabd2f";
-      "hl+" = "#fe8019";
-      info = "#83a598";
-      prompt = "#b8bb26";
-      pointer = "#fb4934";
-      marker = "#d3869b";
-      spinner = "#fabd2f";
-      header = "#665c54";
-      border = "#504945";
+      bg = c.bg0;
+      "bg+" = c.bg1;
+      fg = c.fg1;
+      "fg+" = c.fg0;
+      hl = c.brightYellow;
+      "hl+" = c.brightOrange;
+      info = c.brightBlue;
+      prompt = c.brightGreen;
+      pointer = c.brightRed;
+      marker = c.brightPurple;
+      spinner = c.brightYellow;
+      header = c.bg3;
+      border = c.bg2;
     };
   };
 
@@ -230,48 +187,6 @@
       color_theme = "gruvbox_dark_v2";
       theme_background = false;
     };
-  };
-
-  # Tmux terminal multiplexer (Gruvbox Dark, Vi keys, Foot truecolor + Yazi Sixel passthrough)
-  programs.tmux = {
-    enable = true;
-    terminal = "tmux-256color";
-    baseIndex = 1;
-    escapeTime = 0;
-    historyLimit = 50000;
-    mouse = true;
-    keyMode = "vi";
-    customPaneNavigationAndResize = true;
-    clock24 = true;
-    focusEvents = true;
-    extraConfig = ''
-      # Truecolor support for Foot & image passthrough for Yazi Sixel
-      set -as terminal-features ",foot*:RGB"
-      set -g allow-passthrough on
-      set -ga update-environment TERM
-      set -ga update-environment TERM_PROGRAM
-
-      # Keep window numbering tidy & open splits/windows in current directory
-      set -g renumber-windows on
-      bind | split-window -h -c "#{pane_current_path}"
-      bind - split-window -v -c "#{pane_current_path}"
-      bind c new-window -c "#{pane_current_path}"
-
-      # Vi copy-mode selection + Wayland clipboard
-      bind -T copy-mode-vi v send-keys -X begin-selection
-      bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "wl-copy"
-
-      # Gruvbox Dark status bar & pane borders
-      set -g status-style "bg=#282828,fg=#ebdbb2"
-      set -g status-left-length 30
-      set -g status-left "#[bg=#d79921,fg=#282828,bold] #S #[bg=#282828] "
-      set -g status-right "#[fg=#928374]%H:%M "
-      set -g window-status-format "#[fg=#928374] #I:#W "
-      set -g window-status-current-format "#[bg=#3c3836,fg=#fabd2f,bold] #I:#W "
-      set -g pane-border-style "fg=#504945"
-      set -g pane-active-border-style "fg=#d79921"
-      set -g message-style "bg=#3c3836,fg=#ebdbb2"
-    '';
   };
 
   # Auto-updating tldr command cheat sheets
@@ -300,7 +215,6 @@
   };
 
   home.packages = with pkgs; [
-    # Search & CLI utilities
     duf
     dust
     fd

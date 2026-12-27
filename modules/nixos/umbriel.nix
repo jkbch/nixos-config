@@ -58,7 +58,6 @@
     adwaita-icon-theme
     bibata-cursors
     brightnessctl
-    hicolor-icon-theme
     playerctl
     xdg-user-dirs
   ];

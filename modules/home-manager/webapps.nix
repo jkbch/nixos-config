@@ -31,6 +31,17 @@ let
     };
   };
 
+  chromiumArgs = slug: app: [
+    "--ozone-platform=wayland"
+    "--enable-features=WebRTCPipeWireCapturer"
+    "--user-data-dir=${stateRoot}/${slug}"
+    "--class=webapp-${slug}"
+    "--name=webapp-${slug}"
+    "--no-first-run"
+    "--no-default-browser-check"
+    "--app=${app.url}"
+  ];
+
   fetcherScript = pkgs.writeShellApplication {
     name = "fetch-webapp-icons";
     runtimeInputs = with pkgs; [
@@ -46,8 +57,7 @@ let
           slug: app:
           let
             domain =
-              app.iconDomain
-                or (lib.elemAt (lib.splitString "/" (lib.last (lib.splitString "://" app.url))) 0);
+              app.iconDomain or (lib.elemAt (lib.splitString "/" (lib.last (lib.splitString "://" app.url))) 0);
           in
           ''
             if [ ! -f "${iconStorage}/${slug}.png" ]; then
@@ -81,33 +91,22 @@ let
   };
 
   mkCliLauncher =
-    slug:
+    slug: app:
     pkgs.writeShellApplication {
       name = slug;
-      runtimeInputs = [ pkgs.gtk3 ];
       text = ''
-        exec gtk-launch "${slug}"
+        exec ${pkgs.chromium}/bin/chromium ${lib.escapeShellArgs (chromiumArgs slug app)} "$@"
       '';
     };
 in
 {
-  home.packages = (lib.mapAttrsToList (slug: _: mkCliLauncher slug) webapps) ++ [
+  home.packages = (lib.mapAttrsToList mkCliLauncher webapps) ++ [
     fetcherScript
   ];
 
   xdg.desktopEntries = lib.mapAttrs (slug: app: {
     name = app.name;
-    exec = lib.concatStringsSep " " [
-      "${pkgs.chromium}/bin/chromium"
-      "--ozone-platform=wayland"
-      "--enable-features=WebRTCPipeWireCapturer"
-      "--user-data-dir=${stateRoot}/${slug}"
-      "--class=webapp-${slug}"
-      "--name=webapp-${slug}"
-      "--no-first-run"
-      "--no-default-browser-check"
-      "--app=${app.url}"
-    ];
+    exec = lib.concatStringsSep " " ([ "${pkgs.chromium}/bin/chromium" ] ++ chromiumArgs slug app);
     icon = "${iconStorage}/${slug}.png";
     categories = app.categories;
     settings = {

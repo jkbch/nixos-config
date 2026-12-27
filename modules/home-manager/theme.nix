@@ -3,13 +3,16 @@
   ...
 }:
 
+let
+  palette = import ./palette.nix;
+in
 {
   # Crisp HiDPI cursor across Wayland, GTK, dconf, and XWayland
   home.pointerCursor = {
     enable = true;
-    name = "Bibata-Modern-Classic";
+    name = palette.cursor.name;
     package = pkgs.bibata-cursors;
-    size = 28;
+    size = palette.cursor.size;
     gtk.enable = true;
     x11.enable = true;
   };
@@ -26,7 +29,7 @@
       package = pkgs.adwaita-icon-theme;
     };
     font = {
-      name = "Fira Sans";
+      name = palette.fonts.sans;
       size = 10;
     };
     gtk3.extraConfig = {
@@ -37,13 +40,12 @@
     };
   };
 
+  # Cursor theme/size are already synced to dconf by home.pointerCursor.gtk.enable
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";
-    cursor-theme = "Bibata-Modern-Classic";
-    cursor-size = 28;
     gtk-theme = "Gruvbox-Dark";
-    font-name = "Fira Sans 10";
-    document-font-name = "Fira Sans 10";
-    monospace-font-name = "FiraCode Nerd Font 10";
+    font-name = "${palette.fonts.sans} 10";
+    document-font-name = "${palette.fonts.sans} 10";
+    monospace-font-name = "${palette.fonts.mono} 10";
   };
 }

@@ -248,9 +248,10 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 ### AI Coding Agents & Sandbox (`box`)
 - **OpenCode (`opencode`):** `/connect` → **OpenRouter** (one-time API key login), `/models` to switch models, `/theme` to change theme (defaults to **Gruvbox Dark**). Runs unsandboxed by default; prefix with `box --net --rw .` to sandbox.
-- **Bubblewrap sandbox (`box`):** Offline by default with `$PWD` read-only and an isolated fake `$HOME` (prompt shows orange `[box]`). Option parsing stops at the first command name so any harness and its flags pass through verbatim:
+- **Bubblewrap sandbox (`box`):** Offline by default with `$PWD` read-only, Nix daemon disabled, and an isolated fake `$HOME` (prompt shows orange `[box]`). Option parsing stops at the first command name so any harness and its flags pass through verbatim:
   - `box` — offline shell with `$PWD` read-only
   - `box --rw .` — offline shell with `$PWD` read-write
+  - `box --nix --rw .` — allow host Nix daemon socket (`nix build` / `nix develop`)
   - `box --net --rw . opencode --session <id>` — sandboxed OpenCode
   - `box --net --rw . agy -c` — sandboxed Antigravity CLI
   - `box --net --rw . claude --resume` / `box --net --rw . codex` — sandboxed Claude Code / Codex (state stored in `~/.local/state/box/`)
@@ -289,34 +290,37 @@ Prefix is **`Ctrl+B`**:
 
 ```text
 Config/
-├── flake.nix                         # Inputs (nixpkgs 26.11, nixos-hardware, home-manager, luciole, umbriel)
+├── flake.nix                         # Inputs (nixpkgs 26.11, nixos-hardware, home-manager, luciole, umbriel) + nixfmt formatter
 ├── hosts/nixos/
-│   ├── default.nix                   # Host config, systemd-boot (limit 5), PipeWire, kernel, user, Home Manager wiring
-│   └── hardware-configuration.nix    # Generated disk/Btrfs/swap/CPU hardware config
-├── modules/nixos/
-│   ├── default.nix                   # Imports all NixOS modules
+│   ├── default.nix                   # Host entry: systemd-boot (limit 5), kernel, swap resume, user, Home Manager wiring
+│   ├── hardware-configuration.nix    # Generated disk/Btrfs/swap/CPU hardware config
 │   ├── btrfs.nix                     # zstd compression, noatime, monthly scrub, weekly fstrim
+│   └── tuxedo.nix                    # tuxedo-drivers (90% battery cap), tailord/tailor-gui, disable PPD, fwupd
+├── modules/nixos/
+│   ├── default.nix                   # Imports all reusable NixOS modules
+│   ├── audio.nix                     # PipeWire + rtkit
 │   ├── gaming.nix                    # Steam, Proton-GE, GameMode, Gamescope
 │   ├── hardening.nix                 # Clean /tmp on boot, disable TIOCSTI, wheel-only sudo
 │   ├── locale.nix                    # Europe/Copenhagen, en_US text + da_DK regional formats
 │   ├── networking.nix                # NetworkManager, Bluetooth, Mullvad VPN, Syncthing
-│   ├── nix.nix                       # Flakes, allowUnfree, Noctalia Cachix, nh, nix-ld, auto-optimise-store
-│   ├── power.nix                     # Swap hibernation + 1h suspend-then-hibernate on lid close / power button
-│   ├── tuxedo.nix                    # tuxedo-drivers (90% battery cap), tailord/tailor-gui, disable PPD, fwupd
+│   ├── nix.nix                       # Flakes, allowUnfree, Noctalia Cachix, nh, nix-ld, scheduled store optimise
+│   ├── power.nix                     # 1h suspend-then-hibernate on lid close / power button
 │   ├── umbriel.nix                   # Umbriel, portals, noctalia-greeter, udisks2/gvfs, fonts, PAM
-│   └── xkb-zi/                       # Custom `zi` XKB layout derivation + build-time validation
+│   └── xkb-zi/                       # Custom `zi` XKB layout derivation + patch-xkb.py + build-time validation
 └── modules/home-manager/
     ├── default.nix                   # Imports all Home Manager modules & user basics
-    ├── box.nix                       # Bubblewrap sandbox (`box`, explicit flags for any CLI/AI harness)
-    ├── desktop.nix                   # Luciole, Thunderbird, qBittorrent, MIME defaults
-    ├── dev.nix                       # Git + delta, gh, Lazygit, direnv, OpenCode, agy, Python/uv, Rust toolchain
-    ├── kobo.nix                      # `upkob` (udisksctl + rsync) & `kepubify`
+    ├── palette.nix                   # Shared Gruvbox Dark colors, fonts, and cursor constants
+    ├── box/                          # Bubblewrap sandbox (`box` + `box.sh`, `--net`, `--nix`, `--rw`, `--ro`)
+    ├── desktop.nix                   # Luciole, Thunderbird, qBittorrent, folder/mailto MIME defaults
+    ├── dev.nix                       # Git + delta, gh, Lazygit, direnv, OpenCode, agy, Python/uv
+    ├── kobo/                         # `upkob` (`upkob.sh`, udisksctl + rsync) & `kepubify`
     ├── librewolf/                    # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML + clear-on-close
-    ├── media.nix                     # Zathura, imv, mpv, spotatui + Soloist
-    ├── neovim/                       # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/LuaSnip)
-    ├── shell.nix                     # Foot, Zsh, Starship (pure-preset), Tmux, btop, fzf, zoxide, trash-cli
+    ├── media.nix                     # Zathura, imv, mpv, spotatui + Soloist, media MIME defaults, `sp` alias
+    ├── neovim/                       # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/VimTeX/LuaSnip, Haskell)
+    ├── shell.nix                     # Zsh (XDG history), Starship, bat, eza, fzf, zoxide, btop, tealdeer, trash-cli
+    ├── terminal.nix                  # Foot & Tmux (Gruvbox Dark, Sixel passthrough)
     ├── theme.nix                     # GTK, dconf, and Bibata cursor (Gruvbox Dark + Fira)
-    ├── umbriel.nix                   # Umbriel config.toml (scrolling layout, Gruvbox, Noctalia blur, keybinds) + Noctalia
+    ├── umbriel/                      # Umbriel config (`default.nix` + `base.toml`) + Noctalia
     ├── webapps.nix                   # Shared Chromium isolated web apps (Discord, Syncthing)
     └── yazi.nix                      # Yazi terminal file manager, Gruvbox theme, plugins, preview deps
 ```

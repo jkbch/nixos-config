@@ -23,21 +23,19 @@
 
   outputs =
     {
-      self,
       nixpkgs,
-      nixos-hardware,
       home-manager,
       ...
     }@inputs:
     {
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
         specialArgs = {
           inherit inputs;
         };
         modules = [
           ./hosts/nixos
-          nixos-hardware.nixosModules.tuxedo-pulse-14-gen3
           home-manager.nixosModules.home-manager
         ];
       };

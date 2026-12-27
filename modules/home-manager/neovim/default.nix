@@ -26,6 +26,10 @@
       # Lua
       lua-language-server
       stylua
+
+      # Bash (bashls + live ShellCheck + shfmt)
+      bash-language-server
+      shellcheck
       shfmt
 
       # Nix (LazyVim lang.nix defaults: nil + nixfmt + statix)
@@ -36,9 +40,6 @@
       # Python (LazyVim lang.python defaults: pyright + ruff)
       pyright
       ruff
-
-      # Rust
-      rust-analyzer
 
       # LaTeX
       texlab

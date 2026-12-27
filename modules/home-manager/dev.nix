@@ -3,6 +3,9 @@
   ...
 }:
 
+let
+  c = (import ./palette.nix).colors;
+in
 {
   programs.git = {
     enable = true;
@@ -36,13 +39,13 @@
       plus-emph-style = "syntax #4c5322";
       minus-style = "syntax #3c1f1e";
       minus-emph-style = "syntax #662724";
-      line-numbers-left-style = "#665c54";
-      line-numbers-right-style = "#665c54";
-      line-numbers-plus-style = "#b8bb26";
-      line-numbers-minus-style = "#fb4934";
-      file-style = "bold #fabd2f";
-      file-decoration-style = "#d79921 ul";
-      hunk-header-decoration-style = "#504945 box";
+      line-numbers-left-style = c.bg3;
+      line-numbers-right-style = c.bg3;
+      line-numbers-plus-style = c.brightGreen;
+      line-numbers-minus-style = c.brightRed;
+      file-style = "bold ${c.brightYellow}";
+      file-decoration-style = "${c.yellow} ul";
+      hunk-header-decoration-style = "${c.bg2} box";
     };
   };
 
@@ -61,17 +64,17 @@
         nerdFontsVersion = "3";
         theme = {
           activeBorderColor = [
-            "#d79921"
+            c.yellow
             "bold"
           ];
-          inactiveBorderColor = [ "#665c54" ];
-          optionsTextColor = [ "#83a598" ];
-          selectedLineBgColor = [ "#3c3836" ];
-          cherryPickedCommitBgColor = [ "#504945" ];
-          cherryPickedCommitFgColor = [ "#fabd2f" ];
-          unstagedChangesColor = [ "#fb4934" ];
-          defaultFgColor = [ "#ebdbb2" ];
-          searchingActiveBorderColor = [ "#fe8019" ];
+          inactiveBorderColor = [ c.bg3 ];
+          optionsTextColor = [ c.brightBlue ];
+          selectedLineBgColor = [ c.bg1 ];
+          cherryPickedCommitBgColor = [ c.bg2 ];
+          cherryPickedCommitFgColor = [ c.brightYellow ];
+          unstagedChangesColor = [ c.brightRed ];
+          defaultFgColor = [ c.fg1 ];
+          searchingActiveBorderColor = [ c.brightOrange ];
         };
       };
     };
@@ -111,11 +114,5 @@
     # Python (global scripting & uv)
     python3
     uv
-
-    # Rust toolchain (paired with rust-analyzer in Neovim)
-    cargo
-    clippy
-    rustc
-    rustfmt
   ];
 }

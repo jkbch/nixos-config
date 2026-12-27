@@ -3,6 +3,9 @@
   ...
 }:
 
+let
+  c = (import ./palette.nix).colors;
+in
 {
   # Yazi terminal file manager (cd-on-quit via `y`, Gruvbox Dark + plugins)
   programs.yazi = {
@@ -45,7 +48,10 @@
         desc = "Open selected files in Neovim";
       }
       {
-        on = [ "a" "d" ];
+        on = [
+          "a"
+          "d"
+        ];
         run = "shell -- dragon-drop -x -i -T %h";
         desc = "Drag and drop file(s)";
       }
@@ -55,7 +61,10 @@
         desc = "Smart filter";
       }
       {
-        on = [ "c" "m" ];
+        on = [
+          "c"
+          "m"
+        ];
         run = "plugin chmod";
         desc = "Chmod selected files";
       }
@@ -72,46 +81,134 @@
     ];
     theme = {
       mgr = {
-        cwd = { fg = "#8ec07c"; };
-        hovered = { reversed = true; };
-        preview_hovered = { underline = true; };
-        find_keyword = { fg = "#fabd2f"; bold = true; italic = true; underline = true; };
-        find_position = { fg = "#fe8019"; bg = "reset"; bold = true; italic = true; };
-        marker_copied = { fg = "#b8bb26"; bg = "#b8bb26"; };
-        marker_cut = { fg = "#fb4934"; bg = "#fb4934"; };
-        marker_marked = { fg = "#83a598"; bg = "#83a598"; };
-        marker_selected = { fg = "#fabd2f"; bg = "#fabd2f"; };
-        count_copied = { fg = "#282828"; bg = "#b8bb26"; };
-        count_cut = { fg = "#282828"; bg = "#fb4934"; };
-        count_selected = { fg = "#282828"; bg = "#fabd2f"; };
+        cwd = {
+          fg = c.brightAqua;
+        };
+        hovered = {
+          reversed = true;
+        };
+        preview_hovered = {
+          underline = true;
+        };
+        find_keyword = {
+          fg = c.brightYellow;
+          bold = true;
+          italic = true;
+          underline = true;
+        };
+        find_position = {
+          fg = c.brightOrange;
+          bg = "reset";
+          bold = true;
+          italic = true;
+        };
+        marker_copied = {
+          fg = c.brightGreen;
+          bg = c.brightGreen;
+        };
+        marker_cut = {
+          fg = c.brightRed;
+          bg = c.brightRed;
+        };
+        marker_marked = {
+          fg = c.brightBlue;
+          bg = c.brightBlue;
+        };
+        marker_selected = {
+          fg = c.brightYellow;
+          bg = c.brightYellow;
+        };
+        count_copied = {
+          fg = c.bg0;
+          bg = c.brightGreen;
+        };
+        count_cut = {
+          fg = c.bg0;
+          bg = c.brightRed;
+        };
+        count_selected = {
+          fg = c.bg0;
+          bg = c.brightYellow;
+        };
         border_symbol = "│";
-        border_style = { fg = "#665c54"; };
+        border_style = {
+          fg = c.bg3;
+        };
       };
       tabs = {
-        active = { fg = "#282828"; bg = "#d79921"; bold = true; };
-        inactive = { fg = "#a89984"; bg = "#3c3836"; };
+        active = {
+          fg = c.bg0;
+          bg = c.yellow;
+          bold = true;
+        };
+        inactive = {
+          fg = c.fg4;
+          bg = c.bg1;
+        };
       };
       mode = {
-        normal_main = { fg = "#282828"; bg = "#a89984"; bold = true; };
-        normal_alt = { fg = "#ebdbb2"; bg = "#504945"; };
-        select_main = { fg = "#282828"; bg = "#fe8019"; bold = true; };
-        select_alt = { fg = "#ebdbb2"; bg = "#504945"; };
-        unset_main = { fg = "#282828"; bg = "#b8bb26"; bold = true; };
-        unset_alt = { fg = "#ebdbb2"; bg = "#504945"; };
+        normal_main = {
+          fg = c.bg0;
+          bg = c.fg4;
+          bold = true;
+        };
+        normal_alt = {
+          fg = c.fg1;
+          bg = c.bg2;
+        };
+        select_main = {
+          fg = c.bg0;
+          bg = c.brightOrange;
+          bold = true;
+        };
+        select_alt = {
+          fg = c.fg1;
+          bg = c.bg2;
+        };
+        unset_main = {
+          fg = c.bg0;
+          bg = c.brightGreen;
+          bold = true;
+        };
+        unset_alt = {
+          fg = c.fg1;
+          bg = c.bg2;
+        };
       };
       status = {
-        overall = { fg = "#ebdbb2"; bg = "#3c3836"; };
-        perm_type = { fg = "#83a598"; };
-        perm_read = { fg = "#fabd2f"; };
-        perm_write = { fg = "#fb4934"; };
-        perm_exec = { fg = "#b8bb26"; };
-        perm_sep = { fg = "#665c54"; };
+        overall = {
+          fg = c.fg1;
+          bg = c.bg1;
+        };
+        perm_type = {
+          fg = c.brightBlue;
+        };
+        perm_read = {
+          fg = c.brightYellow;
+        };
+        perm_write = {
+          fg = c.brightRed;
+        };
+        perm_exec = {
+          fg = c.brightGreen;
+        };
+        perm_sep = {
+          fg = c.bg3;
+        };
       };
       input = {
-        border = { fg = "#d79921"; };
-        title = { fg = "#ebdbb2"; };
-        value = { fg = "#ebdbb2"; };
-        selected = { reversed = true; };
+        border = {
+          fg = c.yellow;
+        };
+        title = {
+          fg = c.fg1;
+        };
+        value = {
+          fg = c.fg1;
+        };
+        selected = {
+          reversed = true;
+        };
       };
     };
   };

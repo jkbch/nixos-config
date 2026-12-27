@@ -1,15 +1,16 @@
 {
   imports = [
-    ./box.nix
+    ./box
     ./desktop.nix
     ./dev.nix
-    ./kobo.nix
+    ./kobo
     ./librewolf
     ./media.nix
     ./neovim
     ./shell.nix
+    ./terminal.nix
     ./theme.nix
-    ./umbriel.nix
+    ./umbriel
     ./webapps.nix
     ./yazi.nix
   ];
