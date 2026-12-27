@@ -170,7 +170,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--opencode`, `--gemini`, `--agents`, `--nix`, `--rw <dir>`, `--ro <dir>`) |
 | `nvim` | **Neovim (LazyVim)** | Editor with Nix LSPs, Treesitter, LaTeX/VimTeX, LuaSnip |
 | `btop` | **btop** | Gruvbox system monitor (CPU/RAM/GPU/disk/net) |
-| `discord` / `syncthing-ui` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+Space`) |
+| `discord` / `messenger` / `whatsapp` / `syncthing-ui` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+Space`) |
 | `bat <file>` / `man <cmd>` | **bat** | Syntax-highlighted file viewer & `MANPAGER` man pages |
 | `help <cmd>` | **bat help** | Syntax-highlighted `<cmd> --help` output |
 | `fif <text>` | **ripgrep + fzf** | Live fuzzy search inside file contents with preview |
@@ -258,7 +258,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
   - Pass `--opencode`, `--gemini`, or `--agents` to mount `~/.local/share/opencode` and/or `~/.gemini` RW for auth/session continuity; otherwise host agent credentials stay hidden alongside mail, browser profiles, Bitwarden, and SSH keys.
 
 ### Isolated Chromium Web Apps (`webapps.nix`)
-- Launch **Discord** or **Syncthing** from `Mod+Space` or via `discord` / `syncthing-ui` in Foot.
+- Launch **Discord**, **Messenger**, **WhatsApp**, or **Syncthing** from `Mod+Space` or via `discord` / `messenger` / `whatsapp` / `syncthing-ui` in Foot.
 - Add more web apps by adding an entry to `webapps` in `modules/home-manager/webapps.nix`, then run `nh os switch && fetch-webapp-icons`.
 
 ### Steam Gaming (`gaming.nix`)
@@ -309,7 +309,7 @@ Config/
 └── modules/home-manager/
     ├── default.nix                   # Imports all Home Manager modules & user basics
     ├── box/                          # Bubblewrap sandbox (`box` + `box.sh`, `--net`, `--opencode`, `--gemini`, `--agents`, `--nix`, `--rw`, `--ro`)
-    ├── desktop.nix                   # Luciole, Thunderbird, qBittorrent, folder/mailto MIME defaults
+    ├── desktop.nix                   # Luciole, Signal, Thunderbird, qBittorrent, folder/mailto MIME defaults
     ├── dev.nix                       # Git + delta, gh, Lazygit, direnv, OpenCode, agy, Python/uv
     ├── kobo/                         # `upkob` (`upkob.sh`, udisksctl + rsync) & `kepubify`
     ├── librewolf/                    # LibreWolf + 5 extensions + uBlock filters + Feedbro OPML + clear-on-close
@@ -319,7 +319,7 @@ Config/
     ├── terminal.nix                  # Foot & Tmux (Gruvbox Dark, Sixel passthrough)
     ├── theme.nix                     # GTK, dconf, and Bibata cursor (Gruvbox Dark + Fira)
     ├── umbriel/                      # Umbriel config (`default.nix` + `base.toml`) + Noctalia
-    ├── webapps.nix                   # Shared Chromium isolated web apps (Discord, Syncthing)
+    ├── webapps.nix                   # Shared Chromium isolated web apps (Discord, Messenger, WhatsApp, Syncthing)
     └── yazi.nix                      # Yazi terminal file manager, Gruvbox theme, plugins, preview deps
 ```
 
@@ -330,6 +330,7 @@ Config/
 - `~/.config/spotatui/config.yml` & `soloist_credentials.yml` — Spotatui settings & Soloist credentials
 - `~/.local/share/opencode/auth.json` — OpenCode OpenRouter API key
 - `~/.local/state/box/` — Persistent sandbox caches & isolated state (Zsh history, cargo, caches)
-- `~/.local/state/chromium-webapps/` — Isolated Discord/Syncthing profiles & fetched icons
+- `~/.local/state/chromium-webapps/` — Isolated web app profiles (Discord, Messenger, WhatsApp, Syncthing) & fetched icons
+- `~/.config/Signal/` — Signal Desktop linked device & encrypted message database
 - `~/.thunderbird/` — Thunderbird accounts, mail cache, and calendars
 - `~/.config/syncthing/` — Syncthing device ID, peers, and synced folder settings (Web UI: `http://127.0.0.1:8384`)

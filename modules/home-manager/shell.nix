@@ -13,6 +13,7 @@ in
   home.sessionVariables = {
     VISUAL = "nvim";
     TERMINAL = "foot";
+    NIXOS_OZONE_WL = "1";
     MANPAGER = "sh -c 'col -bx | bat -l man -p'";
     MANROFFOPT = "-c";
   };

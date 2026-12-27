@@ -67,6 +67,7 @@ in
 
   home.packages = with pkgs; [
     qbittorrent
+    signal-desktop
     thunderbird
   ];
 }

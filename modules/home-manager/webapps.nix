@@ -19,6 +19,24 @@ let
         "InstantMessaging"
       ];
     };
+    messenger = {
+      name = "Messenger";
+      url = "https://www.messenger.com";
+      iconDomain = "messenger.com";
+      categories = [
+        "Network"
+        "InstantMessaging"
+      ];
+    };
+    whatsapp = {
+      name = "WhatsApp";
+      url = "https://web.whatsapp.com";
+      iconDomain = "whatsapp.com";
+      categories = [
+        "Network"
+        "InstantMessaging"
+      ];
+    };
     syncthing-ui = {
       name = "Syncthing";
       url = "http://127.0.0.1:8384";
