@@ -5,7 +5,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - **Desktop:** Umbriel (Wayland compositor, scrolling layout) + Noctalia Shell + `noctalia-greeter` + Luciole
 - **Theme, Icons, Fonts & Cursor:** Gruvbox (`dark` default, switchable to `light` via `my.gruvbox.mode`), **Gruvbox Plus** icons, **Fira Sans** (UI), **FiraCode Nerd Font** (mono), **Bibata-Modern-Classic** (size 28)
 - **Keyboard:** Custom `zi` ("Cetti's layout") + `dk(nodeadkeys)` + `us`
-- **System:** `systemd-boot` (capped at 5 entries), swap hibernation (1 h `suspend-then-hibernate` on battery / power button), 90% battery charge cap (`tuxedo-drivers`), Mullvad VPN, Syncthing, Btrfs monthly scrub + weekly `fstrim`
+- **System:** `systemd-boot` (capped at 5 entries), swap hibernation (1 h `suspend-then-hibernate` on battery / power button), 3-tier TLP power management (synced to TUXEDO EC `platform_profile`, auto `power-saver` at ≤ 25% battery; charge cap via BIOS FlexiCharger), Mullvad VPN, Syncthing, Btrfs monthly scrub + weekly `fstrim`
 
 ---
 
@@ -93,7 +93,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ### Apps & Noctalia Shell
 | Shortcut | Action |
 | :--- | :--- |
-| `Mod+Space` or `Mod+D` | Noctalia app launcher |
+| `Mod+D` | Noctalia app launcher |
 | `Mod+T` or `Mod+Return` | Open terminal (**Foot**) |
 | `Mod+B` | Open browser (**LibreWolf**) |
 | `Mod+E` | Open GUI file manager (**Luciole**) |
@@ -104,17 +104,21 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | Close laptop lid (battery) | Lock + `s2idle` suspend → auto-hibernate to swap after **1 hour** (~0 W) |
 | Close laptop lid (AC / docked) | Lock + `s2idle` suspend on AC; stay awake & unlocked when docked to an external monitor |
 
-### Windows, Columns & Overview
+### Windows, Columns, Scratchpad & Overview
 | Shortcut | Action |
 | :--- | :--- |
-| `Mod+O` | Toggle Workspace Overview |
+| `Mod+O` / `Mod+Shift+O` | Toggle Workspace Overview / Spread Overview (all workspaces & monitors) |
 | `Mod+Q` | Close focused window |
 | `Mod+R` | Cycle preset column widths (`33%` → `50%` → `67%` → `100%`) |
 | `Mod+F` | Maximize column width (`100%` ↔ previous) |
 | `Mod+Shift+F` | Fullscreen window |
 | `Mod+C` | Center focused column |
-| `Mod+V` | Toggle floating window |
+| `Mod+V` / `Mod+Shift+V` | Toggle floating window / switch focus between tiled & floating |
+| `Mod+P` | Pin / unpin focused window across workspaces |
+| `Mod+W` | Toggle tabbed mode for focused column |
 | `Mod+M` | Cycle workspace layout (`scrolling` → `dwindle` → `master` → `stacking`) |
+| `Mod+Space` | Toggle scratchpad |
+| `Mod+Shift+Space` / `Mod+Ctrl+Space` | Move window to scratchpad / restore window from scratchpad |
 | `Alt+Tab` / `Alt+Shift+Tab` | Window switcher |
 | `Mod+%` / `Mod+@` *(physical `-` / `=` on `zi`)* | Shrink / grow column width (`-10%` / `+10%`) |
 | `Mod+Shift+H` / `Mod+Shift+L` | Stack / unstack window into left / right column |
@@ -127,9 +131,15 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `Mod+H/J/K/L` *(or Arrows)* | Focus left / down / up / right |
 | `Mod+Ctrl+H/J/K/L` *(or Arrows)* | Move column / window left / down / up / right |
 | `Mod+Tab` / `Mod+Shift+Tab` | Focus next / previous monitor |
+| `Mod+Ctrl+Tab` | Move focused window to next monitor |
+| `Mod+Shift+Ctrl+Tab` | Move active workspace to next monitor |
 | `Mod+Shift+Up/Down/Left/Right` | Focus monitor up / down / left / right |
 | `Mod+Shift+Ctrl+Up/Down/Left/Right` *(or `H/J/K/L`)* | Move column to monitor up / down / left / right |
+| `Mod+Alt+Ctrl+Up/Down/Left/Right` *(or `H/J/K/L`)* | Move active workspace to monitor up / down / left / right |
 | `Mod+U` / `Mod+I` *(or `Page_Down` / `Page_Up`)* | Focus next / previous workspace |
+| `Mod+Ctrl+U` / `Mod+Ctrl+I` *(or `Page_Down` / `Page_Up`)* | Move column to next / previous workspace |
+| `Mod+Shift+U` / `Mod+Shift+I` *(or `Page_Down` / `Page_Up`)* | Reorder workspace down / up |
+| `Mod+WheelDown` / `Mod+WheelUp` | Switch to next / previous workspace |
 | `Mod+1` .. `Mod+9` | Switch to workspace `1`–`9` on focused monitor |
 | `Mod+Ctrl+1` .. `Mod+Ctrl+9` | Move column to workspace `1`–`9` |
 
@@ -139,6 +149,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `Print` *(`Extend+#` on `zi`)* | Interactive area screenshot (`~/Pictures/Screenshots/`) |
 | `Ctrl+Print` | Screenshot focused screen |
 | `Alt+Print` | Screenshot focused window |
+| `Shift+Print` | Screenshot all monitors |
 | Volume / Mic / Brightness / Media keys | Handled via Noctalia OSD & `playerctl` (works even while locked) |
 
 ---
@@ -148,7 +159,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - **Active plugins:**
   - **`noctalia/umbriel-companion`** (next to Workspaces) — click for layout/window controls, scroll to cycle workspace layouts.
   - **`prponkshe/umbriel-displays`** (monitor icon) — left-click for resolution/refresh/scale/VRR settings, right-click for drag-and-drop monitor arrangement (written through symlink to `hosts/home-manager/tuxedo/outputs.toml`).
-  - **`noctalia/bitwarden`** — press `Mod+Space` → type **`/bw`** to search, copy, or autotype credentials (uses official `bitwarden-cli` + `wtype`; `bw` also works in Foot).
+  - **`noctalia/bitwarden`** — press `Mod+D` → type **`/bw`** to search, copy, or autotype credentials (uses official `bitwarden-cli` + `wtype`; `bw` also works in Foot).
   - **`3dprogramin/mullvad`** — Mullvad VPN status & quick toggle in the bar.
   - **`fel/ocr`** — select a screen region to OCR text to the clipboard (`grim` + `slurp` + `tesseract` `eng`/`dan`).
 - **Clipboard history:** Disabled in Noctalia (`clipboard_enabled = false`) so copied Bitwarden passwords are never logged to disk.
@@ -174,7 +185,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--opencode`, `--gemini`, `--agents`, `--nix`, `--rw <dir>`, `--ro <dir>`) |
 | `nvim` | **Neovim (LazyVim)** | Editor with Nix LSPs, Treesitter, LaTeX/VimTeX, LuaSnip |
 | `btop` | **btop** | Gruvbox system monitor (CPU/RAM/GPU/disk/net) |
-| `discord` / `messenger` / `whatsapp` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+Space`) |
+| `discord` / `messenger` / `whatsapp` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+D`) |
 | `bat <file>` / `man <cmd>` | **bat** | Syntax-highlighted file viewer & `MANPAGER` man pages |
 | `help <cmd>` | **bat help** | Syntax-highlighted `<cmd> --help` output |
 | `fif <text>` | **ripgrep + fzf** | Live fuzzy search inside file contents with preview |
@@ -270,7 +281,7 @@ Opened via `imv-dir.desktop` so opening any single photo loads its sibling image
 
 ### Messaging & Isolated Web Apps (`home.nix`, `webapps`)
 - **Signal Desktop (`signal-desktop`):** Native Electron desktop client (runs on Wayland via `NIXOS_OZONE_WL = "1"`, unlocked via GNOME Keyring).
-- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, or **WhatsApp** from `Mod+Space` or via `discord` / `messenger` / `whatsapp` in Foot (Wayland + PipeWire screensharing + VA-API decoding, with Chromium password/autofill/telemetry policies disabled).
+- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, or **WhatsApp** from `Mod+D` or via `discord` / `messenger` / `whatsapp` in Foot (Wayland + PipeWire screensharing + VA-API decoding, with Chromium password/autofill/telemetry policies disabled).
 - Add more web apps via `my.webapps.apps` in `hosts/home-manager/tuxedo/home.nix` (as `slug = "https://...";` or an attrset override), then run `nh os switch && fetch-webapp-icons`.
 
 ### Steam Gaming (`configuration.nix`)

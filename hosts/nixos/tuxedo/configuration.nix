@@ -10,6 +10,63 @@ let
   machine = "tuxedo";
   username = "jakob";
   homeDir = "/home/${username}";
+
+  # Sync TLP's active profile to the Pulse 14 Gen3 EC platform_profile (TLP only writes the ACPI path)
+  tuxedoPlatformProfileSync = pkgs.writeShellApplication {
+    name = "tuxedo-platform-profile-sync";
+    inheritPath = false;
+    runtimeInputs = [ ];
+    text = ''
+      state_file="/run/tlp/last_pwr"
+      sysfs_profile="/sys/bus/platform/devices/tuxedo_platform_profile/platform_profile"
+
+      [ -r "$state_file" ] && [ -w "$sysfs_profile" ] || exit 0
+
+      read -r tlp_profile _ < "$state_file" || exit 0
+      case "$tlp_profile" in
+        0) target="performance" ;;
+        1) target="balanced" ;;
+        2) target="low-power" ;;
+        *) exit 0 ;;
+      esac
+
+      read -r current < "$sysfs_profile" || current=""
+      if [ "$current" != "$target" ]; then
+        printf '%s\n' "$target" > "$sysfs_profile"
+      fi
+    '';
+  };
+
+  # Switch TLP to power-saver once when discharging at <= 25% without overriding manual changes
+  tlpLowBatteryHook = pkgs.writeShellApplication {
+    name = "tlp-low-battery-hook";
+    inheritPath = false;
+    runtimeInputs = [
+      config.services.tlp.package
+      pkgs.coreutils
+    ];
+    text = ''
+      bat_dir="/sys/class/power_supply/BAT0"
+      latch="/run/tlp/low_bat_triggered"
+
+      [ -r "$bat_dir/status" ] && [ -r "$bat_dir/capacity" ] || exit 0
+      read -r status < "$bat_dir/status" || exit 0
+      read -r capacity < "$bat_dir/capacity" || exit 0
+      case "$capacity" in
+        "" | *[!0-9]*) exit 0 ;;
+      esac
+
+      if [ "$status" = "Discharging" ] && [ "$capacity" -le 25 ]; then
+        if [ ! -e "$latch" ]; then
+          mkdir -p /run/tlp
+          : > "$latch"
+          exec tlp power-saver
+        fi
+      elif [ -e "$latch" ]; then
+        rm -f "$latch"
+      fi
+    '';
+  };
 in
 {
   imports = [
@@ -58,25 +115,56 @@ in
   };
   services.fstrim.enable = true;
 
-  # TUXEDO Pulse 14 Gen3 drivers (90% charge cap) & 3-tier TLP power management
-  hardware.tuxedo-drivers = {
-    enable = true;
-    settings = {
-      # Options: "high_capacity" (100%), "balanced" (90%), "stationary" (80%)
-      charging-profile = "balanced";
-    };
-  };
+  # TUXEDO Pulse 14 Gen3 drivers (charge cap via BIOS FlexiCharger) & 3-tier TLP power management
+  hardware.tuxedo-drivers.enable = true;
   services.power-profiles-daemon.enable = false;
   services.tlp = {
     enable = true;
-    pd.enable = true; # exposes TLP's 3 profiles to Noctalia / powerprofilesctl
+    pd.enable = true; # exposes TLP's 3 profiles to Noctalia / tlpctl
     settings = {
+      TLP_AUTO_SWITCH = 1;
       CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+      CPU_BOOST_ON_AC = 1;
+      CPU_BOOST_ON_BAT = 1;
       CPU_BOOST_ON_SAV = 0;
     };
   };
+  systemd.paths.tuxedo-platform-profile-sync = {
+    description = "Watch TLP power profile state for TUXEDO EC sync";
+    wantedBy = [ "multi-user.target" ];
+    pathConfig.PathChanged = "/run/tlp/last_pwr";
+  };
+  systemd.services.tuxedo-platform-profile-sync = {
+    description = "Sync TLP profile to TUXEDO EC platform_profile";
+    after = [ "tlp.service" ];
+    wantedBy = [ "tlp.service" ];
+    unitConfig.StartLimitIntervalSec = 0;
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = lib.getExe tuxedoPlatformProfileSync;
+    };
+  };
+  systemd.services.tlp-low-battery = {
+    description = "Switch TLP to power-saver once when discharging at <= 25%";
+    after = [ "tlp.service" ];
+    wantedBy = [ "tlp.service" ];
+    unitConfig.StartLimitIntervalSec = 0;
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = lib.getExe tlpLowBatteryHook;
+    };
+  };
+  systemd.timers.tlp-low-battery = {
+    description = "Periodically check battery level for TLP low-battery power-saver";
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "1min";
+      OnUnitActiveSec = "2min";
+      AccuracySec = "30s";
+    };
+  };
   services.udev.extraRules = ''
-    SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_NAME}=="BAT0", ENV{POWER_SUPPLY_STATUS}=="Discharging", ENV{POWER_SUPPLY_CAPACITY}=="[0-9]|1[0-9]|2[0-5]", RUN+="${pkgs.tlp}/bin/tlp power-saver"
+    ACTION=="change", SUBSYSTEM=="power_supply", ENV{POWER_SUPPLY_NAME}=="BAT0", RUN+="${pkgs.systemd}/bin/systemctl start --no-block tlp-low-battery.service"
   '';
   services.fwupd.enable = true;
 
