@@ -17,7 +17,7 @@ in
     inputs.nixos-hardware.nixosModules.tuxedo-pulse-14-gen3
   ];
 
-  cetti.llm = {
+  my = {
     hardening.enable = true;
     locale.enable = true;
     nix = {
@@ -135,6 +135,17 @@ in
   };
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
+
+  # Chromium policies for isolated web apps (does not install standalone Chromium)
+  programs.chromium = {
+    enable = true;
+    extraOpts = {
+      PasswordManagerEnabled = false;
+      AutofillAddressEnabled = false;
+      AutofillCreditCardEnabled = false;
+      MetricsReportingEnabled = false;
+    };
+  };
 
   # Default user shell & account
   programs.zsh.enable = true;

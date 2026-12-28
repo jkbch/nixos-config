@@ -1,5 +1,27 @@
 {
   imports = [
-    ./llm
+    ./box
+    ./fonts
+    ./foot
+    ./git
+    ./gruvbox
+    ./imv
+    ./kobo
+    ./librewolf
+    ./luciole
+    ./mpv
+    ./neovim
+    ./opencode
+    ./spotatui
+    ./starship
+    ./terminal-tools
+    ./theme
+    ./tmux
+    ./umbriel
+    ./webapps
+    ./xdg-mime
+    ./yazi
+    ./zathura
+    ./zsh
   ];
 }

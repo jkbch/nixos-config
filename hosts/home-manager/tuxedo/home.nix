@@ -7,8 +7,9 @@ let
   username = "jakob";
 in
 {
-  cetti.llm = {
+  my = {
     box.enable = true;
+    fonts.enable = true;
     foot.enable = true;
     git = {
       enable = true;
@@ -23,15 +24,26 @@ in
     neovim.enable = true;
     opencode.enable = true;
     spotatui.enable = true;
+    starship.enable = true;
     terminalTools.enable = true;
     theme.enable = true;
     tmux.enable = true;
     umbriel = {
       enable = true;
       xwaylandPrimaryOutput = "Microstep MAG322CQRV DA4A019261268";
-      outputsSeed = ../../nixos/tuxedo/outputs.toml;
+      outputsFile = "hosts/home-manager/tuxedo/outputs.toml";
     };
-    webapps.enable = true;
+    webapps = {
+      enable = true;
+      apps = {
+        discord = "https://discord.com/app";
+        messenger = "https://www.messenger.com";
+        whatsapp = {
+          name = "WhatsApp";
+          url = "https://web.whatsapp.com";
+        };
+      };
+    };
     xdgMime.enable = true;
     yazi = {
       enable = true;
@@ -43,7 +55,7 @@ in
   };
 
   home = {
-    username = username;
+    inherit username;
     homeDirectory = "/home/${username}";
     stateVersion = "26.11";
 
@@ -58,6 +70,5 @@ in
     ];
   };
 
-  fonts.fontconfig.enable = true;
   programs.home-manager.enable = true;
 }

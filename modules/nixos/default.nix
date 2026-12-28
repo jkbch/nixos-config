@@ -1,5 +1,9 @@
 {
   imports = [
-    ./llm
+    ./hardening
+    ./locale
+    ./nix
+    ./umbriel
+    ./xkb-zi
   ];
 }
