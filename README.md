@@ -237,7 +237,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 ### LibreWolf (`Mod+B`)
 - Auto-installed add-ons (`normal_installed`): **uBlock Origin** (with distraction-blocking filters for YouTube & Reddit; manual picker filters persist via `toAdd`), **Bitwarden**, **SponsorBlock**, **Video Speed Controller**, **Feedbro** (OPML at `~/.config/librewolf/feedbro-subscriptions.opml`), and the **Gruvbox Dark** static theme.
-- Compact header density (`browser.uidensity = 1`), redundant min/max/close CSD buttons hidden via GTK/dconf, built-in password manager & autofill prompts disabled (Bitwarden handles logins), VA-API hardware video decoding enabled, middle-click paste disabled, and cookies/site data/cache cleared on close (per-site exceptions in Settings → Manage Exceptions).
+- Compact header density (`browser.uidensity = 1`), redundant min/max/close CSD buttons hidden via GTK/dconf, built-in password manager & autofill prompts disabled (Bitwarden handles logins), VA-API hardware video decoding enabled, middle-click paste disabled, system Hunspell dictionaries (`da_DK` + `en_US`), and cookies/site data/cache cleared on close (per-site exceptions in Settings → Manage Exceptions).
 
 ### Image Viewer (`imv`)
 Opened via `imv-dir.desktop` so opening any single photo loads its sibling images in the same folder:
@@ -279,9 +279,10 @@ Opened via `imv-dir.desktop` so opening any single photo loads its sibling image
   - `box --net --agents --rw .` — mount all host agent auth (`--opencode` + `--gemini`)
   - Pass `--opencode`, `--gemini`, or `--agents` to mount `~/.local/share/opencode` and/or `~/.gemini` RW for auth/session continuity; otherwise host agent credentials stay hidden alongside mail, browser profiles, Bitwarden, and SSH keys.
 
-### Messaging & Isolated Web Apps (`home.nix`, `webapps`)
-- **Signal Desktop (`signal-desktop`):** Native Electron desktop client (runs on Wayland via `NIXOS_OZONE_WL = "1"`, unlocked via GNOME Keyring).
-- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, or **WhatsApp** from `Mod+D` or via `discord` / `messenger` / `whatsapp` in Foot (Wayland + PipeWire screensharing + VA-API decoding, with Chromium password/autofill/telemetry policies disabled).
+### Messaging & Isolated Web Apps (`configuration.nix`, `home.nix`, `webapps`)
+- **Thunderbird (`thunderbird`):** System-wide install with `spellchecker.dictionary_path` pointed at `/run/current-system/sw/share/hunspell` (`da_DK` + `en_US`).
+- **Signal Desktop (`signal-desktop`):** Native Electron desktop client (runs on Wayland via `NIXOS_OZONE_WL = "1"`, unlocked via GNOME Keyring, wrapped with `LANGUAGE=en_US.UTF-8:da_DK.UTF-8` for English + Danish spellcheck).
+- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, or **WhatsApp** from `Mod+D` or via `discord` / `messenger` / `whatsapp` in Foot (Wayland + PipeWire screensharing + VA-API decoding, with English + Danish spellcheck enabled and Chromium password/autofill/telemetry policies disabled).
 - Add more web apps via `my.webapps.apps` in `hosts/home-manager/tuxedo/home.nix` (as `slug = "https://...";` or an attrset override), then run `nh os switch && fetch-webapp-icons`.
 
 ### Steam Gaming (`configuration.nix`)
@@ -318,7 +319,7 @@ Config/
 ├── statix.toml                       # Statix linter config (`repeated_keys` disabled for NixOS topic grouping)
 ├── hosts/
 │   ├── nixos/tuxedo/
-│   │   ├── configuration.nix         # TUXEDO Pulse 14 Gen3 host config (boot, Btrfs, TUXEDO/TLP, PipeWire, Steam, VPN, Syncthing, Chromium policies)
+│   │   ├── configuration.nix         # TUXEDO Pulse 14 Gen3 host config (boot, Btrfs, TUXEDO/TLP, PipeWire, Steam, VPN, Syncthing, Thunderbird & Chromium policies)
 │   │   └── hardware-configuration.nix # Generated disk/Btrfs/swap/CPU hardware config
 │   └── home-manager/tuxedo/
 │       ├── home.nix                  # TUXEDO user profile enabling `my.*` modules + plain GUI/CLI packages
@@ -327,7 +328,7 @@ Config/
     ├── nixos/                        # NixOS modules (`my.*`)
     │   ├── default.nix               # NixOS module manifest (`nixosModules.default`)
     │   ├── hardening/                # Boot/sudo/sysctl hardening defaults
-    │   ├── locale/                   # Copenhagen timezone, en_US UI, da_DK formats, en_DK 24h ISO time, dk-latin1 TTY
+    │   ├── locale/                   # Copenhagen timezone, en_US UI, da_DK formats, en_DK 24h ISO time, dk-latin1 TTY, Hunspell (`da_DK`/`en_US`)
     │   ├── nix/                      # Flakes, channel off, allowUnfree, Noctalia Cachix, nh, nix-ld, store optimise
     │   ├── umbriel/                  # Umbriel, Luciole portal, noctalia-greeter, keyring/upower/udisks2, fonts, PAM
     │   └── xkb-zi/                   # Custom `zi` XKB derivation + patch-xkb.py + build-time xkbvalidate
@@ -343,7 +344,7 @@ Config/
         ├── librewolf/                # LibreWolf + 5 extensions + Gruvbox Dark theme, compact density, uBlock `toAdd` filters, VA-API, Feedbro OPML
         ├── luciole/                  # Luciole file manager + declarative Gruvbox Dark/Light palette
         ├── mpv/                      # mpv + uosc, thumbfast, mpris, autoload, stock keys + `hjkl`
-        ├── neovim/                   # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/VimTeX/LuaSnip, symlinked `lazy-lock.json`)
+        ├── neovim/                   # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/VimTeX/LuaSnip, `en`/`da` spellcheck, symlinked `lazy-lock.json`)
         ├── opencode/                 # OpenCode terminal AI coding agent (Gruvbox Dark/Light)
         ├── spotatui/                 # Spotatui + Soloist lossless streaming + `sp` alias
         ├── starship/                 # Starship prompt (Pure preset styled with Gruvbox + Nix/box badges)

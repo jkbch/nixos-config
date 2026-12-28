@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 
@@ -43,5 +44,16 @@ in
     };
 
     console.keyMap = cfg.consoleKeyMap;
+
+    # System-wide Hunspell dictionaries (Danish + English) exposed in /run/current-system/sw/share/hunspell
+    environment.systemPackages = with pkgs; [
+      hunspell
+      hunspellDicts.da_DK
+      hunspellDicts.en_US
+    ];
+
+    environment.sessionVariables = {
+      DICPATH = "/run/current-system/sw/share/hunspell";
+    };
   };
 }

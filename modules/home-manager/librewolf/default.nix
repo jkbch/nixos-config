@@ -26,6 +26,7 @@ in
         "privacy.sanitize.sanitizeOnShutdown" = true;
         "privacy.clearOnShutdown_v2.cookiesAndStorage" = true;
         "privacy.clearOnShutdown_v2.cache" = true;
+        "spellchecker.dictionary_path" = "/run/current-system/sw/share/hunspell";
       };
 
       policies = {

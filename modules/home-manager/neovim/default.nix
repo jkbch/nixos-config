@@ -9,6 +9,19 @@
 let
   cfg = config.my.neovim;
   flakeDir = osConfig.my.nix.flakeDir or "${config.home.homeDirectory}/Config";
+
+  # Compile Neovim's Danish spellfile offline from Nixpkgs' Hunspell dictionary
+  danishSpellFile =
+    pkgs.runCommand "nvim-spell-da"
+      {
+        nativeBuildInputs = [ pkgs.neovim-unwrapped ];
+      }
+      ''
+        mkdir -p "$out"
+        HOME="$TMPDIR" nvim --headless -u NONE \
+          -c "mkspell! $out/da ${pkgs.hunspellDicts.da_DK}/share/hunspell/da_DK" \
+          -c "qall!"
+      '';
 in
 {
   options.my.neovim = {
@@ -60,6 +73,7 @@ in
       "nvim/lua".source = ./config/lua;
       "nvim/lazy-lock.json".source =
         config.lib.file.mkOutOfStoreSymlink "${flakeDir}/modules/home-manager/neovim/config/lazy-lock.json";
+      "nvim/spell/da.utf-8.spl".source = "${danishSpellFile}/da.utf-8.spl";
     };
   };
 }

@@ -224,6 +224,15 @@ in
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
 
+  # Thunderbird with system Hunspell dictionaries (Danish + English)
+  programs.thunderbird = {
+    enable = true;
+    preferencesStatus = "default";
+    preferences = {
+      "spellchecker.dictionary_path" = "/run/current-system/sw/share/hunspell";
+    };
+  };
+
   # Chromium policies for isolated web apps (does not install standalone Chromium)
   programs.chromium = {
     enable = true;
@@ -232,6 +241,11 @@ in
       AutofillAddressEnabled = false;
       AutofillCreditCardEnabled = false;
       MetricsReportingEnabled = false;
+      SpellcheckEnabled = true;
+      SpellcheckLanguage = [
+        "en-US"
+        "da"
+      ];
     };
   };
 
