@@ -88,7 +88,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 ## Umbriel & Noctalia Shortcuts
 
-> Press **`Mod+#`** *(or **`Mod+F1`**)* anytime to toggle Umbriel's built-in keybind cheatsheet.
+> Press **`Mod+#`** anytime to toggle Umbriel's built-in keybind cheatsheet.
 
 ### Apps & Noctalia Shell
 | Shortcut | Action |

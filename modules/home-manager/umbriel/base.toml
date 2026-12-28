@@ -119,9 +119,8 @@ match.namespace = "^noctalia-notification$"
 block_capture = true
 
 [keybinds]
-# Cheat sheet overlay (Mod+# on zi base layer + physical Mod+F1)
+# Cheat sheet overlay (Mod+# on zi base layer)
 "Mod+numbersign" = { action = "cheatsheet-toggle", repeat = false }
-"Mod+F1" = { action = "cheatsheet-toggle", repeat = false }
 
 # Apps & Noctalia shell controls
 "Mod" = "spawn noctalia msg panel-toggle launcher"
