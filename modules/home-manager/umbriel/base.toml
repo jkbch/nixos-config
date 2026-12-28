@@ -143,6 +143,8 @@ blur_optimized = false
 "Mod+at" = "window-modify-primary-extent +0.1"
 
 # Multi-monitor focus & move column between monitors
+"Mod+Tab" = { action = "output-focus-next", repeat = false }
+"Mod+Shift+Tab" = { action = "output-focus-previous", repeat = false }
 "Mod+Shift+Left" = "output-focus-left"
 "Mod+Shift+Right" = "output-focus-right"
 "Mod+Shift+Down" = "output-focus-down"
