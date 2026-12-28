@@ -93,8 +93,8 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ### Apps & Noctalia Shell
 | Shortcut | Action |
 | :--- | :--- |
-| `Mod+D` | Noctalia app launcher |
-| `Mod+T` or `Mod+Return` | Open terminal (**Foot**) |
+| `Mod` *(tap)* or `Mod+D` | Noctalia app launcher |
+| `Mod+Return` | Open terminal (**Foot**) |
 | `Mod+B` | Open browser (**LibreWolf**) |
 | `Mod+E` | Open GUI file manager (**Luciole**) |
 | `Mod+S` | Noctalia Control Center |
@@ -107,28 +107,31 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ### Windows, Columns, Scratchpad & Overview
 | Shortcut | Action |
 | :--- | :--- |
-| `Mod+O` / `Mod+Shift+O` | Toggle Workspace Overview / Spread Overview (all workspaces & monitors) |
+| `Mod+O` / `Mod+Shift+O` *(or top-left hot corner)* | Toggle Workspace Overview / Spread Overview (all workspaces & monitors) |
 | `Mod+Q` | Close focused window |
-| `Mod+R` | Cycle preset column widths (`33%` → `50%` → `67%` → `100%`) |
-| `Mod+F` | Maximize column width (`100%` ↔ previous) |
-| `Mod+Shift+F` | Fullscreen window |
+| `Mod+R` / `Mod+Shift+R` | Cycle preset column widths forward / backward (`33%` → `50%` → `67%` → `100%`) |
+| `Mod+F` / `Mod+Ctrl+F` / `Mod+Alt+F` | Maximize column width / fullscreen / windowed fullscreen |
+| `Mod+M` / `Mod+Shift+M` | Maximize to edges / cycle workspace layout (`scrolling` → `dwindle` → `master` → `stacking`) |
 | `Mod+C` | Center focused column |
-| `Mod+V` / `Mod+Shift+V` | Toggle floating window / switch focus between tiled & floating |
-| `Mod+P` | Pin / unpin focused window across workspaces |
+| `Mod+T` / `Mod+Shift+T` | Toggle floating window / switch focus between tiled & floating |
+| `Mod+A` | Pin / unpin focused window across workspaces |
 | `Mod+W` | Toggle tabbed mode for focused column |
-| `Mod+M` | Cycle workspace layout (`scrolling` → `dwindle` → `master` → `stacking`) |
+| `Mod+N` / `Mod+P` | Focus next / previous tab in tabbed column |
 | `Mod+Space` | Toggle scratchpad |
 | `Mod+Shift+Space` / `Mod+Ctrl+Space` | Move window to scratchpad / restore window from scratchpad |
+| `Mod+Alt+Space` | Cycle focus through scratchpad windows |
 | `Alt+Tab` / `Alt+Shift+Tab` | Window switcher |
-| `Mod+%` / `Mod+@` *(physical `-` / `=` on `zi`)* | Shrink / grow column width (`-10%` / `+10%`) |
+| `Mod+%` / `Mod+@` *(physical `-` / `=` on `zi`)* | Shrink / grow column width (`-5%` / `+5%`) |
 | `Mod+Shift+H` / `Mod+Shift+L` | Stack / unstack window into left / right column |
-| `Mod+Shift+J` / `Mod+Shift+K` | Shrink / grow stacked window height (`-10%` / `+10%`) |
+| `Mod+Shift+J` / `Mod+Shift+K` *(or `Mod+Ctrl+%` / `@`)* | Shrink / grow stacked window height (`-5%` / `+5%`) |
+| `Mod+Ctrl+WheelUp` / `Mod+Ctrl+WheelDown` | Zoom desktop in / out |
 | `Mod+Shift+Escape` | Toggle keyboard shortcut passthrough (for games / VMs) |
 
 ### Focus, Moving & Workspaces
 | Shortcut | Action |
 | :--- | :--- |
 | `Mod+H/J/K/L` *(or Arrows)* | Focus left / down / up / right |
+| `Mod+WheelUp` / `Mod+WheelDown` | Focus left / right column along strip |
 | `Mod+Ctrl+H/J/K/L` *(or Arrows)* | Move column / window left / down / up / right |
 | `Mod+Tab` / `Mod+Shift+Tab` | Focus next / previous monitor |
 | `Mod+Ctrl+Tab` | Move focused window to next monitor |
@@ -137,20 +140,21 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `Mod+Shift+Ctrl+Up/Down/Left/Right` *(or `H/J/K/L`)* | Move column to monitor up / down / left / right |
 | `Mod+Alt+Ctrl+Up/Down/Left/Right` *(or `H/J/K/L`)* | Move active workspace to monitor up / down / left / right |
 | `Mod+U` / `Mod+I` *(or `Page_Down` / `Page_Up`)* | Focus next / previous workspace |
+| `Mod+Shift+WheelDown` / `Mod+Shift+WheelUp` | Switch to next / previous workspace |
 | `Mod+Ctrl+U` / `Mod+Ctrl+I` *(or `Page_Down` / `Page_Up`)* | Move column to next / previous workspace |
 | `Mod+Shift+U` / `Mod+Shift+I` *(or `Page_Down` / `Page_Up`)* | Reorder workspace down / up |
-| `Mod+WheelDown` / `Mod+WheelUp` | Switch to next / previous workspace |
-| `Mod+1` .. `Mod+9` | Switch to workspace `1`–`9` on focused monitor |
-| `Mod+Ctrl+1` .. `Mod+Ctrl+9` | Move column to workspace `1`–`9` |
+| `Mod+1` .. `Mod+9` | Switch to workspace `1`–`9` *(press active workspace again to jump back)* |
+| `Mod+Shift+1` .. `Mod+Shift+9` | Move focused window to workspace `1`–`9` |
+| `Mod+Ctrl+1` .. `Mod+Ctrl+9` | Move focused column to workspace `1`–`9` |
 
 ### Screenshots & Media
 | Shortcut | Action |
 | :--- | :--- |
 | `Print` *(`Extend+#` on `zi`)* | Interactive area screenshot (`~/Pictures/Screenshots/`) |
-| `Ctrl+Print` | Screenshot focused screen |
-| `Alt+Print` | Screenshot focused window |
 | `Shift+Print` | Screenshot all monitors |
-| Volume / Mic / Brightness / Media keys | Handled via Noctalia OSD & `playerctl` (works even while locked) |
+| `Ctrl+Print` | Screenshot focused window |
+| `Ctrl+Shift+Print` | Screenshot focused screen |
+| Volume / Mic / Brightness / Media keys | Handled via Noctalia OSD (works even while locked) |
 
 ---
 

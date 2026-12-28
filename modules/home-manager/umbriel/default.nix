@@ -122,6 +122,17 @@ let
           minimize_glyph = "${c.bg0}FF"
           minimize_glyph_hover = "${c.bg0}FF"
 
+          # Gruvbox-themed status borders for scratchpad and screencast windows
+          [[window_rule]]
+          match.is_scratchpad = true
+          border_color_focused = "${c.brightOrange}FF"
+          border_color_unfocused = "${c.orange}99"
+
+          [[window_rule]]
+          match.is_cast_target = true
+          border_color_focused = "${c.brightGreen}FF"
+          border_color_unfocused = "${c.green}FF"
+
         ''
         + builtins.readFile ./base.toml;
       }

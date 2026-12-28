@@ -15,6 +15,10 @@ extent_presets = [0.33333, 0.5, 0.66667, 1.0]
 
 [layout.scrolling]
 default_extent_fraction = 0.5
+center_on_overview_select = true
+
+[workspaces]
+back_and_forth = true
 
 [appearance]
 prefer_no_csd = true
@@ -23,7 +27,7 @@ corner_radius = 10
 corner_shape = "smooth"
 
 [appearance.blur]
-radius = 4
+radius = 3
 
 [appearance.shadow]
 enabled = true
@@ -31,7 +35,19 @@ offset_x = 0
 offset_y = 4
 softness = 16
 
+[animation.dialogs]
+dim = 0.3
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
+
 # Window rules
+# Cached wallpaper blur for translucent windows
+[[window_rule]]
+blur = true
+
 # Float Noctalia, Umbriel, and Luciole dialogs
 [[window_rule]]
 match.app_id = "^dev\\.noctalia\\.Noctalia$"
@@ -66,7 +82,12 @@ default_position = { x = 10, y = 10, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
-# Noctalia shell blur layer rules
+# Confine pointer inside Steam game windows (focus/workspace keybinds still release it)
+[[window_rule]]
+match.app_id = "^steam_app_.*$"
+confine_pointer = true
+
+# Noctalia shell blur & privacy layer rules
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
 blur = true
@@ -77,34 +98,43 @@ blur_popups = true
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
 
+[[layer_rule]]
+match.namespace = "^noctalia-notification$"
+block_capture = true
+
 [keybinds]
 # Cheat sheet overlay (Mod+F1 = Mod+Extend+1 on zi)
 "Mod+F1" = { action = "cheatsheet-toggle", repeat = false }
 
 # Apps & Noctalia shell controls
-"Mod+T" = { action = "spawn foot", repeat = false }
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Return" = { action = "spawn foot", repeat = false }
 "Mod+B" = { action = "spawn librewolf", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
-"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Shift+E" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
-# Window, column & overview controls
+# Window, column, tabs & overview controls
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
-"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+V" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
-"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Shift+M" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+A" = { action = "window-toggle-pinned", repeat = false }
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+N" = "column-focus-tab-next"
+"Mod+P" = "column-focus-tab-previous"
 "Mod+C" = "column-center"
-"Mod+M" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
 "Alt+Tab" = "window-switcher-hold"
 "Alt+Shift+Tab" = "window-switcher-hold reverse"
 
@@ -112,6 +142,7 @@ blur_optimized = false
 "Mod+Space" = { action = "scratchpad-toggle", repeat = false }
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
 "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Alt+Space" = { action = "scratchpad-focus-next", repeat = false }
 
 # Focus navigation (Vim + Arrows)
 "Mod+H" = "window-focus-left"
@@ -137,13 +168,21 @@ blur_optimized = false
 "Mod+Shift+H" = "window-consume-or-expel-left"
 "Mod+Shift+L" = "window-consume-or-expel-right"
 
-# Window height tweaks when stacked vertically
-"Mod+Shift+J" = "window-modify-secondary-extent -0.1"
-"Mod+Shift+K" = "window-modify-secondary-extent +0.1"
+# Column width & stacked window height tweaks on zi's physical '-' (AE11 = %) and '=' (AE12 = @) keys
+"Mod+percent" = "window-modify-primary-extent -0.05"
+"Mod+at" = "window-modify-primary-extent +0.05"
+"Mod+Ctrl+percent" = "window-modify-secondary-extent -0.05"
+"Mod+Ctrl+at" = "window-modify-secondary-extent +0.05"
+"Mod+Shift+J" = "window-modify-secondary-extent -0.05"
+"Mod+Shift+K" = "window-modify-secondary-extent +0.05"
 
-# Column width tweaks on zi's physical '-' (AE11 = %) and '=' (AE12 = @) keys
-"Mod+percent" = "window-modify-primary-extent -0.1"
-"Mod+at" = "window-modify-primary-extent +0.1"
+# Scroll strip, workspaces & desktop zoom via mouse wheel
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Shift+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
 
 # Multi-monitor focus & move window/column/workspace between monitors
 "Mod+Tab" = { action = "output-focus-next", repeat = false }
@@ -184,8 +223,7 @@ blur_optimized = false
 "Mod+Shift+I" = "workspace-move-up"
 "Mod+Shift+Page_Down" = "workspace-move-down"
 "Mod+Shift+Page_Up" = "workspace-move-up"
-"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
-"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"
 "Mod+3" = "workspace-switch --index 3"
@@ -195,6 +233,16 @@ blur_optimized = false
 "Mod+7" = "workspace-switch --index 7"
 "Mod+8" = "workspace-switch --index 8"
 "Mod+9" = "workspace-switch --index 9"
+
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
 
 "Mod+Ctrl+1" = "column-move-to-workspace --index 1"
 "Mod+Ctrl+2" = "column-move-to-workspace --index 2"
@@ -206,20 +254,20 @@ blur_optimized = false
 "Mod+Ctrl+8" = "column-move-to-workspace --index 8"
 "Mod+Ctrl+9" = "column-move-to-workspace --index 9"
 
-# Screenshots (Print = Extend+# on zi)
+# Screenshots (Print = Extend+# on zi; avoid Alt+Print so Print works during Alt+Tab)
 "Print" = { action = "screenshot-region", repeat = false }
-"Ctrl+Print" = { action = "screenshot-output", repeat = false }
-"Alt+Print" = { action = "screenshot-window", repeat = false }
 "Shift+Print" = { action = "screenshot-all", repeat = false }
+"Ctrl+Print" = { action = "screenshot-window", repeat = false }
+"Ctrl+Shift+Print" = { action = "screenshot-output", repeat = false }
 
 # Audio, Media & Brightness via Noctalia OSD (works with Fn keys & zi Extend layer)
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
 "XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
-"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
-"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
