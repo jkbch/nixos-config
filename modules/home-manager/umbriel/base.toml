@@ -8,6 +8,10 @@ tap = true
 natural_scroll = true
 disable_while_typing = true
 
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+
 [layout]
 mode = "scrolling"
 gap = 6
@@ -19,6 +23,11 @@ center_on_overview_select = true
 
 [workspaces]
 back_and_forth = true
+skip_empty = true
+
+[overview]
+titles = true
+close_buttons = true
 
 [appearance]
 prefer_no_csd = true
@@ -34,6 +43,12 @@ enabled = true
 offset_x = 0
 offset_y = 4
 softness = 16
+
+[effects]
+screen_cast = "vignette"
+
+[animation.windows_move]
+effect = "squash"
 
 [animation.dialogs]
 dim = 0.3
@@ -97,13 +112,15 @@ blur_popups = true
 [[layer_rule]]
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
+backdrop_effect = "glass"
 
 [[layer_rule]]
 match.namespace = "^noctalia-notification$"
 block_capture = true
 
 [keybinds]
-# Cheat sheet overlay (Mod+F1 = Mod+Extend+1 on zi)
+# Cheat sheet overlay (Mod+# on zi base layer + physical Mod+F1)
+"Mod+numbersign" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+F1" = { action = "cheatsheet-toggle", repeat = false }
 
 # Apps & Noctalia shell controls
@@ -113,38 +130,36 @@ block_capture = true
 "Mod+B" = { action = "spawn librewolf", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
-"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
-"Mod+Shift+E" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+BackSpace" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
 # Window, column, tabs & overview controls
-"Mod+O" = { action = "overview-toggle", repeat = false }
-"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+"Mod+W" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+W" = { action = "overview-toggle spread", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
-"Mod+Ctrl+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
-"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+Shift+M" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
-"Mod+T" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+M" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+A" = { action = "window-toggle-pinned", repeat = false }
-"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+T" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+N" = "column-focus-tab-next"
 "Mod+P" = "column-focus-tab-previous"
 "Mod+C" = "column-center"
 "Alt+Tab" = "window-switcher-hold"
 "Alt+Shift+Tab" = "window-switcher-hold reverse"
 
-# Scratchpad
+# Scratchpad (Mod+Tab cycles scratchpad windows while visible, else next monitor)
 "Mod+Space" = { action = "scratchpad-toggle", repeat = false }
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Alt+Space" = { action = "scratchpad-focus-next", repeat = false }
+"Mod+Shift+Space" = { action = "window-toggle-scratchpad", repeat = false }
 
-# Focus navigation (Vim + Arrows)
+# Window / column focus (HJKL + Arrows)
 "Mod+H" = "window-focus-left"
 "Mod+L" = "window-focus-right"
 "Mod+J" = "window-focus-or-workspace-down"
@@ -154,27 +169,31 @@ block_capture = true
 "Mod+Down" = "window-focus-or-workspace-down"
 "Mod+Up" = "window-focus-or-workspace-up"
 
-# Move windows / columns
+# Move columns left/right & reorder workspaces down/up (Mod+Ctrl + HJKL / Arrows)
 "Mod+Ctrl+H" = "column-move-left"
 "Mod+Ctrl+L" = "column-move-right"
-"Mod+Ctrl+J" = "window-move-or-workspace-down"
-"Mod+Ctrl+K" = "window-move-or-workspace-up"
+"Mod+Ctrl+J" = "workspace-move-down"
+"Mod+Ctrl+K" = "workspace-move-up"
 "Mod+Ctrl+Left" = "column-move-left"
 "Mod+Ctrl+Right" = "column-move-right"
-"Mod+Ctrl+Down" = "window-move-or-workspace-down"
-"Mod+Ctrl+Up" = "window-move-or-workspace-up"
+"Mod+Ctrl+Down" = "workspace-move-down"
+"Mod+Ctrl+Up" = "workspace-move-up"
 
-# Stack / unstack windows within a column (zi base-layer friendly)
+# Stack / expel & move window vertically across workspaces (Mod+Shift + HJKL / Arrows)
 "Mod+Shift+H" = "window-consume-or-expel-left"
 "Mod+Shift+L" = "window-consume-or-expel-right"
+"Mod+Shift+J" = "window-move-or-workspace-down"
+"Mod+Shift+K" = "window-move-or-workspace-up"
+"Mod+Shift+Left" = "window-consume-or-expel-left"
+"Mod+Shift+Right" = "window-consume-or-expel-right"
+"Mod+Shift+Down" = "window-move-or-workspace-down"
+"Mod+Shift+Up" = "window-move-or-workspace-up"
 
 # Column width & stacked window height tweaks on zi's physical '-' (AE11 = %) and '=' (AE12 = @) keys
 "Mod+percent" = "window-modify-primary-extent -0.05"
 "Mod+at" = "window-modify-primary-extent +0.05"
-"Mod+Ctrl+percent" = "window-modify-secondary-extent -0.05"
-"Mod+Ctrl+at" = "window-modify-secondary-extent +0.05"
-"Mod+Shift+J" = "window-modify-secondary-extent -0.05"
-"Mod+Shift+K" = "window-modify-secondary-extent +0.05"
+"Mod+Shift+percent" = "window-modify-secondary-extent -0.05"
+"Mod+Shift+at" = "window-modify-secondary-extent +0.05"
 
 # Scroll strip, workspaces & desktop zoom via mouse wheel
 "Mod+WheelUp" = "window-focus-left"
@@ -184,45 +203,25 @@ block_capture = true
 "Mod+Ctrl+WheelUp" = "zoom-in"
 "Mod+Ctrl+WheelDown" = "zoom-out"
 
-# Multi-monitor focus & move window/column/workspace between monitors
-"Mod+Tab" = { action = "output-focus-next", repeat = false }
+# Multi-monitor row (Y/U/I/O = Left/Down/Up/Right, mirroring H/J/K/L)
+"Mod+Tab" = { action = "spawn umbriel-smart-tab", repeat = false }
 "Mod+Shift+Tab" = { action = "output-focus-previous", repeat = false }
 "Mod+Ctrl+Tab" = { action = "window-move-to-output-next", repeat = false }
 "Mod+Shift+Ctrl+Tab" = { action = "workspace-move-to-output-next", repeat = false }
-"Mod+Shift+Left" = "output-focus-left"
-"Mod+Shift+Right" = "output-focus-right"
-"Mod+Shift+Down" = "output-focus-down"
-"Mod+Shift+Up" = "output-focus-up"
-"Mod+Shift+Ctrl+Left" = { action = "column-move-to-output-left", repeat = false }
-"Mod+Shift+Ctrl+Right" = { action = "column-move-to-output-right", repeat = false }
-"Mod+Shift+Ctrl+Down" = { action = "column-move-to-output-down", repeat = false }
-"Mod+Shift+Ctrl+Up" = { action = "column-move-to-output-up", repeat = false }
-"Mod+Shift+Ctrl+H" = { action = "column-move-to-output-left", repeat = false }
-"Mod+Shift+Ctrl+L" = { action = "column-move-to-output-right", repeat = false }
-"Mod+Shift+Ctrl+J" = { action = "column-move-to-output-down", repeat = false }
-"Mod+Shift+Ctrl+K" = { action = "column-move-to-output-up", repeat = false }
-"Mod+Alt+Ctrl+Left" = { action = "workspace-move-to-output-left", repeat = false }
-"Mod+Alt+Ctrl+Right" = { action = "workspace-move-to-output-right", repeat = false }
-"Mod+Alt+Ctrl+Down" = { action = "workspace-move-to-output-down", repeat = false }
-"Mod+Alt+Ctrl+Up" = { action = "workspace-move-to-output-up", repeat = false }
-"Mod+Alt+Ctrl+H" = { action = "workspace-move-to-output-left", repeat = false }
-"Mod+Alt+Ctrl+L" = { action = "workspace-move-to-output-right", repeat = false }
-"Mod+Alt+Ctrl+J" = { action = "workspace-move-to-output-down", repeat = false }
-"Mod+Alt+Ctrl+K" = { action = "workspace-move-to-output-up", repeat = false }
+"Mod+Y" = "output-focus-left"
+"Mod+U" = "output-focus-down"
+"Mod+I" = "output-focus-up"
+"Mod+O" = "output-focus-right"
+"Mod+Shift+Y" = { action = "column-move-to-output-left", repeat = false }
+"Mod+Shift+U" = { action = "column-move-to-output-down", repeat = false }
+"Mod+Shift+I" = { action = "column-move-to-output-up", repeat = false }
+"Mod+Shift+O" = { action = "column-move-to-output-right", repeat = false }
+"Mod+Ctrl+Y" = { action = "workspace-move-to-output-left", repeat = false }
+"Mod+Ctrl+U" = { action = "workspace-move-to-output-down", repeat = false }
+"Mod+Ctrl+I" = { action = "workspace-move-to-output-up", repeat = false }
+"Mod+Ctrl+O" = { action = "workspace-move-to-output-right", repeat = false }
 
 # Workspaces
-"Mod+U" = "workspace-next"
-"Mod+I" = "workspace-previous"
-"Mod+Page_Down" = "workspace-next"
-"Mod+Page_Up" = "workspace-previous"
-"Mod+Ctrl+U" = "column-move-to-workspace-next"
-"Mod+Ctrl+I" = "column-move-to-workspace-previous"
-"Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
-"Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous"
-"Mod+Shift+U" = "workspace-move-down"
-"Mod+Shift+I" = "workspace-move-up"
-"Mod+Shift+Page_Down" = "workspace-move-down"
-"Mod+Shift+Page_Up" = "workspace-move-up"
 
 "Mod+1" = "workspace-switch --index 1"
 "Mod+2" = "workspace-switch --index 2"

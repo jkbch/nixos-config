@@ -42,7 +42,7 @@ in
     umbriel = {
       enable = true;
       xwaylandPrimaryOutput = "Microstep MAG322CQRV DA4A019261268";
-      outputsFile = "hosts/home-manager/tuxedo/outputs.toml";
+      outputsFile = ./outputs.toml;
     };
     webapps = {
       enable = true;

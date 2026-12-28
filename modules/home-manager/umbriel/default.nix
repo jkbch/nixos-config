@@ -11,7 +11,6 @@ let
   cfg = config.my.umbriel;
   c = config.my.gruvbox.colors;
   cursor = config.my.theme.cursor;
-  flakeDir = osConfig.my.nix.flakeDir or "${config.home.homeDirectory}/Config";
 
   xkbRoot = osConfig.services.xserver.xkb.dir or "${pkgs.xkeyboard_config}/share/X11/xkb";
 
@@ -37,13 +36,39 @@ let
     '';
   };
 
+  umbrielPkg = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
+  # Cycle scratchpad windows while a scratchpad is visible, otherwise focus the next monitor
+  smartTab = pkgs.writeShellApplication {
+    name = "umbriel-smart-tab";
+    runtimeInputs = [
+      umbrielPkg
+      pkgs.jq
+    ];
+    inheritPath = false;
+    text = ''
+      if umbriel windows --json | jq -e 'any(.[]; .scratchpad != "" and .visible == true)' >/dev/null 2>&1; then
+        exec umbriel msg scratchpad-focus-next
+      fi
+      exec umbriel msg output-focus-next
+    '';
+  };
+
   # Validate generated Umbriel TOML at build time (catches syntax/schema/duplicate-table errors)
   umbrielConfig =
     pkgs.runCommand "umbriel-config.toml"
       {
-        nativeBuildInputs = [ inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+        nativeBuildInputs = [ umbrielPkg ];
         passAsFile = [ "configText" ];
         configText = ''
+          # Bundled transition/overlay-only effects (zero idle GPU/battery overhead)
+          [include]
+          files = [
+            "${umbrielPkg}/share/umbriel/effects/animation/squash/effect.toml",
+            "${umbrielPkg}/share/umbriel/effects/backdrop/glass/effect.toml",
+            "${umbrielPkg}/share/umbriel/effects/screen/vignette/effect.toml",
+          ]
+
           # Writable outputs.toml managed by the `prponkshe/umbriel-displays` Noctalia plugin
           [include.optional]
           files = ["outputs.toml"]
@@ -156,10 +181,9 @@ in
     };
 
     outputsFile = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
+      type = lib.types.nullOr lib.types.path;
       default = null;
-      example = "hosts/home-manager/tuxedo/outputs.toml";
-      description = "Path (absolute or relative to `flakeDir`) symlinked to ~/.config/umbriel/outputs.toml via mkOutOfStoreSymlink.";
+      description = "Seed file copied to ~/.config/umbriel/outputs.toml on activation when missing (kept writable for `prponkshe/umbriel-displays`).";
     };
 
     xkb = {
@@ -184,12 +208,14 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    # Point ~/.config/umbriel/outputs.toml directly into the repo for `prponkshe/umbriel-displays`
-    xdg.configFile."umbriel/outputs.toml" = lib.mkIf (cfg.outputsFile != null) {
-      source = config.lib.file.mkOutOfStoreSymlink (
-        if lib.hasPrefix "/" cfg.outputsFile then cfg.outputsFile else "${flakeDir}/${cfg.outputsFile}"
-      );
-    };
+    # Seed ~/.config/umbriel/outputs.toml once if missing (`prponkshe/umbriel-displays` rewrites via atomic rename, which breaks symlinks)
+    home.activation.seedUmbrielOutputs = lib.mkIf (cfg.outputsFile != null) (
+      lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if [ ! -e "$HOME/.config/umbriel/outputs.toml" ]; then
+          run install -Dm644 ${cfg.outputsFile} "$HOME/.config/umbriel/outputs.toml"
+        fi
+      ''
+    );
 
     programs.umbriel = {
       enable = true;
@@ -200,6 +226,7 @@ in
 
     home.packages = with pkgs; [
       noctalia
+      smartTab
 
       # Runtime deps for Noctalia plugins (fel/ocr + noctalia/bitwarden)
       bitwarden-cli

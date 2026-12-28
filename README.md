@@ -88,7 +88,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 ## Umbriel & Noctalia Shortcuts
 
-> Press **`Mod+F1`** (`Mod + Extend + 1` on `zi`) anytime to toggle Umbriel's built-in keybind cheatsheet.
+> Press **`Mod+#`** *(or **`Mod+F1`**)* anytime to toggle Umbriel's built-in keybind cheatsheet.
 
 ### Apps & Noctalia Shell
 | Shortcut | Action |
@@ -98,8 +98,8 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `Mod+B` | Open browser (**LibreWolf**) |
 | `Mod+E` | Open GUI file manager (**Luciole**) |
 | `Mod+S` | Noctalia Control Center |
-| `Mod+Alt+L` | Lock screen |
-| `Mod+Shift+E` | Noctalia Session menu (reboot / poweroff / logout) |
+| `Mod+BackSpace` | Lock screen |
+| `Mod+Escape` | Noctalia Session menu (reboot / poweroff / logout) |
 | Power button | `s2idle` suspend → auto-hibernate to swap after **1 hour** on battery |
 | Close laptop lid (battery) | Lock + `s2idle` suspend → auto-hibernate to swap after **1 hour** (~0 W) |
 | Close laptop lid (AC / docked) | Lock + `s2idle` suspend on AC; stay awake & unlocked when docked to an external monitor |
@@ -107,42 +107,39 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 ### Windows, Columns, Scratchpad & Overview
 | Shortcut | Action |
 | :--- | :--- |
-| `Mod+O` / `Mod+Shift+O` *(or top-left hot corner)* | Toggle Workspace Overview / Spread Overview (all workspaces & monitors) |
+| `Mod+W` / `Mod+Shift+W` *(or top-left hot corner)* | Toggle Workspace Overview / Spread Overview (all workspaces & monitors) |
 | `Mod+Q` | Close focused window |
 | `Mod+R` / `Mod+Shift+R` | Cycle preset column widths forward / backward (`33%` → `50%` → `67%` → `100%`) |
-| `Mod+F` / `Mod+Ctrl+F` / `Mod+Alt+F` | Maximize column width / fullscreen / windowed fullscreen |
-| `Mod+M` / `Mod+Shift+M` | Maximize to edges / cycle workspace layout (`scrolling` → `dwindle` → `master` → `stacking`) |
+| `Mod+F` / `Mod+Shift+F` / `Mod+Ctrl+F` / `Mod+Alt+F` | Maximize column / fullscreen / maximize to edges / windowed fullscreen |
+| `Mod+M` | Cycle workspace layout (`scrolling` → `dwindle` → `master` → `stacking`) |
 | `Mod+C` | Center focused column |
-| `Mod+T` / `Mod+Shift+T` | Toggle floating window / switch focus between tiled & floating |
+| `Mod+V` / `Mod+Shift+V` | Toggle floating window / switch focus between tiled & floating |
 | `Mod+A` | Pin / unpin focused window across workspaces |
-| `Mod+W` | Toggle tabbed mode for focused column |
+| `Mod+T` | Toggle tabbed mode for focused column |
 | `Mod+N` / `Mod+P` | Focus next / previous tab in tabbed column |
 | `Mod+Space` | Toggle scratchpad |
-| `Mod+Shift+Space` / `Mod+Ctrl+Space` | Move window to scratchpad / restore window from scratchpad |
-| `Mod+Alt+Space` | Cycle focus through scratchpad windows |
+| `Mod+Shift+Space` | Move focused window to / from scratchpad |
 | `Alt+Tab` / `Alt+Shift+Tab` | Window switcher |
 | `Mod+%` / `Mod+@` *(physical `-` / `=` on `zi`)* | Shrink / grow column width (`-5%` / `+5%`) |
-| `Mod+Shift+H` / `Mod+Shift+L` | Stack / unstack window into left / right column |
-| `Mod+Shift+J` / `Mod+Shift+K` *(or `Mod+Ctrl+%` / `@`)* | Shrink / grow stacked window height (`-5%` / `+5%`) |
+| `Mod+Shift+%` / `Mod+Shift+@` | Shrink / grow stacked window height (`-5%` / `+5%`) |
+| `Mod+Shift+H` / `Mod+Shift+L` *(or `Left` / `Right`)* | Stack / unstack window into left / right column |
+| `Mod+Shift+J` / `Mod+Shift+K` *(or `Down` / `Up`)* | Move window down / up (spills across workspaces) |
 | `Mod+Ctrl+WheelUp` / `Mod+Ctrl+WheelDown` | Zoom desktop in / out |
 | `Mod+Shift+Escape` | Toggle keyboard shortcut passthrough (for games / VMs) |
 
 ### Focus, Moving & Workspaces
 | Shortcut | Action |
 | :--- | :--- |
-| `Mod+H/J/K/L` *(or Arrows)* | Focus left / down / up / right |
+| `Mod+H/J/K/L` *(or Arrows)* | Focus window left / down / up / right (`J`/`K` spills across workspaces) |
 | `Mod+WheelUp` / `Mod+WheelDown` | Focus left / right column along strip |
-| `Mod+Ctrl+H/J/K/L` *(or Arrows)* | Move column / window left / down / up / right |
-| `Mod+Tab` / `Mod+Shift+Tab` | Focus next / previous monitor |
-| `Mod+Ctrl+Tab` | Move focused window to next monitor |
-| `Mod+Shift+Ctrl+Tab` | Move active workspace to next monitor |
-| `Mod+Shift+Up/Down/Left/Right` | Focus monitor up / down / left / right |
-| `Mod+Shift+Ctrl+Up/Down/Left/Right` *(or `H/J/K/L`)* | Move column to monitor up / down / left / right |
-| `Mod+Alt+Ctrl+Up/Down/Left/Right` *(or `H/J/K/L`)* | Move active workspace to monitor up / down / left / right |
-| `Mod+U` / `Mod+I` *(or `Page_Down` / `Page_Up`)* | Focus next / previous workspace |
+| `Mod+Ctrl+H/L` *(or `Left`/`Right`)* | Move column left / right |
+| `Mod+Ctrl+J/K` *(or `Down`/`Up`)* | Reorder workspace down / up |
+| `Mod+Y/U/I/O` | Focus monitor left / down / up / right |
+| `Mod+Shift+Y/U/I/O` | Move column to monitor left / down / up / right |
+| `Mod+Ctrl+Y/U/I/O` | Move active workspace to monitor left / down / up / right |
+| `Mod+Tab` / `Mod+Shift+Tab` | Cycle scratchpad windows (when open) or focus next monitor / focus previous monitor |
+| `Mod+Ctrl+Tab` / `Mod+Shift+Ctrl+Tab` | Move window / active workspace to next monitor |
 | `Mod+Shift+WheelDown` / `Mod+Shift+WheelUp` | Switch to next / previous workspace |
-| `Mod+Ctrl+U` / `Mod+Ctrl+I` *(or `Page_Down` / `Page_Up`)* | Move column to next / previous workspace |
-| `Mod+Shift+U` / `Mod+Shift+I` *(or `Page_Down` / `Page_Up`)* | Reorder workspace down / up |
 | `Mod+1` .. `Mod+9` | Switch to workspace `1`–`9` *(press active workspace again to jump back)* |
 | `Mod+Shift+1` .. `Mod+Shift+9` | Move focused window to workspace `1`–`9` |
 | `Mod+Ctrl+1` .. `Mod+Ctrl+9` | Move focused column to workspace `1`–`9` |
@@ -162,8 +159,8 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 - **Active plugins:**
   - **`noctalia/umbriel-companion`** (next to Workspaces) — click for layout/window controls, scroll to cycle workspace layouts.
-  - **`prponkshe/umbriel-displays`** (monitor icon) — left-click for resolution/refresh/scale/VRR settings, right-click for drag-and-drop monitor arrangement (written through symlink to `hosts/home-manager/tuxedo/outputs.toml`).
-  - **`noctalia/bitwarden`** — press `Mod+D` → type **`/bw`** to search, copy, or autotype credentials (uses official `bitwarden-cli` + `wtype`; `bw` also works in Foot).
+  - **`prponkshe/umbriel-displays`** (monitor icon) — left-click for resolution/refresh/scale/VRR settings, right-click for drag-and-drop monitor arrangement (saved to `~/.config/umbriel/outputs.toml`, seeded from `hosts/home-manager/tuxedo/outputs.toml`).
+  - **`noctalia/bitwarden`** — press `Mod` or `Mod+D` → type **`/bw`** to search, copy, or autotype credentials (uses official `bitwarden-cli` + `wtype`; `bw` also works in Foot).
   - **`3dprogramin/mullvad`** — Mullvad VPN status & quick toggle in the bar.
   - **`fel/ocr`** — select a screen region to OCR text to the clipboard (`grim` + `slurp` + `tesseract` `eng`/`dan`).
 - **Clipboard history:** Disabled in Noctalia (`clipboard_enabled = false`) so copied Bitwarden passwords are never logged to disk.
@@ -189,7 +186,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--opencode`, `--gemini`, `--agents`, `--nix`, `--rw <dir>`, `--ro <dir>`) |
 | `nvim` | **Neovim (LazyVim)** | Editor with Nix LSPs, Treesitter, LaTeX/VimTeX, LuaSnip |
 | `btop` | **btop** | Gruvbox system monitor (CPU/RAM/GPU/disk/net) |
-| `discord` / `messenger` / `whatsapp` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod+D`) |
+| `discord` / `messenger` / `whatsapp` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod` / `Mod+D` launcher) |
 | `bat <file>` / `man <cmd>` | **bat** | Syntax-highlighted file viewer & `MANPAGER` man pages |
 | `help <cmd>` | **bat help** | Syntax-highlighted `<cmd> --help` output |
 | `fif <text>` | **ripgrep + fzf** | Live fuzzy search inside file contents with preview |
@@ -286,7 +283,7 @@ Opened via `imv-dir.desktop` so opening any single photo loads its sibling image
 ### Messaging & Isolated Web Apps (`configuration.nix`, `home.nix`, `webapps`)
 - **Thunderbird (`thunderbird`):** System-wide install with `spellchecker.dictionary_path` pointed at `/run/current-system/sw/share/hunspell` (`da_DK` + `en_US`).
 - **Signal Desktop (`signal-desktop`):** Native Electron desktop client (runs on Wayland via `NIXOS_OZONE_WL = "1"`, unlocked via GNOME Keyring, wrapped with `LANGUAGE=en_US.UTF-8:da_DK.UTF-8` for English + Danish spellcheck).
-- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, or **WhatsApp** from `Mod+D` or via `discord` / `messenger` / `whatsapp` in Foot (Wayland + PipeWire screensharing + VA-API decoding, with English + Danish spellcheck enabled and Chromium password/autofill/telemetry policies disabled).
+- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, or **WhatsApp** from the `Mod` / `Mod+D` launcher or via `discord` / `messenger` / `whatsapp` in Foot (Wayland + PipeWire screensharing + VA-API decoding, with English + Danish spellcheck enabled and Chromium password/autofill/telemetry policies disabled).
 - Add more web apps via `my.webapps.apps` in `hosts/home-manager/tuxedo/home.nix` (as `slug = "https://...";` or an attrset override), then run `nh os switch && fetch-webapp-icons`.
 
 ### Steam Gaming (`configuration.nix`)
@@ -327,7 +324,7 @@ Config/
 │   │   └── hardware-configuration.nix # Generated disk/Btrfs/swap/CPU hardware config
 │   └── home-manager/tuxedo/
 │       ├── home.nix                  # TUXEDO user profile enabling `my.*` modules + plain GUI/CLI packages
-│       └── outputs.toml              # Out-of-store symlinked monitor layout for `prponkshe/umbriel-displays`
+│       └── outputs.toml              # Initial monitor layout seed for `prponkshe/umbriel-displays`
 └── modules/
     ├── nixos/                        # NixOS modules (`my.*`)
     │   ├── default.nix               # NixOS module manifest (`nixosModules.default`)
@@ -364,10 +361,10 @@ Config/
 ```
 
 ### Mutable Files Symlinked Into Git (`mkOutOfStoreSymlink`)
-- `~/.config/umbriel/outputs.toml` → `hosts/home-manager/tuxedo/outputs.toml`
 - `~/.config/nvim/lazy-lock.json` → `modules/home-manager/neovim/config/lazy-lock.json`
 
 ### Local Stateful Files *(kept out of Git)*
+- `~/.config/umbriel/outputs.toml` — Live monitor layout written by `prponkshe/umbriel-displays` *(seeded from `hosts/home-manager/tuxedo/outputs.toml` when missing)*
 - `~/.local/state/noctalia/settings.toml` — Noctalia shell bar, plugins, theme, and wallpaper state
 - `~/.config/luciole/settings.toml` — Luciole GUI preference overrides
 - `~/.config/spotatui/config.yml` & `soloist_credentials.yml` — Spotatui settings & Soloist credentials
