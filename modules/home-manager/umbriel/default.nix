@@ -88,7 +88,7 @@ let
           font = "${config.my.fonts.sans} 10"
 
           [colors.border]
-          focused = "${c.brightAqua}FF"
+          focused = "${c.yellow}FF"
           unfocused = "${c.bg2}99"
           outer = "${c.bg0}FF"
 

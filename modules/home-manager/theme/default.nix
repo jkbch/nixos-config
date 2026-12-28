@@ -77,23 +77,31 @@ in
       };
       gtk3.extraConfig = {
         gtk-application-prefer-dark-theme = if isDark then 1 else 0;
+        gtk-decoration-layout = ":";
         gtk-enable-primary-paste = 0;
       };
       gtk4.extraConfig = {
         gtk-application-prefer-dark-theme = if isDark then 1 else 0;
+        gtk-decoration-layout = ":";
         gtk-enable-primary-paste = 0;
       };
     };
 
     # Cursor theme/size are already synced to dconf by home.pointerCursor.gtk.enable
-    dconf.settings."org/gnome/desktop/interface" = {
-      color-scheme = if isDark then "prefer-dark" else "prefer-light";
-      gtk-theme = gtkThemeName;
-      icon-theme = cfg.iconTheme.name;
-      gtk-enable-primary-paste = false;
-      font-name = "${fonts.sans} 10";
-      document-font-name = "${fonts.sans} 10";
-      monospace-font-name = "${fonts.mono} 10";
+    dconf.settings = {
+      "org/gnome/desktop/interface" = {
+        color-scheme = if isDark then "prefer-dark" else "prefer-light";
+        gtk-theme = gtkThemeName;
+        icon-theme = cfg.iconTheme.name;
+        gtk-enable-primary-paste = false;
+        font-name = "${fonts.sans} 10";
+        document-font-name = "${fonts.sans} 10";
+        monospace-font-name = "${fonts.mono} 10";
+      };
+      # Hide redundant min/max/close CSD buttons across GTK apps and LibreWolf
+      "org/gnome/desktop/wm/preferences" = {
+        button-layout = ":";
+      };
     };
   };
 }

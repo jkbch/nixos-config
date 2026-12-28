@@ -19,6 +19,8 @@ in
       # Clear cookies, site data, and cache whenever LibreWolf closes
       # (still allows per-site exceptions in Settings -> Manage Exceptions)
       settings = {
+        "browser.compactmode.show" = true;
+        "browser.uidensity" = 1;
         "middlemouse.paste" = false;
         "media.ffmpeg.vaapi.enabled" = true;
         "privacy.sanitize.sanitizeOnShutdown" = true;
@@ -57,6 +59,11 @@ in
           "{a9c2ad37-e940-4892-8dce-cd73c6cbbc0c}" = {
             installation_mode = "normal_installed";
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/feedbroreader/latest.xpi";
+          };
+          # Gruvbox Dark theme
+          "{eb8c4a94-e603-49ef-8e81-73d3c4cc04ff}" = {
+            installation_mode = "normal_installed";
+            install_url = "https://addons.mozilla.org/firefox/downloads/latest/gruvbox-dark-theme/latest.xpi";
           };
         };
 
