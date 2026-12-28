@@ -32,11 +32,6 @@ offset_y = 4
 softness = 16
 
 # Window rules
-# Open LibreWolf at full scrolling column width by default
-[[window_rule]]
-match.app_id = "^librewolf$"
-default_scrolling_extent = 1.0
-
 # Float Noctalia, Umbriel, and Luciole dialogs
 [[window_rule]]
 match.app_id = "^dev\\.noctalia\\.Noctalia$"

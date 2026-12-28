@@ -225,8 +225,8 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - `Ctrl+1` / `Ctrl+2` / `Ctrl+3`: List / Grid / Miller Columns view, `Ctrl+F`: search/filter, `Ctrl+,`: Settings (saved to writable `~/.config/luciole/settings.toml`).
 
 ### LibreWolf (`Mod+B`)
-- Auto-installed extensions (`normal_installed`): **uBlock Origin** (with distraction-blocking filters for YouTube & Reddit; manual picker filters persist via `toAdd`), **Bitwarden**, **SponsorBlock**, **Video Speed Controller**, and **Feedbro** (OPML at `~/.config/librewolf/feedbro-subscriptions.opml`).
-- Built-in password manager & autofill prompts disabled (Bitwarden handles logins), VA-API hardware video decoding enabled, middle-click paste disabled, and cookies/site data/cache cleared on close (per-site exceptions in Settings → Manage Exceptions).
+- Auto-installed add-ons (`normal_installed`): **uBlock Origin** (with distraction-blocking filters for YouTube & Reddit; manual picker filters persist via `toAdd`), **Bitwarden**, **SponsorBlock**, **Video Speed Controller**, **Feedbro** (OPML at `~/.config/librewolf/feedbro-subscriptions.opml`), and the **Gruvbox Dark** static theme.
+- Compact header density (`browser.uidensity = 1`), redundant min/max/close CSD buttons hidden via GTK/dconf, built-in password manager & autofill prompts disabled (Bitwarden handles logins), VA-API hardware video decoding enabled, middle-click paste disabled, and cookies/site data/cache cleared on close (per-site exceptions in Settings → Manage Exceptions).
 
 ### Image Viewer (`imv`)
 Opened via `imv-dir.desktop` so opening any single photo loads its sibling images in the same folder:
@@ -329,7 +329,7 @@ Config/
         ├── gruvbox/                  # Shared Gruvbox Dark/Light palettes & `my.gruvbox.mode` switch
         ├── imv/                      # Wayland image viewer (Gruvbox Dark/Light)
         ├── kobo/                     # `upkob` (`upkob.sh`, udisksctl + rsync) & `kepubify`
-        ├── librewolf/                # LibreWolf + 5 extensions + uBlock `toAdd` filters + VA-API + Feedbro OPML
+        ├── librewolf/                # LibreWolf + 5 extensions + Gruvbox Dark theme, compact density, uBlock `toAdd` filters, VA-API, Feedbro OPML
         ├── luciole/                  # Luciole file manager + declarative Gruvbox Dark/Light palette
         ├── mpv/                      # mpv + uosc, thumbfast, mpris, autoload, stock keys + `hjkl`
         ├── neovim/                   # LazyVim (Mason disabled, Nix LSPs, Gruvbox, LaTeX/VimTeX/LuaSnip, symlinked `lazy-lock.json`)
@@ -337,7 +337,7 @@ Config/
         ├── spotatui/                 # Spotatui + Soloist lossless streaming + `sp` alias
         ├── starship/                 # Starship prompt (Pure preset styled with Gruvbox + Nix/box badges)
         ├── terminal-tools/           # bat, eza, fzf, zoxide, btop, direnv, tealdeer, jq, trash-cli, `terminal-tools` cheat sheet, `help`/`fif`
-        ├── theme/                    # Gruvbox GTK/dconf, Gruvbox Plus icons, Bibata HiDPI cursor, no primary-paste
+        ├── theme/                    # Gruvbox GTK/dconf, Gruvbox Plus icons, Bibata HiDPI cursor, no primary-paste, no CSD buttons
         ├── tmux/                     # Tmux (Gruvbox, 1-indexed windows/panes, Vi keys, OSC-52 clipboard, Sixel passthrough)
         ├── umbriel/                  # Umbriel config (`default.nix` + `base.toml`) + Noctalia + plugin deps
         ├── webapps/                  # Isolated Chromium web apps (Wayland + PipeWire + VA-API, configured per host in `home.nix`)
