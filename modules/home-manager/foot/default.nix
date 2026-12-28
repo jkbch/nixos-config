@@ -45,7 +45,7 @@ in
       settings = {
         main = {
           font = "${fonts.mono}:size=11";
-          pad = "6x6";
+          pad = "8x8 center";
           initial-color-theme = gruvbox.mode;
           selection-target = "clipboard";
         };

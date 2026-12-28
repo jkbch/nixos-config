@@ -10,7 +10,7 @@ disable_while_typing = true
 
 [layout]
 mode = "scrolling"
-gap = 8
+gap = 6
 extent_presets = [0.33333, 0.5, 0.66667, 1.0]
 
 [layout.scrolling]
@@ -23,12 +23,15 @@ corner_radius = 10
 corner_shape = "smooth"
 
 [appearance.blur]
-radius = 3
+radius = 4
+
+[appearance.shadow]
+enabled = true
+offset_x = 0
+offset_y = 4
+softness = 16
 
 # Window rules
-[[window_rule]]
-blur = true
-
 # Open LibreWolf at full scrolling column width by default
 [[window_rule]]
 match.app_id = "^librewolf$"

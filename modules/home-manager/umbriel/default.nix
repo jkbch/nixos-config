@@ -84,9 +84,12 @@ let
           backdrop = "${c.bg1}FF"
           shadow = "${c.black}7F"
 
+          [appearance.tab_bar]
+          font = "${config.my.fonts.sans} 10"
+
           [colors.border]
-          focused = "${c.brightGreen}FF"
-          unfocused = "${c.bg1}FF"
+          focused = "${c.brightAqua}FF"
+          unfocused = "${c.bg2}99"
           outer = "${c.bg0}FF"
 
           [colors.overview]
