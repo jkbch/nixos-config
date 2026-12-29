@@ -1,6 +1,7 @@
 {
   imports = [
     ./box
+    ./chromium
     ./fonts
     ./foot
     ./git

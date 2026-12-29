@@ -20,6 +20,7 @@ in
 {
   my = {
     box.enable = true;
+    chromium.enable = true;
     fonts.enable = true;
     foot.enable = true;
     git = {

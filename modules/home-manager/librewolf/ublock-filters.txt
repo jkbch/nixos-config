@@ -1,0 +1,15 @@
+! https://www.youtube.com
+www.youtube.com###related
+www.youtube.com###secondary
+www.youtube.com###shorts-container
+www.youtube.com##.grid-disabled.ytd-browse.style-scope
+www.youtube.com##.ytp-endscreen-content
+www.youtube.com##.ytp-fullscreen-grid
+www.youtube.com###guide
+
+! https://www.reddit.com
+www.reddit.com###i18n-shreddit-feed-content
+www.reddit.com###right-sidebar-container
+www.reddit.com###left-sidebar-container
+www.reddit.com##article.m-0.w-full
+www.reddit.com###feed-next-page-partial

@@ -16,6 +16,7 @@ in
   config = lib.mkIf cfg.enable {
     # EDITOR is set by programs.neovim.defaultEditor = true
     home.sessionVariables = {
+      BROWSER = "librewolf";
       VISUAL = "nvim";
       TERMINAL = "foot";
       NIXOS_OZONE_WL = "1";

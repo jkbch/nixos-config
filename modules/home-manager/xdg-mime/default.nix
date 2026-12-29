@@ -21,6 +21,8 @@ in
         "x-scheme-handler/https" = "librewolf.desktop";
         "x-scheme-handler/unknown" = "librewolf.desktop";
         "text/html" = "librewolf.desktop";
+        "application/xhtml+xml" = "librewolf.desktop";
+        "text/xml" = "librewolf.desktop";
 
         "inode/directory" = "dev.noctalia.luciole.desktop";
         "x-scheme-handler/mailto" = "thunderbird.desktop";

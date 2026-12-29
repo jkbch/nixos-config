@@ -233,7 +233,7 @@ in
     };
   };
 
-  # Chromium policies for isolated web apps (does not install standalone Chromium)
+  # Chromium policies for standalone Chromium and isolated web apps
   programs.chromium = {
     enable = true;
     extraOpts = {

@@ -237,8 +237,14 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - `Ctrl+1` / `Ctrl+2` / `Ctrl+3`: List / Grid / Miller Columns view, `Ctrl+F`: search/filter, `Ctrl+,`: Settings (saved to writable `~/.config/luciole/settings.toml`).
 
 ### LibreWolf (`Mod+B`)
-- Auto-installed add-ons (`normal_installed`): **uBlock Origin** (with distraction-blocking filters for YouTube & Reddit; manual picker filters persist via `toAdd`), **Bitwarden**, **SponsorBlock**, **Video Speed Controller**, **Feedbro** (OPML at `~/.config/librewolf/feedbro-subscriptions.opml`), and the **Gruvbox Dark** static theme.
+- Auto-installed add-ons (`normal_installed`): **uBlock Origin** (with distraction-blocking filters for YouTube & Reddit from `modules/home-manager/librewolf/ublock-filters.txt`; manual picker filters persist via `toAdd`), **Bitwarden**, **SponsorBlock**, **Video Speed Controller**, **Feedbro** (OPML at `~/.config/librewolf/feedbro-subscriptions.opml`), and the **Gruvbox Dark** static theme.
 - Compact header density (`browser.uidensity = 1`), redundant min/max/close CSD buttons hidden via GTK/dconf, built-in password manager & autofill prompts disabled (Bitwarden handles logins), VA-API hardware video decoding enabled, middle-click paste disabled, system Hunspell dictionaries (`da_DK` + `en_US`), and cookies/site data/cache cleared on close (per-site exceptions in Settings → Manage Exceptions).
+
+### Chromium
+- Standalone Chromium on Wayland with PipeWire WebRTC capture, VA-API video decoding, and `--no-default-browser-check` (shares the system Chromium policies in `configuration.nix` for `en-US` + `da` spellcheck and disabled built-in password manager, autofill, and telemetry).
+- Auto-installed extensions (`External Extensions`, isolated from `my.webapps` profiles): **uBlock Origin Lite** and **Bitwarden**.
+- Deletes cookies and on-device site data when all standalone Chromium windows close (`profile.default_content_setting_values.cookies = 4` in `~/.config/chromium/Default/Preferences`, keeping isolated `my.webapps` signed in and allowing per-site exceptions in Chromium Settings).
+- Exports `my.librewolf.ublockFiltersFile` (`modules/home-manager/librewolf/ublock-filters.txt`) to `~/.config/chromium/ublock-filters.txt` for import into uBlock Origin Lite (**Dashboard → Custom filters → Import**).
 
 ### Image Viewer (`imv`)
 Opened via `imv-dir.desktop` so opening any single photo loads its sibling images in the same folder:
@@ -283,7 +289,7 @@ Opened via `imv-dir.desktop` so opening any single photo loads its sibling image
 ### Messaging & Isolated Web Apps (`configuration.nix`, `home.nix`, `webapps`)
 - **Thunderbird (`thunderbird`):** System-wide install with `spellchecker.dictionary_path` pointed at `/run/current-system/sw/share/hunspell` (`da_DK` + `en_US`).
 - **Signal Desktop (`signal-desktop`):** Native Electron desktop client (runs on Wayland via `NIXOS_OZONE_WL = "1"`, unlocked via GNOME Keyring, wrapped with `LANGUAGE=en_US.UTF-8:da_DK.UTF-8` for English + Danish spellcheck).
-- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, or **WhatsApp** from the `Mod` / `Mod+D` launcher or via `discord` / `messenger` / `whatsapp` in Foot (Wayland + PipeWire screensharing + VA-API decoding, with English + Danish spellcheck enabled and Chromium password/autofill/telemetry policies disabled).
+- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, or **WhatsApp** from the `Mod` / `Mod+D` launcher or via `discord` / `messenger` / `whatsapp` in Foot (Wayland + PipeWire screensharing + VA-API decoding, with English + Danish spellcheck enabled and Chromium password/autofill/telemetry policies disabled). External links clicked inside web apps are forwarded to your default browser (**LibreWolf**) via a bundled MV3 extension + Native Messaging helper while keeping login/OAuth popups in-app.
 - Add more web apps via `my.webapps.apps` in `hosts/home-manager/tuxedo/home.nix` (as `slug = "https://...";` or an attrset override), then run `nh os switch && fetch-webapp-icons`.
 
 ### Steam Gaming (`configuration.nix`)
@@ -336,6 +342,7 @@ Config/
     └── home-manager/                 # Per-program Home Manager modules (`my.*`)
         ├── default.nix               # Home Manager module manifest (`homeManagerModules.default`)
         ├── box/                      # Bubblewrap sandbox (`box` + `box.sh`)
+        ├── chromium/                 # Standalone Chromium (Wayland/VA-API, Bitwarden, uBlock Origin Lite, exported `ublock-filters.txt`)
         ├── fonts/                    # Fontconfig discovery and user font defaults (Fira Sans, Noto Serif, FiraCode)
         ├── foot/                     # Foot terminal (Gruvbox Dark/Light live toggle, copy-on-select, OSC-52 copy-only, no middle-paste)
         ├── git/                      # Git (modern diff/merge defaults, optional SSH signing), Delta, Lazygit, gh

@@ -6,10 +6,19 @@
 
 let
   cfg = config.my.librewolf;
+  ublockFilters = lib.splitString "\n" (
+    lib.removeSuffix "\n" (builtins.readFile cfg.ublockFiltersFile)
+  );
 in
 {
   options.my.librewolf = {
     enable = lib.mkEnableOption "LibreWolf browser with extensions, uBlock filters, and Feedbro OPML";
+
+    ublockFiltersFile = lib.mkOption {
+      type = lib.types.path;
+      default = ./ublock-filters.txt;
+      description = "Path to the shared uBlock custom filters text file applied to LibreWolf and exported for Chromium.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -72,23 +81,7 @@ in
           Extensions = {
             "uBlock0@raymondhill.net" = {
               toAdd = {
-                filters = [
-                  "! https://www.youtube.com"
-                  "www.youtube.com###related"
-                  "www.youtube.com###secondary"
-                  "www.youtube.com###shorts-container"
-                  "www.youtube.com##.grid-disabled.ytd-browse.style-scope"
-                  "www.youtube.com##.ytp-endscreen-content"
-                  "www.youtube.com##.ytp-fullscreen-grid"
-                  "www.youtube.com###guide"
-                  ""
-                  "! https://www.reddit.com"
-                  "www.reddit.com###i18n-shreddit-feed-content"
-                  "www.reddit.com###right-sidebar-container"
-                  "www.reddit.com###left-sidebar-container"
-                  "www.reddit.com##article.m-0.w-full"
-                  "www.reddit.com###feed-next-page-partial"
-                ];
+                filters = ublockFilters;
               };
             };
           };
