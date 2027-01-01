@@ -127,8 +127,12 @@ block_capture = true
 "Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Return" = { action = "spawn foot", repeat = false }
 "Mod+B" = { action = "spawn librewolf", repeat = false }
+"Mod+Shift+B" = { action = "spawn chromium", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
-"Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Shift+E" = { action = "spawn foot yazi", repeat = false }
+"Mod+M" = { action = "spawn thunderbird", repeat = false }
+"Mod+S" = { action = "spawn foot spotatui", repeat = false }
+"Mod+X" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Mod+BackSpace" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
@@ -143,7 +147,7 @@ block_capture = true
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Ctrl+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
-"Mod+M" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
+"Mod+G" = { action = "workspace-set-layout toggle scrolling dwindle master stacking", repeat = false }
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+A" = { action = "window-toggle-pinned", repeat = false }

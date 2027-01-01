@@ -8,6 +8,16 @@
 let
   cfg = config.my.spotatui;
 
+  # Wayback Machine returns HTTP 429 to Nixpkgs' default curl User-Agent
+  soloist = pkgs.soloist.overrideAttrs (old: {
+    src = old.src.overrideAttrs (prev: {
+      curlOptsList = (prev.curlOptsList or [ ]) ++ [
+        "--user-agent"
+        "Mozilla/5.0"
+      ];
+    });
+  });
+
   spotatuiWithSoloist = pkgs.spotatui.overrideAttrs (old: {
     cargoBuildFeatures = (old.cargoBuildFeatures or [ ]) ++ [ "soloist" ];
     cargoCheckFeatures = (old.cargoCheckFeatures or [ ]) ++ [ "soloist" ];
@@ -38,7 +48,7 @@ in
       fi
     '';
 
-    home.packages = with pkgs; [
+    home.packages = [
       soloist
       spotatuiWithSoloist
     ];

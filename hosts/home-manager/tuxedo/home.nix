@@ -50,6 +50,11 @@ in
       apps = {
         discord = "https://discord.com/app";
         messenger = "https://www.messenger.com";
+        linkedin = {
+          name = "LinkedIn";
+          url = "https://www.linkedin.com";
+        };
+        facebook = "https://www.facebook.com";
         whatsapp = {
           name = "WhatsApp";
           url = "https://web.whatsapp.com";

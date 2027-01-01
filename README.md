@@ -95,9 +95,11 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | :--- | :--- |
 | `Mod` *(tap)* or `Mod+D` | Noctalia app launcher |
 | `Mod+Return` | Open terminal (**Foot**) |
-| `Mod+B` | Open browser (**LibreWolf**) |
-| `Mod+E` | Open GUI file manager (**Luciole**) |
-| `Mod+S` | Noctalia Control Center |
+| `Mod+B` / `Mod+Shift+B` | Open browser (**LibreWolf** / **Chromium**) |
+| `Mod+E` / `Mod+Shift+E` | Open file manager (**Luciole** / **Yazi**) |
+| `Mod+M` | Open mail (**Thunderbird**) |
+| `Mod+S` | Open music (**Spotatui**) |
+| `Mod+X` | Noctalia Control Center |
 | `Mod+BackSpace` | Lock screen |
 | `Mod+Escape` | Noctalia Session menu (reboot / poweroff / logout) |
 | Power button | `s2idle` suspend → auto-hibernate to swap after **1 hour** on battery |
@@ -111,7 +113,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `Mod+Q` | Close focused window |
 | `Mod+R` / `Mod+Shift+R` | Cycle preset column widths forward / backward (`33%` → `50%` → `67%` → `100%`) |
 | `Mod+F` / `Mod+Shift+F` / `Mod+Ctrl+F` / `Mod+Alt+F` | Maximize column / fullscreen / maximize to edges / windowed fullscreen |
-| `Mod+M` | Cycle workspace layout (`scrolling` → `dwindle` → `master` → `stacking`) |
+| `Mod+G` | Cycle workspace layout (`scrolling` → `dwindle` → `master` → `stacking`) |
 | `Mod+C` | Center focused column |
 | `Mod+V` / `Mod+Shift+V` | Toggle floating window / switch focus between tiled & floating |
 | `Mod+A` | Pin / unpin focused window across workspaces |
@@ -186,7 +188,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | `box` | **Bubblewrap sandbox** | Isolated shell/command runner (`--net`, `--opencode`, `--gemini`, `--agents`, `--nix`, `--rw <dir>`, `--ro <dir>`) |
 | `nvim` | **Neovim (LazyVim)** | Editor with Nix LSPs, Treesitter, LaTeX/VimTeX, LuaSnip |
 | `btop` | **btop** | Gruvbox system monitor (CPU/RAM/GPU/disk/net) |
-| `discord` / `messenger` / `whatsapp` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod` / `Mod+D` launcher) |
+| `discord` / `messenger` / `linkedin` / `facebook` / `whatsapp` | **Chromium Web Apps** | Launch isolated chromeless web apps (also in `Mod` / `Mod+D` launcher) |
 | `bat <file>` / `man <cmd>` | **bat** | Syntax-highlighted file viewer & `MANPAGER` man pages |
 | `help <cmd>` | **bat help** | Syntax-highlighted `<cmd> --help` output |
 | `fif <text>` | **ripgrep + fzf** | Live fuzzy search inside file contents with preview |
@@ -202,7 +204,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 | Shortcut | Action |
 | :--- | :--- |
 | Select text | Auto-copies to Wayland clipboard *(middle-click paste disabled)* |
-| `Ctrl+Shift+C` / `Ctrl+Shift+V` | Copy / Paste |
+| `Ctrl+Shift+C` / `Ctrl+V` | Copy / Paste *(`Ctrl+Shift+V` sends literal `^V` for Neovim visual-block / `agy` media paste)* |
 | `Ctrl+@` or `Ctrl+=` / `Ctrl+%` or `Ctrl+-` | Increase / decrease font size |
 | `Ctrl+Shift+R` | Search Foot scrollback |
 | `Alt+Shift+L` | Live toggle Foot between Gruvbox Dark & Gruvbox Light |
@@ -213,7 +215,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 
 ## App Cheat Sheets
 
-### Yazi (`y` — Primary File Manager)
+### Yazi (`Mod+Shift+E` / `y` — Primary File Manager)
 | Key | Action |
 | :--- | :--- |
 | `h/j/k/l` | Navigate parent / down / up / enter directory |
@@ -240,7 +242,7 @@ Declarative **NixOS 26.11** (Flakes + Home Manager) configuration for a **TUXEDO
 - Auto-installed add-ons (`normal_installed`): **uBlock Origin** (with distraction-blocking filters for YouTube & Reddit from `modules/home-manager/librewolf/ublock-filters.txt`; manual picker filters persist via `toAdd`), **Bitwarden**, **SponsorBlock**, **Video Speed Controller**, **Feedbro** (OPML at `~/.config/librewolf/feedbro-subscriptions.opml`), and the **Gruvbox Dark** static theme.
 - Compact header density (`browser.uidensity = 1`), redundant min/max/close CSD buttons hidden via GTK/dconf, built-in password manager & autofill prompts disabled (Bitwarden handles logins), VA-API hardware video decoding enabled, middle-click paste disabled, system Hunspell dictionaries (`da_DK` + `en_US`), and cookies/site data/cache cleared on close (per-site exceptions in Settings → Manage Exceptions).
 
-### Chromium
+### Chromium (`Mod+Shift+B`)
 - Standalone Chromium on Wayland with PipeWire WebRTC capture, VA-API video decoding, and `--no-default-browser-check` (shares the system Chromium policies in `configuration.nix` for `en-US` + `da` spellcheck and disabled built-in password manager, autofill, and telemetry).
 - Auto-installed extensions (`External Extensions`, isolated from `my.webapps` profiles): **uBlock Origin Lite** and **Bitwarden**.
 - Deletes cookies and on-device site data when all standalone Chromium windows close (`profile.default_content_setting_values.cookies = 4` in `~/.config/chromium/Default/Preferences`, keeping isolated `my.webapps` signed in and allowing per-site exceptions in Chromium Settings).
@@ -270,7 +272,7 @@ Opened via `imv-dir.desktop` so opening any single photo loads its sibling image
 | `/` | Search text |
 | `Tab` | Toggle table of contents |
 
-### Spotatui (`sp`)
+### Spotatui (`Mod+S` / `sp`)
 - Uses **Spotify Soloist** (`playback_engine: soloist`, `lossless`) for native streaming.
 - Keys: `Space` play/pause, `n`/`p` next/prev track, `/` search, `F` like track, `d` devices, `B` lyrics, `?` help, `q` back.
 - *Note:* Soloist binaries expire roughly every 90 days; when warned, update the flake (`nix flake update --flake ~/Config && nh os switch`) or refresh in `spotatui` Settings.
@@ -287,9 +289,9 @@ Opened via `imv-dir.desktop` so opening any single photo loads its sibling image
   - Pass `--opencode`, `--gemini`, or `--agents` to mount `~/.local/share/opencode` and/or `~/.gemini` RW for auth/session continuity; otherwise host agent credentials stay hidden alongside mail, browser profiles, Bitwarden, and SSH keys.
 
 ### Messaging & Isolated Web Apps (`configuration.nix`, `home.nix`, `webapps`)
-- **Thunderbird (`thunderbird`):** System-wide install with `spellchecker.dictionary_path` pointed at `/run/current-system/sw/share/hunspell` (`da_DK` + `en_US`).
+- **Thunderbird (`Mod+M` / `thunderbird`):** System-wide install with `spellchecker.dictionary_path` pointed at `/run/current-system/sw/share/hunspell` (`da_DK` + `en_US`).
 - **Signal Desktop (`signal-desktop`):** Native Electron desktop client (runs on Wayland via `NIXOS_OZONE_WL = "1"`, unlocked via GNOME Keyring, wrapped with `LANGUAGE=en_US.UTF-8:da_DK.UTF-8` for English + Danish spellcheck).
-- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, or **WhatsApp** from the `Mod` / `Mod+D` launcher or via `discord` / `messenger` / `whatsapp` in Foot (Wayland + PipeWire screensharing + VA-API decoding, with English + Danish spellcheck enabled and Chromium password/autofill/telemetry policies disabled). External links clicked inside web apps are forwarded to your default browser (**LibreWolf**) via a bundled MV3 extension + Native Messaging helper while keeping login/OAuth popups in-app.
+- **Isolated Chromium Web Apps:** Launch **Discord**, **Messenger**, **LinkedIn**, **Facebook**, or **WhatsApp** from the `Mod` / `Mod+D` launcher or via `discord` / `messenger` / `linkedin` / `facebook` / `whatsapp` in Foot (Wayland + PipeWire screensharing + VA-API decoding, with English + Danish spellcheck enabled and Chromium password/autofill/telemetry policies disabled). External links clicked inside web apps are forwarded to your default browser (**LibreWolf**) via a bundled MV3 extension + Native Messaging helper while keeping login/OAuth popups in-app.
 - Add more web apps via `my.webapps.apps` in `hosts/home-manager/tuxedo/home.nix` (as `slug = "https://...";` or an attrset override), then run `nh os switch && fetch-webapp-icons`.
 
 ### Steam Gaming (`configuration.nix`)
@@ -299,7 +301,7 @@ Opened via `imv-dir.desktop` so opening any single photo loads its sibling image
   - FSR upscaling on 2880×1800 display: `gamescope -w 1920 -h 1200 -W 2880 -H 1800 -F fsr -f -- gamemoderun %command%`
 
 ### Tmux (`tmux`)
-Prefix is **`Ctrl+B`** (windows & panes are 1-indexed; copies sync to Foot/Wayland via OSC-52):
+Prefix is **`Ctrl+B`** (windows & panes are 1-indexed; mouse drag-select and `y` copy to Foot/Wayland via OSC-52):
 | Shortcut | Action |
 | :--- | :--- |
 | `Ctrl+B \|` / `Ctrl+B -` | Split pane right / down (in current folder) |
@@ -344,7 +346,7 @@ Config/
         ├── box/                      # Bubblewrap sandbox (`box` + `box.sh`)
         ├── chromium/                 # Standalone Chromium (Wayland/VA-API, Bitwarden, uBlock Origin Lite, exported `ublock-filters.txt`)
         ├── fonts/                    # Fontconfig discovery and user font defaults (Fira Sans, Noto Serif, FiraCode)
-        ├── foot/                     # Foot terminal (Gruvbox Dark/Light live toggle, copy-on-select, OSC-52 copy-only, no middle-paste)
+        ├── foot/                     # Foot terminal (Gruvbox Dark/Light live toggle, `Ctrl+V` paste, copy-on-select, OSC-52 copy-only, no middle-paste)
         ├── git/                      # Git (modern diff/merge defaults, optional SSH signing), Delta, Lazygit, gh
         ├── gruvbox/                  # Shared Gruvbox Dark/Light palettes & `my.gruvbox.mode` switch
         ├── imv/                      # Wayland image viewer (Gruvbox Dark/Light)
@@ -377,7 +379,7 @@ Config/
 - `~/.config/spotatui/config.yml` & `soloist_credentials.yml` — Spotatui settings & Soloist credentials
 - `~/.local/share/opencode/auth.json` — OpenCode OpenRouter API key
 - `~/.local/state/box/` — Persistent sandbox caches & isolated state (Zsh history, cargo, caches)
-- `~/.local/state/chromium-webapps/` — Isolated web app profiles (Discord, Messenger, WhatsApp) & fetched icons
+- `~/.local/state/chromium-webapps/` — Isolated web app profiles (Discord, Messenger, LinkedIn, Facebook, WhatsApp) & fetched icons
 - `~/.config/Signal/` — Signal Desktop linked device & encrypted message database
 - `~/.thunderbird/` — Thunderbird accounts, mail cache, and calendars
 - `~/.config/syncthing/` — Syncthing device ID, peers, and synced folder settings (Web UI: `http://127.0.0.1:8384`)

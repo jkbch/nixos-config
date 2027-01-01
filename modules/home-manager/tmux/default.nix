@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -27,8 +26,8 @@ in
       clock24 = true;
       focusEvents = true;
       extraConfig = ''
-        # Truecolor support for Foot & image passthrough for Yazi Sixel
-        set -as terminal-features ",foot*:RGB"
+        # Truecolor & OSC-52 clipboard support for Foot + image passthrough for Yazi Sixel
+        set -as terminal-features ",foot*:RGB,foot*:clipboard"
         set -g allow-passthrough on
         set -ga update-environment TERM
         set -ga update-environment TERM_PROGRAM
@@ -40,10 +39,10 @@ in
         bind - split-window -v -c "#{pane_current_path}"
         bind c new-window -c "#{pane_current_path}"
 
-        # Vi copy-mode selection + Wayland/OSC-52 clipboard
+        # Vi copy-mode selection synced to Foot/Wayland clipboard via OSC-52 (also works inside `box` & SSH)
         set -s set-clipboard on
         bind -T copy-mode-vi v send-keys -X begin-selection
-        bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "${pkgs.wl-clipboard}/bin/wl-copy"
+        bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
 
         # Gruvbox Dark status bar & pane borders
         set -g status-style "bg=${c.bg0},fg=${c.fg1}"

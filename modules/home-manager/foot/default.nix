@@ -59,10 +59,15 @@ in
         colors-dark = mkFootColors gruvbox.dark;
         colors-light = mkFootColors gruvbox.light;
         key-bindings = {
+          # Swap Ctrl+V (paste) and Ctrl+Shift+V (literal ^V for Neovim visual-block / agy media paste)
+          clipboard-paste = "Control+v XF86Paste";
           # Also allow zoom on zi's physical '-' (%) and '=' (@) keys
           font-increase = "Control+plus Control+equal Control+at Control+KP_Add";
           font-decrease = "Control+minus Control+percent Control+KP_Subtract";
           color-theme-toggle = "Mod1+Shift+l";
+        };
+        text-bindings = {
+          "\\x16" = "Control+Shift+v";
         };
         mouse-bindings = {
           primary-paste = "none";
